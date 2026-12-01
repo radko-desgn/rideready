@@ -11,14 +11,19 @@ RideReady is a mobile-first MTB suspension calculator — riders enter their wei
 ## File Structure
 
 ```
-index.html              — entire app (CSS + HTML + JS, ~8500 lines)
+index.html              — entire app (CSS + HTML + JS, ~11 000 lines)
 CLAUDE.md               — this file
 FEATURES.md             — human-readable feature summary (regenerate with /features)
-vercel.json             — Vercel SPA rewrite (all routes → index.html)
+vercel.json             — Vercel SPA rewrite (all routes → index.html; static files such as /assets and /fonts are served first) + long-cache headers (png/jpg/webp/svg/ico/woff2)
 mtb_suspension_data.json — reference copy of suspensionData (not used by app)
 bike-parts.png          — old Figma sprite for bike part icons (no longer used; icons are an inline SVG sprite)
 bike-parts-transparent.png — alternate sprite (no longer used)
 logo.png                — app logo
+assets/terrains/        — Setup hero photos (WebP, 960 wide): terrain-xc-dry, terrain-trail-mixed, terrain-enduro-dh-wet
+assets/bikes/           — Setup hero bike cut-outs (WebP with alpha, 640 wide, facing RIGHT so the rear shock shows): xc-hard, xc-soft, trail, enduro, downhill
+assets/brand/           — logo lockup keyed out of logo-new.png (transparent WebP): logo-mark (ring + mountain + fork), logo-wordmark (RIDE SETUP), and -light variants (white parts → near-black ink) for light surfaces. logo-new.png itself stays as is (favicon / OG)
+fonts/                  — self-hosted woff2 (latin, variable): big-shoulders-display-latin, instrument-sans-latin (OFL 1.1)
+design-directions/      — design reference (mockups + source art); not loaded by the app, don't edit
 supabase/migrations/    — SQL to run in the Supabase SQL editor (e.g. 2026-11-24_my_garage.sql)
 .paul/                  — PAUL project management (STATE.md, ROADMAP.md, PROJECT.md, phases/)
 .claude/commands/       — Claude Code slash commands (/features, /suspension-data, /seo-pages)
@@ -128,7 +133,7 @@ tyreData = {
   id: 'harsh-bumps',
   label: 'Harsh on small bumps',
   icon: 'activity',              // sprite name → #i-activity (see Icons convention)
-  component: 'Fork & Shock',     // 'Fork' | 'Rear Shock' | 'Fork & Shock'
+  component: 'Fork & shock',     // 'Fork' | 'Rear shock' | 'Fork & shock' | 'Tyres'
   fixes: [
     { title: 'Reduce high-speed compression (HSC)', detail: '...' },
     ...  // 3 fixes per symptom, ordered: quickest trailside first
@@ -166,14 +171,34 @@ const RS_LABELS = { xc_trail: 'XC / Trail', all_mountain: 'All Mountain', enduro
 
 | Function | Line | Description |
 |----------|------|-------------|
-| `switchTab(tab)` | ~4025 | Activates `#tab-{tab}` + `#nav-{tab}` (sets `aria-current`); calls `renderSaves()`, `renderFixitTab()` or `renderGarage()` as needed; cancels a pending "Ride this bike" hop |
+| `switchTab(tab)` | ~4025 | Activates `#tab-{tab}` + `#nav-{tab}` (sets `aria-current`) and `#app-content[data-tab]` (Setup hides the shared `<header>`, its hero has the logo); calls `renderSaves()`, `renderFixitTab()` or `renderGarage()` as needed; cancels a pending "Ride this bike" hop |
 | `renderFixitTab()` | ~4036 | Lazy render — populates `#fixit-inner` from `SYMPTOM_FIXES`; runs once (`fixitRendered` guard) |
 | `toggleSymptom(id)` | ~4073 | One-open accordion for Fix It cards; closes previous via `openSymptomId` |
 
-**Tabs:** `setup` | `garage` | `saved` | `fixit` | `settings` (nav order; 5 items, labels 0.62rem so "Settings" fits down to 320px). Nav icons: Setup `gauge`, Garage `bike`, Saved `bookmark`, Feel `lightbulb`, Settings `settings`
+**Tabs:** `setup` | `garage` | `saved` | `fixit` | `settings` (nav order; 5 items, labels 0.72rem Instrument Sans, which still fits "Settings" at 320px; active item = red-orange text + red-orange marker on the top edge). Nav icons: Setup `gauge`, Garage `bike`, Saved `bookmark`, Feel `lightbulb`, Settings `settings`
 Each tab: `#tab-{name}` panel + `#nav-{name}` button. `.tab-panel.active` and `.nav-btn.active` toggled by `switchTab()`.
 
-**Setup sub-tabs:** `switchSetupSubTab('suspension' | 'tyres')`
+**Setup sub-tabs:** `switchSetupSubTab('suspension' | 'tyres')`: the Suspension | Tyres switch in the hero's top bar (`.th-seg`, a `role="tablist"`; ←/→/Home/End move between the tabs). Sets `setupSubTab` and calls `updateHeroArt()`.
+
+### Setup screen ("Trailhead")
+
+Concept: the sign at the top of the trail. A full-bleed terrain photo fades into the page; the bike cut-out (facing right, rear triangle and shock in view, only the front wheel may run off the right edge) stands on the sheet's crisp top edge with a ground shadow; a trail-sign plate names the terrain with its grade marker; the ride style is the big condensed headline. Below the edge, the "sheet": the "Riding" bike picker and the rider / bike weight row, then a timber post with arrow-tipped finger boards (fork / shock, or tyre / width), grade-marker buttons, and the red-orange CALCULATE bar. Static by design: no transitions or animations on Setup. Compact by design: at 390×844 the Suspension form through Calculate fits one screen (hero 312px).
+
+Layout of `#tab-setup`: `#setup-hero` (`.th-hero`: photo `#hero-photo`, bike `#hero-bike`, top bar with `h1.th-logo` (logo mark `alt="RideSetup"` + wordmark `alt=""`, the white version in both themes since it sits on the photo) + `.th-seg`, then `.th-trailhead` with `#hero-terrain` and `h2#hero-headline`) → `.th-sheet` (`#riding-bar`, `.th-weights`, `#subtab-suspension`, `#subtab-tyres`).
+
+**"Riding" picker (`#riding-bar`, `.th-ride`, top of the sheet, shared by both sub-tabs):** shown only to signed-in riders (or the localhost dev garage) with at least one bike. `renderRidingBar()` draws the trigger (line-drawing thumbnail + name) and a menu of garage bikes plus "No bike". `chooseRidingBike(id)` → `setActiveBike(id)` (fills both calculators) + `bikeRideToast`; `''` clears the active bike and calls `restorePinnedWeights()` (pinned rider / bike weight + e-bike). `renderGarage()` calls `renderRidingBar()` first, so every garage change (load, sign-out, ride, edit, delete) keeps it in sync; `loadGarageSaveById` calls it directly. Escape / outside click close it like any `.cs-wrap`.
+
+**Shared rider row (`.th-weights`, top of the sheet under the Riding picker, above both sub-tabs):** the app's only rider weight input `#weight-input` (pin `#weight-pin-btn`, "Remember my weight"), `#bike-weight-input` (pin `#bike-weight-pin-btn`) and `#ebike-toggle`. Both calculators read these; Tyres has no weight input of its own any more (`#tyre-weight-input` and `onTyreWeightInput()` are gone). `inputmode="decimal"`, 20px text (18px under 375px). `fitWeightInput(el)` sizes each input to its text so "kg" sits after the number (the inputs' `value` setter is wrapped, so programmatic fills resize too). Errors: `setFieldInvalid(id, invalid, describedBy)` puts `.is-invalid` on the `.th-wfield` + `aria-invalid`; `calculate()` / `calculateTyres()` set it, `onWeightInput()` / `onBikeWeightInput()` clear it (bike weight outside 5–60 is only flagged; `calculate()` still falls back to 14 kg for an empty field, as before).
+
+| Function | Description |
+|----------|-------------|
+| `heroArtFor({ rideStyle, forkSeries, shockSeries })` | **Pure.** → `{ terrain, bike }` keys. Terrain from `RIDE_STYLE_TERRAIN` (xc_trail → xc-dry, all_mountain → trail-mixed, enduro_dh → enduro-dh-wet); bike from the fork's series via `bikeForSeries()`, else the shock's, else `RIDE_STYLE_BIKE` (xc-soft / trail / enduro). **The hero follows the Suspension selections only**: the Tyres sub-tab shows the same hero, and tyre picks never change it |
+| `bikeForSeries(series, hasShock)` | Series starting "XC" → `xc-hard` (no shock) / `xc-soft`; Trail, Trail/XC, Trail/All-Mountain → `trail`; Trail/Enduro, Enduro → `enduro`; Enduro/DH, DH, DH/Downhill → `downhill`; anything else (Fat/Plus, Jump/Street/Park) → null |
+| `updateHeroArt()` | Reads the calculator state, swaps photo + bike (`swapHeroImg` decodes first, so no blank frame; no transition), the plate (`HERO_TERRAINS` name + `#g-*` marker) and the headline (the ride style). Called from `selectOption`, `clearSuspensionSelection`, `setRideStyle` and `resetAll` only (so loading a save or a garage bike updates it too); not from `switchSetupSubTab` or any Tyres control. No-op until `heroReady` is set at the end of the script |
+| `setPressed(id, on)` | `.active` + `aria-pressed` together for the grade / wheel-size buttons |
+| `focusSetupHeading()` | After a hop to Setup (Ride this bike, Load into calculator) focuses `#hero-headline` (`tabindex="-1"`), never an input, so no soft keyboard opens |
+
+Images: only the default hero photo is in the HTML with `fetchpriority="high"`; the others load when `updateHeroArt()` first needs them. All hero art is decoration (`alt=""`, `aria-hidden`); generated, illustrative images, not real places or products.
 **Saved sub-tabs:** `switchSavedSubTab('suspension' | 'tyres')`
 
 ### Sag Modal
@@ -229,9 +254,8 @@ Concept: the workshop wall. Bikes you're not riding hang on wall hooks; the acti
 | `loadGarageSave(btn)` / `loadGarageSaveById(kind, saveId, bikeId)` | "Load into calculator": `setActiveBike(bikeId)` first (bike weight, e-bike, parts), then the existing `loadSaveNoEdit` / `loadTyreSaveById` (switch to Setup › Suspension / Tyres and calculate), toast |
 | `openSaveSpecs(btn)` / `closeSaveSpecs()` / `loadSaveFromSpecs()` | "View specs" sheet, static shell `#specs-modal-backdrop` (`data-save-id`, `data-save-kind`, `data-bike-id`). Suspension: `suspensionSpecsHTML` = saved PSI, sag target (`sagMmText`), PSI range, max PSI per part, then the Saved tab's own `buildSavedPreviewHTML` damping blocks (clicks, `n / total`, direction wording). Tyres: `tyreSpecsHTML` = wheels, terrain, riding style, rider weight, and per wheel PSI, tyre, width, tubeless, insert |
 | `bikeArtSVG({ category, isEbike, shock, hooks, crop, cls })` / `bikeArtFor(bike, opts)` | Inline-SVG line drawing built from per-category geometry (`BIKE_GEO`, mm at 1:10). `shock`: `null` (hardtail) \| `'air'` \| `'coil'` (coil = model without `pressure_chart`). E-bikes get a battery and motor. `stroke="currentColor"`, non-scaling strokes; fork lowers / shock use the fork / shock accent tokens. `.on-floor` / `.is-active` = sagged on the floor; default = hanging |
-| `rideBike(id)` | `setActiveBike` (fills both calculators) → drop animation → `switchTab('setup')` after 820 ms (immediately with reduced motion; any tab tap cancels it) |
+| `rideBike(id)` | `setActiveBike` (fills both calculators) → drop animation → `switchTab('setup')` after 820 ms (immediately with reduced motion; any tab tap cancels it) → `focusSetupHeading()`. The Setup "Riding" picker does the same without the animation or the tab hop |
 | `deleteGarageBike(id)` | `garageStore.remove` (confirm with linked-save count, cascade) → leave animation → re-render |
-| `renderRidingBar({ settle })` / `toggleRidingMenu()` / `chooseRidingBike(id \| '')` | "Riding: …" control at the top of `#tab-setup` (both sub-tabs), only for signed-in riders with bikes. Menu lists bikes plus "No bike", which clears the active bike and restores pinned weights (`restorePinnedWeights()`) |
 | `openBikeEditor(btn)` / `closeBikeEditor()` / `submitBikeEditor()` | See "Bike editor modal". Submit runs `validateBike` (inline errors, focus first invalid, live re-validation afterwards), then `garageStore.create/update`; DB errors are toasted by the store and the sheet stays open. Editing the active bike re-applies it to the calculators |
 | `fillBikeFromCalculator()` | Copies rider/bike weight, e-bike, fork, shock, tyres (+ width, tubeless, insert, wheel size) and a category derived from the two ride styles from Setup into the editor |
 | `bikeLabelHTML(bikeId)` | Mini hang tag with the bike's name on Saved suspension and tyre cards (nothing when unlinked) |
@@ -273,6 +297,7 @@ Category maps (next to `RS_LABELS`): `BIKE_CATEGORY_TO_RIDE_STYLE` (xc/trail→x
 | `garageLoading` / `garageSeenIds` / `garageAnim` / `rideSwitchTimer` | Garage UI | bool / Set / object / timer | Garage UI state: loading placeholder, cards already animated in, one-shot `{ drop, lift }` ids for the signature animation, pending hop to Setup |
 | `beDraft` | Garage UI | object \| null | Bike editor picker state while the sheet is open |
 | `currentRideStyle` | ~3179 | string | `'xc_trail'` \| `'all_mountain'` \| `'enduro_dh'` |
+| `setupSubTab` / `heroReady` | Setup hero | string / boolean | Visible Setup sub-tab (`'suspension'` \| `'tyres'`; the global Enter key calculates that one); `updateHeroArt()` waits for `heroReady` |
 | `fixitRendered` | ~4035 | boolean | Guard — `renderFixitTab()` runs only once (the Garage tab deliberately has no such guard) |
 | `openSymptomId` | ~4072 | string \| null | Currently expanded Fix It accordion card ID |
 | `loadedSaveId` | ~3371 | string \| null | Suspension save ID currently loaded into the calculator |
@@ -376,26 +401,49 @@ Deleting a bike deletes every save and tyre save linked to it (DB cascade). `con
 
 ---
 
-## Theming
+## Theming ("Trailhead", re-based on the logo)
 
-CSS custom properties (defined in `:root` and overridden in `body.light-theme`):
+Palette taken from the logo (`logo-new.png`): near-black charcoal neutrals (a slight warm bias, no green cast), bone/white ink, and the logo's red-orange **`#eb3a18`** (sampled from the logo pixels) as THE accent, for the CTA, active nav marker, active states, the headline slash and the selected-grade underline. Part accents: **gold = fork / front tyre**, **teal = shock / rear tyre**. Grade markers (green circle, blue square, black diamond) are semantic and unchanged. Dark is the default; `body.light-theme` swaps in white/paper surfaces + near-black ink with the same red-orange (text uses the darkened `--ember-ink`). `applyTheme(light)` toggles the class, `toggleTheme()` flips it, the choice is stored in localStorage `suspension_theme`.
 
-| Variable | Purpose |
-|----------|---------|
-| `--text` | Primary text |
-| `--text-secondary` | Secondary text |
-| `--text-muted` | Muted/label text |
-| `--surface` | Card/panel background |
-| `--surface2` | Inset surface (inputs, sub-cards) |
-| `--border` | Border color |
-| `--orange` | Brand accent (active states, highlights) |
-| `--accent` | Teal — used for shock-specific UI elements |
-| `--shock-accent` | Alias for teal accent on shock cards |
-| `--scrim` | Modal backdrop tint (bike editor) |
-| `--shadow-pop` | Raised sheet shadow |
-| `--danger` | Error red (light theme overrides it to `#c0302a` for 4.5:1 on white) |
+**Tokens are declared on `:root, body`, not just `:root`.** A token that refers to another (`--bg: var(--base-1)`) resolves where it's declared, so it's re-declared on `body`, where `body.light-theme`'s palette reaches it. Keep any new alias token in a `:root, body` block.
 
-Dark mode is the default. The `light-theme` class on `<body>` switches to light mode: `applyTheme(light)` toggles it and `toggleTheme()` (~line 4896) flips it; the choice is stored in localStorage `suspension_theme`.
+Palette tokens (dark / light):
+
+| Token | Dark | Light | Use |
+|-------|------|-------|-----|
+| `--base-0` | `#0a0909` | `#ecebe8` | Nav, deepest layer |
+| `--base-1` | `#121110` | `#f8f7f4` | Page + the sheet |
+| `--base-2` | `#1c1b1a` | `#edece8` | Boards, cards |
+| `--base-3` | `#272524` | `#e0ded9` | Tracks, pressed boards, inset fields |
+| `--base-4` | `#312f2d` | `#d6d4ce` | Board hover |
+| `--rule`, `--edge` | `#2e2c2a`, `#4d4a47` | `#d9d6d0`, `#a9a59f` | Hairlines; the sheet's crisp top edge |
+| `--post`, `--post-hi` | `#3b2c22`, `#5b4535` | `#8a6c52`, `#a8896b` | Timber sign post |
+| `--ink`, `--ink-2`, `--ink-3` | `#f4f1ec`, `#cbc7c1`, `#a29e98` | `#141312`, `#393633`, `#5a5652` | Text |
+| `--ember` | `#eb3a18` | same | The logo red-orange: fills (CTA, active marks, underlines) |
+| `--ember-hi` | `#f4532f` | `#d63212` | Fill hover |
+| `--ember-ink` | `#ff5a36` | `#b42a0d` | Red-orange as text (4.5:1 on page, cards and tints) |
+| `--on-ember` | `#0b0a0a` | same | Text / icons on ember, gold and teal fills (white on `#eb3a18` is only 4.1:1) |
+| `--ember-tint`, `--ember-line` | | | Tinted banners / dashed save strip |
+| `--gold` | `#e8b84a` | `#7a5800` | Fork / front tyre |
+| `--teal` | `#4fc3b4` | `#0d6b60` | Shock / rear tyre |
+| `--ok` | `#6cc28a` | `#1f7a3f` | Success |
+| `--plate`, `--plate-ink`, `--plate-rule` | `#f1ede6`, `#141312`, `#cdc7bd` | same | Trail-sign plate (it sits on the photo) |
+| `--grade-green`, `--grade-blue` | `#3aa865`, `#4b8ae6` | same | Grade markers |
+| `--grade-sel-bg`, `--grade-sel-ink` | plate / plate-ink | ink / base-1 | Selected grade button (always with an ember underline) |
+| `--hero-ink`, `--hero-ink-2`, `--hero-ember` (`#ff6a47`), `--hero-base`, `--hero-panel`, `--hero-panel-hi`, `--glass-line`, `--glass-track`, `--scrim-a/b/c`, `--danger-hero` | | | Anything on the photo: **dark in both themes** |
+| `--hero-h` (312px), `--hero-fade`, `--hero-fade-from`, `--trailhead-bottom` | | | Photo band; it fades into the page colour; light starts the fade later and lifts the headline above it (4.5:1 measured on the worst pixel) |
+| `--font-display`, `--font-ui` | | | Big Shoulders Display / Instrument Sans with fallback stacks |
+| `--ok-tint/-line`, `--danger-bg/-line`, `--focus` (= ember-ink), `--nav-bg`, `--switch-*` | | | Tints, focus ring, nav, toggle switch |
+
+Older semantic tokens are remapped onto the palette, so screens that haven't been restyled pick it up: `--bg` (base-1), `--surface` (base-2), `--surface2` (base-3), `--surface3`, `--border`, `--border-strong`, `--text`, `--text-secondary`, `--text-muted`, `--text-faint`, `--orange` (= ember), `--orange-dk`, `--orange-text` (= ember-ink), `--accent` / `--shock-accent` (= teal), `--fork-accent` (= gold), `--tyre-front` (gold), `--tyre-rear` (teal), `--on-accent` (= on-ember), `--danger`, `--scrim`, `--shadow-pop`, plus the chip / damping / input tokens. `--radius` 6 / `--radius-sm` 4 / `--radius-xs` 3.
+
+**Type voice:** Big Shoulders (uppercase) only for the ride-style headline, the trail-sign plate, PSI / click numbers, the Calculate bars, hang tags and the page title. Every other label and button is Instrument Sans 600, sentence case, no letter-spacing, nothing under 12px (the "Type voice + one shape language" block at the very end of `<style>` sets this for all screens; add new label classes to its selector lists). Write label copy in sentence case ("Rear shock", "Low-speed rebound"). No glass / backdrop blur (panels on the photo are solid `--hero-panel`), no text glow, no coloured side stripes, no boxes inside cards: spec lines use dotted leaders (`.result-card .chip`, `.gb-row`). Corners: `--radius` 6 / `--radius-sm` 4 / `--radius-xs` 3, bottom sheets 10px at the top. Desktop is a plain 430px column with hairline sides, not a phone mockup.
+
+Fonts are self-hosted (`/fonts`, `@font-face` at the top of `<style>`, `font-display: swap`, OFL noted there): Big Shoulders Display 700–900 for headings, labels and big numbers; Instrument Sans 400–700 for UI and body (`font-variant-numeric: tabular-nums` on body). Only the display font is preloaded. No Google Fonts link.
+
+**Logo:** `.th-logo` = `<img class="th-logo-mark">` (`/assets/brand/logo-mark.webp`, 36px tall, `alt="RideSetup"`) + `<img class="th-logo-word">` (`logo-wordmark.webp`, 14px tall, `alt=""`); smaller under 390 / 375px. On light surfaces use the `-light` files.
+
+**Reusable Trailhead components** (CSS block "Trailhead (Phase 1)" at the end of `<style>`): `.th-logo`, `.th-plate` + `.th-grade` (`<use href="#g-green|g-blue|g-black|g-dblack">`, `.th-grade-2` for the double diamond), `.th-headline` (+ `.is-long`, `.th-slash`), `.th-glass` (solid panel on the photo), `.th-seg` / `.th-seg-btn` (segmented tabs on a solid panel; active = `--hero-panel-hi` + ember underline), `.th-label` (section label), `.th-post` + `.th-board` (finger board; the board is a `.cs-wrap` and its button `.cs-trigger.th-board-btn` holds `.th-board-k` label + `.cs-value` + `.th-board-chev`), `.th-grades` (`.th-grades-4`) + `.th-grade-btn` (`.active` + `aria-pressed`), `.th-tyre-row` (width board + two `.th-toggle` cells, label over control), `.th-actions` with `.th-calc` and `.th-reset`. Result cards take their accent from `--part` (`#fork-result` / `#tyre-front-result` gold, `#shock-result` / `#tyre-rear-result` teal); PSI | BAR floats beside the big number.
 
 Never hardcode hex values in new CSS rules — always use a `var(--*)` token.
 
@@ -420,7 +468,7 @@ Never hardcode hex values in new CSS rules — always use a `var(--*)` token.
 - **CSS variables** — never hardcode hex or rgb in new rules; always use `var(--)` tokens.
 - **New tabs** — add `#tab-{name}` panel before `</div><!-- end .container -->`, add `#nav-{name}` button inside `<nav class="bottom-nav">`.
 - **New modals** — follow the static shell + `data-*` pattern from `#sag-modal-backdrop` (Phase 5 modal pattern). `#bike-modal-backdrop` is the reference for an accessible one (inert background, focus trap, Escape, focus return).
-- **Icons** — inline SVG sprite, no icon font or icon CDN. The `<svg style="display:none">` sprite sits right after `<body>`: Lucide UI icons (ISC, credited in a comment) plus custom MTB hardware `i-fork`, `i-shock`, `i-tyre`, `i-wheel-size`. Every `<symbol id="i-{name}">` is 24×24 with `fill="none" stroke="currentColor" stroke-width="1.75"`, round caps/joins.
+- **Icons** — inline SVG sprite, no icon font or icon CDN. The `<svg style="display:none">` sprite sits right after `<body>`: Lucide UI icons (ISC, credited in a comment) plus custom MTB hardware `i-fork`, `i-shock`, `i-tyre`, `i-wheel-size`. The trail grade markers `g-green`, `g-blue`, `g-black`, `g-dblack` are filled shapes (not icons) in the same sprite; black uses `currentColor` so it reads on dark and light plates. Every `<symbol id="i-{name}">` is 24×24 with `fill="none" stroke="currentColor" stroke-width="1.75"`, round caps/joins.
   - In JS template strings use the helper: `icon(name, size = 4, extraClass = '')` → `<svg class="ic ic-{size}" aria-hidden="true"><use href="#i-{name}"/></svg>`. In static HTML write that markup directly.
   - Sizes: `.ic-5` 20px (cards, nav, titles), `.ic-4` 16px (buttons, badges, inline text), `.ic-3` 12px (chip labels, mod pills, tiny badges). Bigger one-offs size `.ic` from the parent (e.g. `.rc-icon .ic` 22px).
   - Colour comes from `currentColor`, so set `color:` (a `var(--*)` token) on the icon or its parent. Never recolour with `filter`. `.ic-faint` / `.ic-danger` are colour helpers; `.ic-fill` (or `--ic-fill: currentColor`) fills the symbols that support a solid state (`bookmark`, `pin`, `circle`).
@@ -449,5 +497,7 @@ Never hardcode hex values in new CSS rules — always use a `var(--*)` token.
 6. **`damping_snapshot` is stored as JSONB** — when reading saves back, `damping_snapshot` is already parsed as an object by Supabase client; no JSON.parse needed.
 
 7. **vercel.json rewrites all routes to index.html** — any new URL paths (e.g. for SEO pages in Phase 11) must either be added as explicit Vercel routes or handled differently to avoid the catch-all rewrite.
+
+9. **The active bike carries into saves.** A bike becomes active via the Setup "Riding" picker, Garage › "Ride this bike" or "Load into calculator" on a linked save, and stays active until the rider picks "No bike", deletes it or signs out. Every calc made meanwhile carries its `bikeId` into saves.
 
 8. **"Delete account" doesn't delete the auth user** — the browser client can't remove the `auth.users` row (needs the service role), so `handleDeleteAccount()` deletes the user's `saves`, `tyre_saves` and `bikes` rows explicitly and signs out. The `auth.users` cascade never fires from the app. A real account deletion needs an Edge Function or a `security definer` RPC.
