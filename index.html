@@ -2683,7 +2683,7 @@
     margin-top: 3px;
   }
 
-  /* ── Load into calculator button ── */
+  /* ── Load in Setup button ── */
   .sc-load-btn {
     width: 100%;
     margin-top: 12px;
@@ -3080,11 +3080,10 @@
     }
 
     /* ══ My Garage ═══════════════════════════════════════════════════════
-       Concept: the workshop wall. Bikes you're not riding hang on wall hooks;
-       the one you ride is down on the floor, sagged into its travel. Each bike
-       wears a hang tag with its name and carries a shop build sheet.
-       Motion language: things arrive from the wall (above) and leave back up
-       to it; the active bike drops off its hooks and sags (gbDrop + gbSag). */
+       Concept: the garage floor. Every bike stands on its wheels; the one you
+       ride is the big one, sagged into its travel. Each bike wears a name tag
+       and carries a shop build sheet.
+       Motion: "Ride this bike" lets the bike settle into its sag (gbSag). */
 
     /* Bottom nav: 5 items at 390px are ~78px wide; tighter tracking keeps
        "SETTINGS" on one line down to 320px. */
@@ -3102,233 +3101,25 @@
     .cs-panel button.cs-option:focus-visible { outline: 2px solid var(--orange-text); outline-offset: -2px; }
     .cs-option.cs-none { color: var(--text-secondary); }
 
-    .garage-inner { padding-bottom: 8px; }
-    .garage-head {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-      margin-bottom: 16px; padding: 0 2px;
-    }
-    .garage-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; color: var(--text); }
-    .garage-count {
-      margin-top: 5px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-muted);
-    }
-    .garage-count b { color: var(--text); }
-    .garage-add-btn {
-      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-      min-height: 44px; padding: 0 16px; border: none; border-radius: var(--radius-sm);
-      background: var(--orange); color: var(--on-accent);
-      font-family: inherit; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-      transition: background 0.15s, transform 0.1s;
-    }
-    .garage-add-btn:hover { background: var(--orange-dk); }
-    .garage-add-btn:active { transform: scale(0.97); }
-    .garage-add-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-    .garage-add-btn[aria-disabled="true"] { background: var(--surface3); color: var(--text-muted); cursor: not-allowed; transform: none; }
-    .garage-full-note {
-      display: flex; gap: 8px; align-items: flex-start;
-      margin: -4px 2px 16px; padding: 10px 12px; border-radius: var(--radius-xs);
-      background: var(--surface2); color: var(--text-secondary); font-size: 0.8rem; line-height: 1.45;
-    }
-    .garage-full-note .ic { color: var(--orange-text); margin-top: 1px; }
-
-    /* ── Bike card ── */
-    .gb-card {
-      position: relative; margin-bottom: 14px; overflow: hidden;
-      background: var(--saved-card-bg); border: 1px solid var(--border); border-radius: var(--radius);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .gb-card.is-active { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
-
-    /* The stage: a strip of workshop wall with a rail, hooks and the floor */
-    .gb-stage {
-      position: relative; height: 172px; overflow: hidden;
-      background: var(--surface2); border-bottom: 1px solid var(--border-strong);
-      color: var(--text-secondary);
-    }
-    .gb-stage::before { /* wall rail */
-      content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 5px;
-      background: var(--surface3); border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border);
-    }
-    .gb-card.is-active .gb-stage { color: var(--text); }
-    .gb-stage .gb-art { position: absolute; left: 50%; bottom: 0; width: 186px; height: 156px; margin-left: -93px; } /* hung (−13px) the bars clear the top */
-
-    /* Bike art (bikePhotoHTML): the Setup hero's cut-outs, so a bike looks the same everywhere.
-       Hanging on the wall (default) vs. down on the floor (active, .on-floor). */
-    .gb-art { position: relative; display: block; }
-    .gb-art .gb-bike { position: absolute; inset: 0; z-index: 1; transform-origin: 50% 8%; transform: translateY(-13px) rotate(-1.5deg); }
-    .gb-art .gb-frame { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 84%; } /* sag compresses toward the axles */
-    .gb-art .gb-shadow {
-      position: absolute; left: 10%; right: 6%; bottom: -3px; height: 12px; border-radius: 50%;
-      background: radial-gradient(closest-side, var(--shadow-ground), var(--shadow-ground-0));
-      opacity: 0.35; transform: scaleX(0.7);
-    }
-    .gb-art .gb-hooks { position: absolute; inset: 0; z-index: 0; opacity: 0.7; transition: opacity 0.3s; }
-    .gb-hook { position: absolute; top: -6px; width: 8px; } /* from the rail; left / height per bike: BIKE_HOOKS */
-    .gb-hook::before { content: ""; position: absolute; left: 0; top: 0; bottom: 5px; width: 2px; border-radius: 1px; background: currentColor; }
-    .gb-hook::after { content: ""; position: absolute; left: 0; bottom: 0; width: 8px; height: 7px; box-sizing: border-box; border: 2px solid currentColor; border-top: 0; border-radius: 0 0 4px 4px; }
-    .gb-art.is-ghost .gb-frame { opacity: 0.35; filter: grayscale(1); }
-    .is-active .gb-art .gb-bike, .gb-art.on-floor .gb-bike { transform: none; }
-    .is-active .gb-art .gb-frame, .gb-art.on-floor .gb-frame { transform: scaleY(0.972); }
-    .is-active .gb-art .gb-shadow, .gb-art.on-floor .gb-shadow { opacity: 0.9; transform: none; }
-    .is-active .gb-art .gb-hooks { opacity: 0.35; }
-
-    /* Signature: "Ride this bike" lifts it clear of the hooks, drops it to the
-       floor and lets it sag into its travel: compress, rebound, settle. */
-    .gb-drop .gb-art .gb-bike   { animation: gbDrop 0.74s both; }
-    .gb-drop .gb-art .gb-frame  { animation: gbSag 0.74s both; }
-    .gb-drop .gb-art .gb-shadow { animation: gbShadow 0.74s both; }
-    .gb-lift .gb-art .gb-bike   { animation: gbLift 0.44s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    @keyframes gbDrop {
-      0%   { transform: translateY(-13px) rotate(-1.5deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
-      30%  { transform: translateY(-19px) rotate(0deg);    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
-      56%  { transform: translateY(0) rotate(0deg); }
-      100% { transform: none; }
-    }
+    /* Signature: "Ride this bike" lets the bike settle into its sag: compress, rebound, settle. */
+    .gb-drop .gb-art .gb-frame { animation: gbSag 0.6s both; }
     @keyframes gbSag {
-      0%, 56% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-      68%  { transform: scaleY(0.925); animation-timing-function: ease-in-out; }
-      81%  { transform: scaleY(0.99); animation-timing-function: ease-in-out; }
-      91%  { transform: scaleY(0.966); }
+      0%   { transform: scaleY(1); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+      30%  { transform: scaleY(0.925); animation-timing-function: ease-in-out; }
+      58%  { transform: scaleY(0.99); animation-timing-function: ease-in-out; }
+      80%  { transform: scaleY(0.966); }
       100% { transform: scaleY(0.972); }
     }
-    @keyframes gbShadow {
-      0%, 30% { opacity: 0.35; transform: scaleX(0.7); }
-      56%  { opacity: 1; transform: scaleX(1.04); }
-      100% { opacity: 0.9; transform: none; }
-    }
-    @keyframes gbLift {
-      0%   { transform: none; }
-      45%  { transform: translateY(-19px) rotate(0deg); }
-      100% { transform: translateY(-13px) rotate(-1.5deg); }
-    }
 
-    /* Card enter (hung on the wall) and leave (taken back off it) */
+    /* Card enter and leave */
     .gb-enter { animation: gbEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
     @keyframes gbEnter { from { opacity: 0; transform: translateY(-10px); } }
     .gb-card.gb-leaving { animation: gbLeave 0.24s cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
     @keyframes gbLeave { to { opacity: 0; transform: translateY(-16px) scale(0.98); } }
-
-    .gb-body { padding: 14px 16px 16px; }
-    .gb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-
-    /* Hang tag: the bike's name on a luggage-style tag with a punched eyelet */
-    .gb-tag {
-      position: relative; display: inline-flex; align-items: center; min-width: 0; max-width: 100%;
-      margin: 0; padding: 5px 12px 5px 24px;
-      background: var(--surface3); color: var(--text);
-      clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%);
-      border-radius: 0 6px 6px 0;
-      font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
-      letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.15;
-    }
-    .gb-tag::before {
-      content: ''; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
-      border-radius: 50%; background: var(--saved-card-bg); box-shadow: inset 0 0 0 1.5px var(--border-strong);
-    }
-    .gb-tag-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .gb-card.is-active .gb-tag { background: var(--orange); color: var(--on-accent); }
-    .gb-riding {
-      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--orange-text);
-    }
-    .gb-sub { margin-top: 8px; font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); }
-    .gb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .gb-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 8px; border-radius: 6px; background: var(--chip-bg);
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary);
-    }
-    .gb-chip .ic { color: var(--orange-text); }
-
-    /* Build sheet: a shop build list with dotted leaders */
-    .gb-sheet { margin: 12px 0 0; border-top: 1px solid var(--border); padding-top: 6px; }
-    .gb-row { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; }
-    .gb-row dt {
-      flex: 1 1 auto; display: flex; align-items: baseline; gap: 6px; min-width: 76px;
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
-      white-space: nowrap;
-    }
-    .gb-row dt .ic { align-self: center; }
-    .gb-row dt::after { content: ''; flex: 1; min-width: 10px; border-bottom: 1.5px dotted var(--border-strong); transform: translateY(-3px); }
-    .gb-row dd { flex: 0 1 auto; max-width: 64%; margin: 0; text-align: right; font-size: 0.8rem; font-weight: 600; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
-    .gb-row dd small { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
-    .gb-row dd.is-none { color: var(--text-muted); font-weight: 500; }
-    .gb-row dd.is-missing { color: var(--orange-text); }
-    .gb-ic-fork  { color: var(--fork-accent); }
-    .gb-ic-shock { color: var(--shock-accent); }
-    .gb-ic-front { color: var(--tyre-front); }
-    .gb-ic-rear  { color: var(--tyre-rear); }
-
-    .gb-warn {
-      display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 10px 12px;
-      border-radius: var(--radius-xs); border: 1px solid color-mix(in srgb, var(--orange) 45%, transparent);
-      background: color-mix(in srgb, var(--orange) 9%, transparent);
-      font-size: 0.8rem; line-height: 1.45; color: var(--text);
-    }
-    .gb-warn > .ic { color: var(--orange-text); margin-top: 1px; }
-    .gb-warn ul { list-style: none; display: grid; gap: 2px; }
-
-    .gb-actions { display: flex; gap: 8px; margin-top: 14px; align-items: stretch; }
-    .gb-actions .sc-load-btn { flex: 1; margin-top: 0; min-height: 44px; }
-    .gb-card.is-active .sc-load-btn {
-      border-color: var(--orange); color: var(--orange-text);
-      background: color-mix(in srgb, var(--orange) 10%, transparent);
-    }
-    .gb-actions .sc-load-btn:focus-visible, .gb-icon-btn:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
-    .gb-icon-btn {
-      width: 44px; height: 44px; flex-shrink: 0; padding: 0;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: var(--radius-xs); border: 1px solid var(--border-strong); background: transparent;
-      color: var(--text-secondary); cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .gb-icon-btn:hover { color: var(--text); background: var(--chip-bg); }
-    .gb-icon-btn.danger:hover { color: var(--danger); border-color: var(--danger); }
-
-    /* "Add bike" empty hook slot (same dashed vocabulary as Saved's empty slots) */
-    .gb-slot {
-      width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px;
-      border: 1.5px dashed var(--border-strong); border-radius: var(--radius); background: transparent;
-      color: var(--text-secondary); font-family: inherit; text-align: left; cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .gb-slot:hover { border-color: var(--orange); color: var(--text); }
-    .gb-slot:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
-    .gb-slot-hook { width: 40px; height: 40px; border-radius: 12px; background: var(--surface2); display: grid; place-items: center; color: var(--orange-text); flex-shrink: 0; }
-    .gb-slot-label { font-size: 0.88rem; font-weight: 800; color: var(--text); }
-    .gb-slot-hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
-
     .gb-skel { opacity: 0.6; animation: gbPulse 1.2s ease-in-out infinite alternate; }
     .gb-skel .gb-body { height: 132px; }
     @keyframes gbPulse { to { opacity: 0.3; } }
 
-    /* Empty + guest states */
-    .garage-empty { text-align: center; padding: 4px 0 24px; }
-    .garage-empty-stage {
-      position: relative; height: 184px; overflow: hidden; border-radius: var(--radius);
-      background: var(--surface2); border: 1px solid var(--border); color: var(--text-secondary);
-    }
-    .garage-empty-stage::before {
-      content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 5px;
-      background: var(--surface3); border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border);
-    }
-    .garage-empty-stage .gb-art { position: absolute; left: 50%; bottom: 0; width: 196px; height: 165px; margin-left: -98px; }
-    .garage-empty-title { margin: 20px 0 6px; font-size: 1.2rem; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
-    .garage-empty-sub { max-width: 320px; margin: 0 auto; font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
-    .garage-points { list-style: none; display: grid; gap: 12px; max-width: 340px; margin: 20px auto 0; text-align: left; }
-    .garage-points li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.84rem; line-height: 1.45; color: var(--text-secondary); }
-    .garage-points strong { display: block; color: var(--text); font-weight: 800; }
-    .gp-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); display: grid; place-items: center; flex-shrink: 0; color: var(--orange-text); }
-    .garage-cta { display: grid; gap: 10px; max-width: 340px; margin: 24px auto 0; }
-    .garage-cta .calc-btn:focus-visible, .garage-btn-secondary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-    .garage-btn-secondary {
-      width: 100%; min-height: 48px; padding: 12px; border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-strong); background: transparent; color: var(--text);
-      font-family: inherit; font-size: 0.86rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
-    }
-    .garage-btn-secondary:hover { border-color: var(--text-secondary); }
-    .garage-tip { margin-top: 14px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
 
     /* Bike label on Saved cards: a mini hang tag */
     .bike-label {
@@ -3380,114 +3171,14 @@
       padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--border); background: var(--surface);
     }
-    .be-cancel-btn, .be-save-btn {
-      min-height: 48px; border-radius: var(--radius-sm); font-family: inherit; cursor: pointer;
-      font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s; touch-action: manipulation;
-    }
-    .be-cancel-btn { padding: 0 18px; border: 1.5px solid var(--border-strong); background: transparent; color: var(--text-secondary); }
-    .be-cancel-btn:hover { color: var(--text); }
-    .be-save-btn { flex: 1; border: none; background: var(--orange); color: var(--on-accent); }
-    .be-save-btn:hover { background: var(--orange-dk); }
-    .be-save-btn:active { transform: scale(0.98); }
-    .be-save-btn:disabled { opacity: 0.6; cursor: progress; }
-    .be-cancel-btn:focus-visible, .be-save-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-    .be-preview {
-      position: relative; height: 124px; margin-bottom: 12px; overflow: hidden; border-radius: var(--radius-sm);
-      background: var(--surface2); border: 1px solid var(--border); color: var(--text);
-    }
-    .be-preview-art .gb-art { position: absolute; right: 8px; bottom: 4px; width: 140px; height: 116px; }
-    .be-preview-tag { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 150px); font-size: 1rem; background: var(--surface3); }
-    .be-preview-tag::before { background: var(--surface2); }
 
-    .bike-fill-btn {
-      width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px;
-      border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: transparent;
-      color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
-      cursor: pointer; transition: border-color 0.15s, color 0.15s;
-    }
-    .bike-fill-btn .ic { color: var(--orange-text); }
-    .bike-fill-btn:hover { border-color: var(--orange); }
-    .bike-fill-btn:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
+
+    .be-missing { color: var(--orange-text); }
     .be-note { margin: 8px 2px 0; font-size: 0.78rem; line-height: 1.45; color: var(--text-secondary); }
     .be-note:empty { display: none; }
 
-    .be-section { border: 0; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--border); min-width: 0; }
-    .be-sec-name {
-      display: inline-flex; align-items: center; gap: 7px; padding: 0;
-      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary);
-    }
-    fieldset.be-section > legend.be-sec-name { float: left; width: 100%; margin-bottom: 12px; }
-    fieldset.be-section > legend.be-sec-name + * { clear: both; }
-    .be-sec-ic-fork { color: var(--fork-accent); }
-    .be-sec-ic-tyre { color: var(--tyre-front); }
-    .be-sec-h { margin: 0; font-size: inherit; }
-    .be-sec-toggle {
-      width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0;
-      border: 0; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer;
-    }
-    .be-sec-toggle:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; border-radius: 6px; }
-    .be-sec-summary { flex: 1; min-width: 0; text-align: right; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .be-chev { color: var(--text-secondary); transition: transform 0.2s; }
-    .be-sec-toggle[aria-expanded="true"] .be-chev { transform: rotate(180deg); }
-    .be-sec-toggle[aria-expanded="true"] .be-sec-summary { visibility: hidden; }
-    .be-sec-body { padding-top: 10px; }
-    .be-sec-body[hidden] { display: none; }
 
-    .be-field { margin: 0 0 14px; min-width: 0; border: 0; padding: 0; }
-    .be-label {
-      display: block; margin-bottom: 6px; padding: 0;
-      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary);
-    }
-    .be-opt { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
-    .be-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .be-field-year { max-width: 50%; padding-right: 5px; }
-    .be-input.auth-input { padding: 12px 14px; font-weight: 600; }
-    .be-input[aria-invalid="true"] { border-color: var(--danger); }
-    .selector-box.has-error { border-color: var(--danger); }
-    .be-unit { position: relative; }
-    .be-unit .be-input { padding-right: 52px; }
-    .be-unit .kg-badge {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none;
-      background: var(--chip-bg); color: var(--text-secondary); font-size: 0.72rem; font-weight: 700;
-      padding: 4px 8px; border-radius: var(--radius-xs);
-    }
-    .be-error { display: flex; gap: 6px; margin-top: 6px; font-size: 0.78rem; font-weight: 600; line-height: 1.4; color: var(--danger); }
-    .be-error:empty { display: none; }
-    .be-hint { margin-top: 6px; font-size: 0.74rem; color: var(--text-muted); }
-    .be-hint[hidden] { display: none; }
-
-    /* Segmented radios (category, wheels): same look as .rs-btn, real radio semantics */
-    .be-seg { position: relative; display: grid; gap: 6px; }
-    .be-seg-cat { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .be-seg-ws  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .be-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-    .be-seg label {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      min-height: 44px; padding: 6px 2px; border-radius: var(--radius-xs);
-      border: 1.5px solid var(--border); background: var(--surface2); color: var(--text-secondary);
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; text-align: center;
-      line-height: 1.15; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .be-seg label:active { transform: scale(0.96); }
-    .be-seg input:checked + label { background: var(--orange); border-color: var(--orange); color: var(--on-accent); }
-    .be-seg input:focus-visible + label { outline: 2px solid var(--text); outline-offset: 2px; }
-    .be-seg-art .gb-art { width: 46px; height: 38px; }
-
-    .be-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 8px; }
-    .be-toggle-row > label:first-child {
-      flex: 1; display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer;
-      font-size: 0.86rem; font-weight: 700; color: var(--text);
-    }
-    .be-zap { color: var(--orange-text); }
-    .be-wheel { padding: 12px 0 4px; border-top: 1px dashed var(--border); }
-    .be-wheel-name { margin-bottom: 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-    .be-wheel-front { color: var(--tyre-front); }
-    .be-wheel-rear  { color: var(--tyre-rear); }
-    .bike-sheet .selector-box { min-width: 0; }
-    .be-missing { color: var(--orange-text); }
 
     /* ── Searchable dropdowns (makeSearchablePanel) ── */
     .cs-panel[data-searchable] { padding-top: 0; }
@@ -3508,113 +3199,9 @@
     .cs-option.cs-active { background: var(--toggle-active); color: var(--text); outline: 2px solid var(--orange-text); outline-offset: -2px; }
     .cs-empty { padding: 18px 16px 20px; font-size: 0.84rem; line-height: 1.45; color: var(--text-secondary); text-align: center; }
 
-    /* ── Setups on this bike: job tickets hanging off the card ── */
-    .gb-chip-count .ic { color: var(--text-secondary); }
-    .gb-chip-count.is-zero { color: var(--text-muted); }
-    .gb-setups { border-top: 1.5px dashed var(--border-strong); position: relative; }
-    .gb-setups::before, .gb-setups::after { /* perforation notches */
-      content: ''; position: absolute; top: -8px; width: 14px; height: 14px; border-radius: 50%;
-      background: var(--bg); border: 1px solid var(--border);
-    }
-    .gb-setups::before { left: -8px; }
-    .gb-setups::after  { right: -8px; }
-    .gb-card.is-active .gb-setups::before, .gb-card.is-active .gb-setups::after { border-color: var(--orange); }
-    .gb-setups-toggle {
-      width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 16px;
-      border: 0; background: transparent; color: var(--text); font-family: inherit; text-align: left; cursor: pointer;
-      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-    }
-    .gb-setups-toggle:focus-visible { outline: 2px solid var(--orange-text); outline-offset: -4px; border-radius: 12px; }
-    .gb-setups-title { flex: 1; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
-    .gb-setups-count {
-      min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--chip-bg); color: var(--text); font-size: 0.74rem; font-weight: 800;
-    }
-    .gb-setups.is-open:not(.is-empty) .gb-setups-count { background: var(--orange); color: var(--on-accent); }
-    .gb-setups-chev { color: var(--text-secondary); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-    .gb-setups-toggle[aria-expanded="true"] .gb-setups-chev { transform: rotate(180deg); }
-    .gb-setups-body { padding: 0 12px 14px; }
-    .gb-setups-body[hidden] { display: none; }
-    .gb-tickets { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
-    .gb-ticket {
-      position: relative; padding: 12px 12px 10px; border-radius: var(--radius-sm);
-      background: var(--surface2); border: 1px solid var(--border);
-    }
-    .gb-ticket::before { /* punched eyelet: it hangs off the card like a job ticket */
-      content: ''; position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--saved-card-bg); box-shadow: inset 0 0 0 1.5px var(--border-strong);
-    }
-    .gb-setups-body.is-opening .gb-ticket { animation: gbTicketIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
-    .gb-setups-body.is-closing .gb-ticket { animation: gbTicketOut 0.16s cubic-bezier(0.4, 0, 1, 1) both; }
-    .gb-setups-body.is-opening .gb-setups-empty { animation: gbTicketIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .gb-setups-body.is-closing .gb-setups-empty { animation: gbTicketOut 0.16s cubic-bezier(0.4, 0, 1, 1) both; }
-    @keyframes gbTicketIn  { from { opacity: 0; transform: translateY(-10px) rotate(-0.6deg); } }
-    @keyframes gbTicketOut { to   { opacity: 0; transform: translateY(-8px); } }
-    .gb-ticket-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-right: 16px; }
-    .gb-ticket-name { margin: 0; font-size: 0.98rem; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
-    .gb-ticket-kind {
-      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
-    }
-    .gb-ticket-meta { margin-top: 2px; font-size: 0.74rem; color: var(--text-muted); }
-    .gb-tn-list { margin: 10px 0 0; display: grid; gap: 6px; }
-    .gb-tn { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; gap: 8px; }
-    .gb-tn dt {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
-    }
-    .gb-tn dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-    .gb-tn-psi b { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; line-height: 1; }
-    .gb-tn-unit { margin-left: 3px; font-size: 0.66rem; font-weight: 700; color: var(--text-muted); }
-    .gb-tn-fork  dt .ic, .gb-tn-fork  .gb-tn-psi b { color: var(--fork-accent); }
-    .gb-tn-shock dt .ic, .gb-tn-shock .gb-tn-psi b { color: var(--shock-accent); }
-    .gb-tn-front dt .ic, .gb-tn-front .gb-tn-psi b { color: var(--tyre-front); }
-    .gb-tn-rear  dt .ic, .gb-tn-rear  .gb-tn-psi b { color: var(--tyre-rear); }
-    .gb-tn-psi b.gb-tn-coil { font-size: 1.05rem; color: var(--text-secondary) !important; }
-    .gb-tn-damp { font-size: 0.78rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-    .gb-tn-mark {
-      padding: 2px 7px; border-radius: 5px; background: var(--chip-bg);
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary);
-    }
-    .gb-ticket-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--border); }
-    .gb-tk-btn {
-      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px;
-      border-radius: var(--radius-xs); border: 1px solid var(--border-strong); background: transparent;
-      color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-      transition: border-color 0.15s, background 0.15s, transform 0.1s; touch-action: manipulation;
-    }
-    .gb-tk-btn .ic { color: var(--text-secondary); }
-    .gb-tk-btn:hover { background: var(--chip-bg); }
-    .gb-tk-btn:active { transform: scale(0.97); }
-    .gb-tk-btn:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
-    .gb-tk-btn.is-load { flex: 1; border-color: color-mix(in srgb, var(--orange) 60%, transparent); }
-    .gb-tk-btn.is-load .ic { color: var(--orange-text); }
-    .gb-setups-empty {
-      display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--radius-sm);
-      border: 1.5px dashed var(--border-strong); color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5;
-    }
-    .gb-setups-empty .ic { color: var(--text-muted); flex-shrink: 0; margin-top: 2px; }
-    .gb-setups-empty strong { color: var(--text); }
 
-    /* ── Specs sheet ── */
-    .specs-sheet .bike-sheet-head { align-items: flex-start; }
-    .specs-head-text { min-width: 0; padding-top: 2px; }
-    .specs-eyebrow { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 2px; }
-    .specs-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
-    .specs-meta > div { padding: 8px 10px; border-radius: var(--radius-xs); background: var(--surface2); }
-    .specs-meta dt { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-    .specs-meta dd { margin: 2px 0 0; font-size: 0.86rem; font-weight: 700; color: var(--text); }
-    .specs-part { padding: 16px 0; border-top: 1px solid var(--border); }
-    .specs-part:first-of-type { border-top: 0; padding-top: 4px; }
-    .specs-part .rc-psi { margin: 14px 0 10px; }
-    .specs-part .psi-num { font-size: 3.2rem; }
-    .specs-part .meta-chips { margin-bottom: 4px; }
-    .specs-part .sc-preview-block { border-top: 0; padding-top: 0; margin-top: 0; }
-    .specs-part .sc-preview-block .damping-section { margin-top: 16px; padding-top: 16px; }
-    .specs-meta.is-tyre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .specs-tyres { display: grid; gap: 10px; }
-    .specs-tyre .tyre-sc-psi { font-size: 2rem; margin: 4px 0 8px; }
-    .specs-tyre .tyre-sc-model { font-size: 0.9rem; }
+
+
     .bike-sheet .cs-value.is-unset { color: var(--text-secondary); font-weight: 500; }
 
     /* Reduced motion */
@@ -3895,8 +3482,8 @@
       .th-seg-btn { padding: 0 7px; font-size: 0.8125rem; }
       .th-wfield { padding-left: 9px; }
       .th-wfield input { font-size: 1.125rem; }
-      .th-wfield .th-unit { display: none; } /* the unit moves into the label to leave room for 105.5 */
-      .th-wfield:not(.th-ebike) .th-wfield-k::after { content: " · kg" / ""; }
+      .th-weights .th-unit { display: none; } /* the unit moves into the label to leave room for 105.5 */
+      .th-weights > .th-wfield:not(.th-ebike) .th-wfield-k::after { content: " · kg" / ""; }
       .th-ebike { padding: 0 8px; }
       .th-headline { font-size: 2.75rem; }
       .th-headline.is-long { font-size: 2.125rem; }
@@ -3922,9 +3509,7 @@
     .sc-damp-chip-label, .damping-heading, .damp-ct-chip, .damp-row-label,
     .roast-field label, .roast-eyebrow, .fixit-card-component, .fixit-baseline-eyebrow,
     .settings-group-title, .saved-active-badge, .tubeless-label, .fixit-section-label,
-    .tyre-sc-label, .garage-count, .gb-riding, .gb-chip, .gb-row dt, .bike-label,
-    .be-sec-name, .be-label, .be-seg label, .be-wheel-name, .gb-setups-title,
-    .gb-ticket-kind, .gb-tn dt, .gb-tn-mark, .specs-eyebrow, .specs-meta dt,
+    .tyre-sc-label, .garage-count, .gb-row dt, .bike-label, .gb-tn dt,
     .th-wfield-k {
       font-family: var(--font-ui); font-weight: 600; letter-spacing: 0; text-transform: none;
     }
@@ -3933,24 +3518,21 @@
       font-size: 0.9375rem; line-height: 1.2; color: var(--text);
     }
     .th-wfield-k, .rc-type-tag, .chip .chip-label, .damp-row-label,
-    .sc-result-label, .tyre-sc-label, .gb-row dt, .specs-meta dt, .specs-eyebrow, .be-label,
-    .be-wheel-name, .gb-setups-title, .gb-ticket-kind, .gb-tn dt, .fixit-card-component,
+    .sc-result-label, .tyre-sc-label, .gb-row dt, .gb-tn dt, .fixit-card-component,
     .roast-field label, .roast-eyebrow, .sag-corrector-label, .hist-form-title,
     .edit-banner-label, .loaded-banner-label, .th-sheet .edit-banner-label, .th-sheet .loaded-banner-label {
       font-size: 0.8125rem; line-height: 1.25;
     }
-    .gb-chip, .gb-tn-mark, .saved-active-badge, .tubeless-label, .garage-count, .gb-riding,
+    .saved-active-badge, .tubeless-label, .garage-count,
     .bike-label, .sc-damp-chip-label, .damp-ct-chip, .cs-group-label { font-size: 0.75rem; }
     .rc-type-tag { color: var(--part, var(--text-secondary)); }
 
     /* Buttons: sentence case in the UI face (the Calculate bars stay as they are) */
     .save-trigger-btn, .sc-action-btn.save-edit-btn, .loaded-banner-update, .loaded-banner-unload,
-    .rs-btn, .sc-load-btn, .garage-add-btn, .garage-btn-secondary, .be-cancel-btn, .be-save-btn,
-    .bike-fill-btn, .th-reset, .rc-toggle-btn, .sc-toggle-btn, .subtab-btn, .unit-toggle button {
+    .rs-btn, .sc-load-btn, .garage-add-btn, .th-reset, .rc-toggle-btn, .sc-toggle-btn, .subtab-btn, .unit-toggle button {
       font-family: var(--font-ui); font-weight: 600; letter-spacing: 0; text-transform: none;
     }
-    .save-trigger-btn, .th-reset, .sc-load-btn, .garage-add-btn, .garage-btn-secondary,
-    .be-cancel-btn, .be-save-btn, .subtab-btn { font-size: 0.9375rem; }
+    .save-trigger-btn, .th-reset, .sc-load-btn, .garage-add-btn, .subtab-btn { font-size: 0.9375rem; }
     .rc-toggle-btn, .sc-toggle-btn, .unit-toggle button { font-size: 0.875rem; }
 
     /* Result card: the spec lines are one sheet with dotted leaders (like the
@@ -3987,13 +3569,12 @@
     .sc-result-box, .tyre-sc-box { background: none; border-radius: 0; padding: 2px 14px 4px 0; }
     .sc-result-box + .sc-result-box, .tyre-sc-box + .tyre-sc-box { padding-left: 14px; padding-right: 0; border-left: 1px solid var(--rule); }
     .tyre-sc-box.front-box, .tyre-sc-box.rear-box { border-top: 0; }
-    .specs-tyre.tyre-sc-box { padding: 0; border-left: 0; }
 
     /* One shape language */
     .sag-modal { border-radius: 8px; }
     .sag-modal-target, .hist-save-btn, .roast-field input, .fixit-baseline, .gp-ic { border-radius: var(--radius-sm); }
     .roast-btn, .roast-share-btn, .onb-next-btn, .onb-welcome-btn-start, .whatsnew-cta,
-    .fixit-card, .roast-card, .auth-card, .gb-slot-hook { border-radius: var(--radius); }
+    .fixit-card, .roast-card, .auth-card { border-radius: var(--radius); }
     .hist-sheet, .replace-sheet, .bike-sheet { border-radius: 10px 10px 0 0; }
     .hist-feel-badge, .mod-pill, .roast-grade { border-radius: var(--radius-xs); }
     /* Modal scrims: a plain dim, no blur */
@@ -4140,7 +3721,7 @@
     }
     .th-action-row { display: flex; gap: var(--space-2); }
     .th-actions .save-strip { display: block; flex: 1; min-width: 0; margin: 0; animation: none; }
-    .th-primary.save-trigger-btn {
+    .th-primary {
       display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%;
       min-height: 52px; padding: 0 var(--space-4) 0 18px; border: 0; border-radius: var(--radius);
       background: var(--ember); color: var(--on-ember); cursor: pointer;
@@ -4264,6 +3845,232 @@
     /* Hero readout on Tyres */
     .th-ro-front .th-ro-k { color: var(--hero-gold); }
     .th-ro-rear .th-ro-k { color: var(--hero-teal); }
+    /* ════════════════════════════════════════════════════════════════════
+       Garage (spec: ui-designer, Dec 2026). Every bike stands on its wheels:
+       the one you ride big, under "Riding"; the rest small, under "Other bikes".
+       Tickets tear along Setup's perforation; the specs sheet and the editor
+       reuse Setup's job-card components.
+       ════════════════════════════════════════════════════════════════════ */
+    :root, body { --peg-wall: var(--bg); --peg-paint: var(--base-3); } /* bike strips sit on the page colour */
+
+    /* Page head: page title in the display face, count, Add bike as an outline button */
+    .garage-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-5); }
+    .garage-title { margin: 0; font: 900 2.25rem/0.9 var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--text); }
+    .garage-count { margin-top: var(--space-2); font: 600 0.8125rem/1.2 var(--font-ui); color: var(--text-muted); }
+    .garage-count b { color: var(--text); font-weight: 600; }
+    .garage-add-btn {
+      display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 var(--space-4) 0 var(--space-3);
+      border: 1px solid var(--border-strong); border-radius: var(--radius); background: transparent; color: var(--text);
+      font: 600 0.9375rem/1 var(--font-ui); cursor: pointer;
+    }
+    .garage-add-btn .ic { color: var(--ember-ink); }
+    .garage-add-btn:hover { background: var(--base-2); }
+    .garage-add-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .garage-add-btn[aria-disabled="true"] { color: var(--text-muted); border-color: var(--border); cursor: not-allowed; }
+    .garage-add-btn[aria-disabled="true"] .ic { color: var(--text-muted); }
+    .garage-full-note { margin: calc(-1 * var(--space-3)) 0 var(--space-5); } /* a .th-status line */
+    .garage-inner .th-group + .th-group { margin-top: var(--space-6); }
+
+    /* Card: one surface. No border, no ring: the floor and the plate tag carry "riding". */
+    .gb-card { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--base-2); }
+    .gb-card + .gb-card { margin-top: var(--space-3); }
+    .gb-top { display: grid; grid-template-columns: 124px minmax(0, 1fr); }
+    .gb-card.is-active .gb-top { display: block; }
+
+    /* Stage: a strip of wall; the bike stands on its bottom edge. The card itself is the floor. */
+    .gb-stage { position: relative; height: 112px; overflow: hidden; background: var(--peg-wall); box-shadow: inset 0 -1px 0 var(--edge); } /* wall; the card below is the floor */
+    .gb-stage .gb-art { position: absolute; left: 50%; bottom: 1px; width: 112px; height: 94px; margin-left: -56px; } /* stands on the floor edge */
+    .gb-card.is-active .gb-stage { height: 212px; }
+    .gb-card.is-active .gb-stage .gb-art { width: 232px; height: 195px; margin-left: -116px; }
+
+    /* Bike art (bikePhotoHTML): unchanged poses, plus the shadow-board silhouette */
+    .gb-art { position: relative; display: block; }
+    .gb-art .gb-bike { position: absolute; inset: 0; z-index: 1; }
+    .gb-art .gb-frame { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 84%; }
+    .gb-art .gb-shadow { position: absolute; left: 10%; right: 6%; bottom: -3px; height: 12px; border-radius: 50%; background: radial-gradient(closest-side, var(--shadow-ground), var(--shadow-ground-0)); opacity: 0.9; }
+    .is-active .gb-art .gb-frame { transform: scaleY(0.972); }
+    .gb-art.is-outline .gb-shadow { display: none; }
+    .gb-silhouette { display: block; width: 100%; height: 100%; background: var(--peg-paint);
+      -webkit-mask: var(--src) 50% 100% / contain no-repeat; mask: var(--src) 50% 100% / contain no-repeat; }
+
+    /* Identity: hang tag, make, category marker */
+    .gb-body { min-width: 0; padding: var(--space-3) var(--space-4) 0 var(--space-3); }
+    .gb-card.is-active .gb-body { padding: var(--space-4) var(--space-4) 0; }
+    .gb-tag {
+      position: relative; display: inline-flex; align-items: center; min-width: 0; max-width: 100%; margin: 0;
+      padding: 4px 10px 3px 22px; background: var(--base-3); color: var(--text);
+      clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font: 800 1.25rem/1.1 var(--font-display); letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .gb-tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--base-2); box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+    .gb-tag-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .gb-card.is-active .gb-tag { font-size: 1.5rem; background: var(--grade-sel-bg); color: var(--grade-sel-ink); box-shadow: inset 0 -3px 0 var(--ember); }
+    .gb-sub { margin: var(--space-2) 0 0; font: 600 0.9375rem/1.3 var(--font-ui); color: var(--text); overflow-wrap: anywhere; }
+    .gb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: var(--space-1) 0 0; font: 600 0.8125rem/1.3 var(--font-ui); color: var(--text-secondary); }
+    .gb-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+    .gb-meta .th-grade { width: 12px; height: 12px; }
+    .gb-meta .ic { width: 14px; height: 14px; color: var(--ember-ink); }
+
+    /* Missing part: one status line (the build sheet row marks which) */
+    .gb-status { margin: var(--space-3) var(--space-4) 0; }
+
+    /* Actions: the bike's one job + Edit. Delete lives in the editor. */
+    .gb-actions { display: flex; gap: var(--space-2); padding: var(--space-4) var(--space-4) 0; }
+    .gb-ride {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-4);
+      border: 1px solid var(--border-strong); border-radius: var(--radius); background: transparent; color: var(--text);
+      font: 600 0.9375rem/1 var(--font-ui); cursor: pointer;
+    }
+    .gb-ride .ic { width: 18px; height: 18px; color: var(--text-secondary); }
+    .gb-ride:hover { background: var(--base-4); }
+    .gb-ride.th-primary { justify-content: space-between; min-height: 52px; border: 0; background: var(--ember); color: var(--on-ember); font: 900 1.25rem/1 var(--font-display); }
+    .gb-ride.th-primary:hover { background: var(--ember-hi); }
+    .gb-ride.th-primary .ic { color: var(--on-ember); }
+    .gb-icon-btn { flex: none; display: grid; place-items: center; width: 48px; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); background: transparent; color: var(--text-secondary); cursor: pointer; }
+    .gb-card.is-active .gb-icon-btn { width: 52px; }
+    .gb-icon-btn:hover { background: var(--base-4); color: var(--text); }
+    .gb-ride:focus-visible, .gb-icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    /* Drawers: two disclosure rows at the foot of every card (same shape as Setup's "Fork details") */
+    .gb-drawers { margin-top: var(--space-4); }
+    .gb-drawer-btn {
+      display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 48px; padding: 0 var(--space-4);
+      border: 0; background: none; box-shadow: inset 0 1px 0 var(--rule); color: var(--text); text-align: left;
+      font: 600 0.9375rem/1.2 var(--font-ui); cursor: pointer;
+    }
+    .gb-drawer-btn:hover { background: var(--base-3); }
+    .gb-drawer-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus); }
+    .gb-drawer-btn > .ic:first-child { width: 18px; height: 18px; color: var(--text-muted); }
+    .gb-drawer-sum { flex: 1; min-width: 0; text-align: right; font: 500 0.875rem/1.2 var(--font-ui); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gb-drawer-chev { flex: none; color: var(--text-muted); }
+    .gb-drawer-btn[aria-expanded="true"] .gb-drawer-chev { rotate: 180deg; }
+    .gb-drawer-btn.is-static { cursor: default; color: var(--text-secondary); }
+    .gb-drawer-btn.is-static:hover { background: none; }
+
+    /* Setups: job tickets filed under the bike. Perforation between tickets (Setup's tear line). */
+    .gb-tickets { list-style: none; margin: 0; padding: 0; }
+    .gb-ticket { padding: var(--space-3) var(--space-4) 0; }
+    .gb-ticket-name { margin: 0; font: 600 1rem/1.25 var(--font-ui); color: var(--text); }
+    .gb-ticket-meta { margin: 2px 0 0; font: 500 0.875rem/1.3 var(--font-ui); color: var(--text-secondary); }
+    .gb-tn-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin: var(--space-3) 0 0; }
+    .gb-tn { --part: var(--text); min-width: 0; }
+    .gb-tn-fork, .gb-tn-front { --part: var(--fork-accent); }
+    .gb-tn-shock, .gb-tn-rear { --part: var(--shock-accent); }
+    .gb-tn dt { font: 600 0.8125rem/1.2 var(--font-ui); color: var(--part); }
+    .gb-tn-psi { display: flex; align-items: baseline; gap: 3px; margin: 2px 0 0; font: 800 2rem/1 var(--font-display); color: var(--part); }
+    .gb-tn-psi small { font: 600 0.8125rem/1 var(--font-ui); color: var(--text-secondary); }
+    .gb-tn-codes { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2px var(--space-2); align-items: baseline; margin-top: var(--space-2); }
+    .gb-tn-codes dt { font: 700 0.75rem/1.3 var(--font-ui); color: var(--text-muted); }
+    .gb-tn-codes dd { margin: 0; font: 600 0.9375rem/1.3 var(--font-ui); color: var(--text); }
+    .gb-tn-marks { margin-top: var(--space-2); font: 500 0.8125rem/1.3 var(--font-ui); color: var(--text-secondary); }
+    .gb-tn-coil { font: 600 0.9375rem/1.3 var(--font-ui); color: var(--text); }
+    .gb-ticket-actions { display: grid; grid-template-columns: 1fr 1fr; margin: var(--space-3) calc(-1 * var(--space-4)) 0; box-shadow: inset 0 1px 0 var(--rule); }
+    .gb-tk-btn { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; border: 0; background: none; color: var(--text); font: 600 0.875rem/1 var(--font-ui); cursor: pointer; }
+    .gb-tk-btn + .gb-tk-btn { box-shadow: inset 1px 0 0 var(--rule); }
+    .gb-tk-btn .ic { color: var(--text-muted); }
+    .gb-tk-btn.is-load { color: var(--ember-ink); }
+    .gb-tk-btn.is-load .ic { color: var(--ember-ink); }
+    .gb-tk-btn:hover { background: var(--base-3); }
+    .gb-tk-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus); }
+
+    /* Build sheet: Setup's sheet lines, UI type */
+    .gb-sheet { margin: 0; padding: var(--space-1) var(--space-4) var(--space-3); }
+    .gb-row { display: flex; align-items: baseline; gap: var(--space-2); min-height: 36px; padding: 6px 0 2px; }
+    .gb-row dt { flex: none; display: flex; align-items: center; gap: 6px; font: 500 0.9375rem/1.25 var(--font-ui); color: var(--text-secondary); }
+    .gb-row dt .ic { width: 16px; height: 16px; color: var(--text-muted); }
+    .gb-row .th-lead { translate: 0 -4px; align-self: auto; }
+    .gb-row dd { flex: 0 1 auto; max-width: 64%; margin: 0; text-align: right; font: 600 0.9375rem/1.3 var(--font-ui); color: var(--text); overflow-wrap: anywhere; }
+    .gb-row dd small { display: block; font: 500 0.8125rem/1.3 var(--font-ui); color: var(--text-secondary); }
+    .gb-row dd.is-none { color: var(--text-muted); font-weight: 500; }
+    .gb-row dd.is-missing { color: var(--ember-ink); }
+    .gb-row dd.is-missing .ic { width: 14px; height: 14px; vertical-align: -2px; }
+    .gb-ic-fork, .gb-ic-front { color: var(--fork-accent) !important; }
+    .gb-ic-shock, .gb-ic-rear { color: var(--shock-accent) !important; }
+
+    /* Empty + guest: the shadow board (painted outline where the bike will hang) */
+    .garage-empty { text-align: center; }
+    .garage-empty-stage { position: relative; height: 208px; overflow: hidden; background: var(--peg-wall); box-shadow: inset 0 -1px 0 var(--edge); }
+    .garage-empty-stage .gb-art { position: absolute; left: 50%; bottom: 1px; width: 220px; height: 185px; margin-left: -110px; }
+    .garage-empty-title { margin: var(--space-5) 0 0; font: 600 1.25rem/1.25 var(--font-ui); color: var(--text); text-wrap: balance; }
+    .garage-empty-sub { max-width: 34ch; margin: var(--space-2) auto 0; font: 400 0.9375rem/1.5 var(--font-ui); color: var(--text-secondary); text-wrap: pretty; }
+    .garage-cta { display: grid; gap: var(--space-2); margin-top: var(--space-5); }
+    .garage-cta .th-reset { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; color: var(--text); }
+    .garage-cta .th-reset .ic { color: var(--ember-ink); }
+
+    /* Sheets (specs + editor): the page colour, so Setup's panels drop in unchanged */
+    .bike-sheet { background: var(--base-1); border: 0; border-top: 1px solid var(--edge); border-radius: 10px 10px 0 0; box-shadow: var(--shadow-pop); }
+    .bike-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); border: 0; box-shadow: inset 0 -1px 0 var(--rule); }
+    .specs-sheet .bike-sheet-head { align-items: flex-start; padding-top: var(--space-4); }
+    .specs-sheet .bike-sheet-close { margin-top: -10px; }
+    .bike-sheet-title { margin: 0; font: 600 1.25rem/1.25 var(--font-ui); color: var(--text); }
+    .specs-head-text { flex: 1; min-width: 0; }
+    .specs-head-text .bike-sheet-title { overflow-wrap: anywhere; }
+    .specs-meta-line { margin: 2px 0 0; font: 500 0.875rem/1.35 var(--font-ui); color: var(--text-secondary); }
+    .bike-sheet-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius); background: none; color: var(--text-secondary); }
+    .bike-sheet-close:hover { background: var(--base-2); color: var(--text); }
+    .bike-sheet-close:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .bike-sheet-body { padding: var(--space-4) var(--space-4) var(--space-5); }
+    .bike-sheet-foot { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); border: 0; background: var(--base-1); box-shadow: inset 0 1px 0 var(--rule); }
+    .bike-sheet-foot .th-primary { flex: 1; }
+
+    /* Specs sheet: the setup sheet's part blocks on one surface */
+    .specs-body { padding: var(--space-3) var(--space-4) var(--space-4); }
+    .specs-sheet .specs-parts { border-radius: var(--radius); background: var(--base-2); }
+    .specs-fork, .specs-front { --part: var(--fork-accent); }
+    .specs-shock, .specs-rear { --part: var(--shock-accent); }
+
+    /* Editor: Setup's groups and controls */
+    .bike-sheet .th-group:first-child { margin-top: 0; }
+    .be-fill { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; min-height: 48px; margin-bottom: var(--space-5);
+      border: 1px solid var(--border-strong); border-radius: var(--radius); background: transparent; color: var(--text); font: 600 0.9375rem/1 var(--font-ui); }
+    .be-fill { cursor: pointer; }
+    .be-fill .ic { color: var(--ember-ink); }
+    .be-fill:hover { background: var(--base-2); }
+    .be-fill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .be-fill + .be-note { margin: calc(-1 * var(--space-4)) 0 var(--space-5); }
+    .be-cells-bike { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px; }
+    .be-cell input { width: 100%; }
+    .th-grades.th-grades-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .be-cat .th-grade-btn { flex-direction: column; gap: 5px; min-height: 56px; font-size: 0.8125rem; }
+    .th-panel + .th-field-k { margin-top: var(--space-3); }
+    .be-error { display: flex; align-items: flex-start; gap: 6px; margin: 6px 0 0; font: 600 0.8125rem/1.3 var(--font-ui); color: var(--danger); }
+    .be-error:empty { display: none; }
+    .be-error .ic { flex: none; margin-top: 1px; }
+    .be-delete { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 48px; margin-top: var(--space-6); padding: 0;
+      border: 0; box-shadow: inset 0 1px 0 var(--rule); background: none; color: var(--danger); font: 600 0.9375rem/1 var(--font-ui); cursor: pointer; }
+    .be-delete[hidden] { display: none; }
+    .be-delete:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    @media (max-width: 374px) {
+      .gb-top { grid-template-columns: 108px minmax(0, 1fr); }
+      .garage-title { font-size: 2rem; }
+    }
+
+    /* Status lines (missing part, garage full): Setup's .th-status shape */
+    .gb-status, .garage-full-note { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-left: var(--space-3); border-radius: var(--radius); background: var(--ember-tint); }
+    .garage-full-note { padding-right: var(--space-3); font: 600 0.875rem/1.35 var(--font-ui); color: var(--text); }
+    .gb-status .th-status-name { white-space: normal; }
+    /* Bike art on the floor elsewhere (Setup Riding menu) */
+    .gb-art.on-floor .gb-frame { transform: scaleY(0.972); }
+    /* Skeleton */
+    .gb-skel .gb-stage { height: 212px; }
+    /* Editor: real radios behind the grade tracks */
+    .be-radios input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+    .be-radios input:checked + .th-grade-btn { background: var(--grade-sel-bg); color: var(--grade-sel-ink); box-shadow: inset 0 -3px 0 var(--ember); }
+    .be-radios input:focus-visible + .th-grade-btn { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .be-radios { position: relative; border: 0; margin: 0; min-width: 0; }
+    .be-cell input[type="text"] { font-size: 1.125rem; }
+    .be-cells-bike .th-wfield:first-child { box-shadow: none; }
+    .be-cells-bike .th-wfield:first-child:focus-within { box-shadow: inset 0 0 0 2px var(--focus); }
+    .be-cells-bike .th-wfield.is-invalid, .th-panel .be-cell.is-invalid { box-shadow: inset 0 0 0 2px var(--danger); }
+    .bike-sheet .th-line.has-error { box-shadow: inset 0 0 0 2px var(--danger); }
+    .bike-sheet .th-wfield .th-unit { flex: none; }
+    /* The shared header's tagline is helper copy; the Garage title carries the screen */
+    #app-content[data-tab="garage"] .container > header p { display: none; }
+    .gb-tn > dd, .gb-tickets > li { margin: 0; }
+    .th-cell-pick .cs-value.is-unset { font-size: 0.9375rem; font-weight: 500; color: var(--text-muted); }
+    .bike-sheet .th-primary:disabled { opacity: 0.6; cursor: progress; }
+    .specs-parts .jc-part { padding-bottom: var(--space-2); }
+
   </style>
 </head>
 <body>
@@ -4416,7 +4223,7 @@
 <div class="hist-backdrop" id="hist-backdrop" onclick="if(event.target===this)closeHistoryModal()">
   <div class="hist-sheet" onclick="event.stopPropagation()">
     <div class="hist-header">
-      <div class="hist-title"><svg class="ic ic-5" aria-hidden="true"><use href="#i-history"/></svg> <span id="hist-modal-title">Ride History</span></div>
+      <div class="hist-title"><svg class="ic ic-5" aria-hidden="true"><use href="#i-history"/></svg> <span id="hist-modal-title">Ride history</span></div>
       <button class="hist-close" onclick="closeHistoryModal()" aria-label="Close"><svg class="ic ic-5" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div id="hist-modal-body"></div>
@@ -4433,217 +4240,172 @@
     </div>
     <form class="bike-sheet-body" id="bike-form" novalidate onsubmit="event.preventDefault(); submitBikeEditor();">
 
-      <div class="be-preview" aria-hidden="true">
-        <div class="be-preview-art" id="be-preview-art"></div>
-        <span class="gb-tag be-preview-tag"><span class="gb-tag-text" id="be-preview-name">New bike</span></span>
-      </div>
-
-      <button type="button" class="bike-fill-btn" onclick="fillBikeFromCalculator()">
-        <svg class="ic ic-4" aria-hidden="true"><use href="#i-clipboard-paste"/></svg> Fill from current calculator
+      <button type="button" class="be-fill" onclick="fillBikeFromCalculator()">
+        <svg class="ic ic-4" aria-hidden="true"><use href="#i-clipboard-paste"/></svg> Copy from Setup
       </button>
       <p class="be-note" id="be-fill-note" role="status" aria-live="polite"></p>
 
-      <fieldset class="be-section">
-        <legend class="be-sec-name">The bike</legend>
-        <div class="be-field">
-          <label class="be-label" for="be-name">Name</label>
-          <input class="auth-input be-input" id="be-name" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"
-                 placeholder="e.g. Enduro Rig" aria-describedby="be-err-name" aria-required="true">
-          <p class="be-error" id="be-err-name"></p>
-        </div>
-        <div class="be-grid-2">
-          <div class="be-field">
-            <label class="be-label" for="be-brand">Brand <span class="be-opt">optional</span></label>
-            <input class="auth-input be-input" id="be-brand" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Santa Cruz" aria-describedby="be-err-brand">
-            <p class="be-error" id="be-err-brand"></p>
+      <section class="th-group" aria-labelledby="be-grp-bike">
+        <h3 class="th-group-h" id="be-grp-bike">The bike</h3>
+        <div class="th-panel">
+          <div class="th-cells" style="grid-template-columns: 1fr">
+            <label class="th-wfield be-cell" for="be-name">
+              <span class="th-wfield-k">Name</span>
+              <span class="th-wfield-v"><input id="be-name" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"
+                placeholder="e.g. Winter hack" aria-describedby="be-err-name" aria-required="true"></span>
+            </label>
           </div>
-          <div class="be-field">
-            <label class="be-label" for="be-model">Model <span class="be-opt">optional</span></label>
-            <input class="auth-input be-input" id="be-model" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Megatower" aria-describedby="be-err-model">
-            <p class="be-error" id="be-err-model"></p>
+          <div class="be-cells-bike">
+            <label class="th-wfield be-cell" for="be-brand">
+              <span class="th-wfield-k">Brand</span>
+              <span class="th-wfield-v"><input id="be-brand" type="text" maxlength="60" autocomplete="off" placeholder="Optional" aria-describedby="be-err-brand"></span>
+            </label>
+            <label class="th-wfield be-cell" for="be-model">
+              <span class="th-wfield-k">Model</span>
+              <span class="th-wfield-v"><input id="be-model" type="text" maxlength="60" autocomplete="off" placeholder="Optional" aria-describedby="be-err-model"></span>
+            </label>
+            <label class="th-wfield be-cell" for="be-year">
+              <span class="th-wfield-k">Year</span>
+              <span class="th-wfield-v"><input id="be-year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="—" aria-describedby="be-err-year"></span>
+            </label>
           </div>
         </div>
-        <div class="be-field be-field-year">
-          <label class="be-label" for="be-year">Year <span class="be-opt">optional</span></label>
-          <input class="auth-input be-input" id="be-year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="e.g. 2024" aria-describedby="be-err-year">
-          <p class="be-error" id="be-err-year"></p>
-        </div>
+        <p class="be-error" id="be-err-name"></p>
+        <p class="be-error" id="be-err-brand"></p>
+        <p class="be-error" id="be-err-model"></p>
+        <p class="be-error" id="be-err-year"></p>
 
-        <fieldset class="be-field be-subfield">
-          <legend class="be-label">Category</legend>
-          <div class="be-seg be-seg-cat" id="be-cat-group">
-            <input type="radio" name="be-category" id="be-cat-xc" value="xc"><label for="be-cat-xc"><span class="be-seg-art" data-cat-art="xc"></span>XC</label>
-            <input type="radio" name="be-category" id="be-cat-trail" value="trail"><label for="be-cat-trail"><span class="be-seg-art" data-cat-art="trail"></span>Trail</label>
-            <input type="radio" name="be-category" id="be-cat-all_mountain" value="all_mountain"><label for="be-cat-all_mountain"><span class="be-seg-art" data-cat-art="all_mountain"></span>All-Mtn</label>
-            <input type="radio" name="be-category" id="be-cat-enduro" value="enduro"><label for="be-cat-enduro"><span class="be-seg-art" data-cat-art="enduro"></span>Enduro</label>
-            <input type="radio" name="be-category" id="be-cat-dh" value="dh"><label for="be-cat-dh"><span class="be-seg-art" data-cat-art="dh"></span>DH</label>
-          </div>
-          <p class="be-error" id="be-err-category"></p>
-        </fieldset>
-
-        <div class="be-toggle-row">
-          <label for="be-ebike"><svg class="ic ic-4 be-zap" aria-hidden="true"><use href="#i-zap"/></svg> E-bike</label>
-          <label class="toggle-switch"><input type="checkbox" id="be-ebike"><span class="toggle-slider"></span></label>
+        <span class="th-field-k" id="be-cat-k" style="margin-top: var(--space-3)">Category</span>
+        <div class="be-radios th-grades th-grades-5 be-cat" role="radiogroup" aria-labelledby="be-cat-k" aria-describedby="be-err-category">
+          <input type="radio" name="be-category" id="be-cat-xc" value="xc"><label class="th-grade-btn" for="be-cat-xc"><svg class="th-grade" aria-hidden="true"><use href="#g-green"/></svg>XC</label>
+          <input type="radio" name="be-category" id="be-cat-trail" value="trail"><label class="th-grade-btn" for="be-cat-trail"><svg class="th-grade" aria-hidden="true"><use href="#g-blue"/></svg>Trail</label>
+          <input type="radio" name="be-category" id="be-cat-all_mountain" value="all_mountain"><label class="th-grade-btn" for="be-cat-all_mountain"><svg class="th-grade" aria-hidden="true"><use href="#g-blue"/></svg>All-Mtn</label>
+          <input type="radio" name="be-category" id="be-cat-enduro" value="enduro"><label class="th-grade-btn" for="be-cat-enduro"><svg class="th-grade" aria-hidden="true"><use href="#g-black"/></svg>Enduro</label>
+          <input type="radio" name="be-category" id="be-cat-dh" value="dh"><label class="th-grade-btn" for="be-cat-dh"><svg class="th-grade th-grade-2" aria-hidden="true"><use href="#g-dblack"/></svg>DH</label>
         </div>
-
-        <div class="be-grid-2">
-          <div class="be-field">
-            <label class="be-label" for="be-bike-weight">Bike weight</label>
-            <div class="be-unit">
-              <input class="auth-input be-input" id="be-bike-weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 15.5" aria-describedby="be-err-bikeWeightKg">
-              <span class="kg-badge" aria-hidden="true">KG</span>
-            </div>
-            <p class="be-error" id="be-err-bikeWeightKg"></p>
-          </div>
-          <div class="be-field">
-            <label class="be-label" for="be-rider-weight">Rider, full gear</label>
-            <div class="be-unit">
-              <input class="auth-input be-input" id="be-rider-weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 80" aria-describedby="be-err-riderWeightKg">
-              <span class="kg-badge" aria-hidden="true">KG</span>
-            </div>
-            <p class="be-error" id="be-err-riderWeightKg"></p>
-          </div>
-        </div>
-      </fieldset>
-
-      <section class="be-section" id="be-sec-suspension">
-        <h3 class="be-sec-h">
-          <button type="button" class="be-sec-toggle" id="be-sec-suspension-btn" aria-expanded="true" aria-controls="be-sec-suspension-body" onclick="toggleBikeSection('suspension')">
-            <span class="be-sec-name"><svg class="ic ic-4 be-sec-ic-fork" aria-hidden="true"><use href="#i-fork"/></svg> Suspension</span>
-            <span class="be-sec-summary" id="be-sum-suspension"></span>
-            <svg class="ic ic-4 be-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-          </button>
-        </h3>
-        <div class="be-sec-body" id="be-sec-suspension-body">
-          <div class="be-field">
-            <div class="selector-box" id="be-fork-box">
-              <span class="box-label" id="be-fork-label">Fork</span>
-              <div class="cs-wrap" id="be-fork-wrap">
-                <button type="button" class="cs-trigger" id="be-fork-trigger" aria-expanded="false" aria-controls="be-fork-panel" aria-labelledby="be-fork-label be-fork-value" aria-describedby="be-err-fork" onclick="toggleBikePicker('fork', event)">
-                  <span class="cs-value" id="be-fork-value">None</span>
-                  <span class="cs-chevron"><svg class="ic ic-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                </button>
-                <div class="cs-panel" id="be-fork-panel" role="group" aria-label="Fork models"></div>
-              </div>
-            </div>
-            <p class="be-error" id="be-err-fork"></p>
-          </div>
-          <div class="be-field">
-            <div class="selector-box" id="be-shock-box">
-              <span class="box-label" id="be-shock-label">Rear shock</span>
-              <div class="cs-wrap" id="be-shock-wrap">
-                <button type="button" class="cs-trigger" id="be-shock-trigger" aria-expanded="false" aria-controls="be-shock-panel" aria-labelledby="be-shock-label be-shock-value" aria-describedby="be-err-shock" onclick="toggleBikePicker('shock', event)">
-                  <span class="cs-value" id="be-shock-value">None</span>
-                  <span class="cs-chevron"><svg class="ic ic-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                </button>
-                <div class="cs-panel" id="be-shock-panel" role="group" aria-label="Rear shock models"></div>
-              </div>
-            </div>
-            <p class="be-error" id="be-err-shock"></p>
-          </div>
-        </div>
+        <p class="be-error" id="be-err-category"></p>
       </section>
 
-      <section class="be-section" id="be-sec-tyres">
-        <h3 class="be-sec-h">
-          <button type="button" class="be-sec-toggle" id="be-sec-tyres-btn" aria-expanded="false" aria-controls="be-sec-tyres-body" onclick="toggleBikeSection('tyres')">
-            <span class="be-sec-name"><svg class="ic ic-4 be-sec-ic-tyre" aria-hidden="true"><use href="#i-tyre"/></svg> Tyres</span>
-            <span class="be-sec-summary" id="be-sum-tyres"></span>
-            <svg class="ic ic-4 be-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-          </button>
-        </h3>
-        <div class="be-sec-body" id="be-sec-tyres-body" hidden>
-          <fieldset class="be-field be-subfield">
-            <legend class="be-label">Wheels</legend>
-            <div class="be-seg be-seg-ws">
-              <input type="radio" name="be-wheels" id="be-ws-26" value="26"><label for="be-ws-26">26"</label>
-              <input type="radio" name="be-wheels" id="be-ws-275" value="27.5"><label for="be-ws-275">27.5"</label>
-              <input type="radio" name="be-wheels" id="be-ws-29" value="29"><label for="be-ws-29">29"</label>
-              <input type="radio" name="be-wheels" id="be-ws-mullet" value="mullet"><label for="be-ws-mullet">Mullet</label>
-            </div>
-            <p class="be-hint" id="be-ws-hint">Mullet = 29" front, 27.5" rear.</p>
-            <p class="be-error" id="be-err-wheelConfig"></p>
-          </fieldset>
-
-          <div class="be-wheel" data-wheel="front">
-            <div class="be-wheel-name be-wheel-front">Front tyre</div>
-            <div class="be-field">
-              <div class="selector-box">
-                <span class="box-label" id="be-front-label">Front tyre</span>
-                <div class="cs-wrap" id="be-front-wrap">
-                  <button type="button" class="cs-trigger" id="be-front-trigger" aria-expanded="false" aria-controls="be-front-panel" aria-labelledby="be-front-label be-front-value" aria-describedby="be-err-front" onclick="toggleBikePicker('front', event)">
-                    <span class="cs-value" id="be-front-value">None</span>
-                    <span class="cs-chevron"><svg class="ic ic-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                  </button>
-                  <div class="cs-panel" id="be-front-panel" role="group" aria-label="Front tyre models"></div>
-                </div>
-              </div>
-              <p class="be-error" id="be-err-front"></p>
-            </div>
-            <div class="be-field">
-              <div class="selector-box">
-                <span class="box-label" id="be-front-width-label">Front width</span>
-                <div class="cs-wrap" id="be-front-width-wrap">
-                  <button type="button" class="cs-trigger" id="be-front-width-trigger" aria-expanded="false" aria-controls="be-front-width-panel" aria-labelledby="be-front-width-label be-front-width-value" onclick="toggleBikePicker('front-width', event)">
-                    <span class="cs-value" id="be-front-width-value">Tyre default</span>
-                    <span class="cs-chevron"><svg class="ic ic-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                  </button>
-                  <div class="cs-panel" id="be-front-width-panel" role="group" aria-label="Front tyre widths"></div>
-                </div>
-              </div>
-            </div>
-            <div class="be-toggle-row">
-              <label for="be-front-tubeless">Tubeless</label>
-              <label class="toggle-switch"><input type="checkbox" id="be-front-tubeless" data-tyre-opt="front:tubeless"><span class="toggle-slider"></span></label>
-            </div>
-            <div class="be-toggle-row">
-              <label for="be-front-insert">Insert / CushCore</label>
-              <label class="toggle-switch"><input type="checkbox" id="be-front-insert" data-tyre-opt="front:insert"><span class="toggle-slider"></span></label>
-            </div>
-          </div>
-
-          <div class="be-wheel" data-wheel="rear">
-            <div class="be-wheel-name be-wheel-rear">Rear tyre</div>
-            <div class="be-field">
-              <div class="selector-box">
-                <span class="box-label" id="be-rear-label">Rear tyre</span>
-                <div class="cs-wrap" id="be-rear-wrap">
-                  <button type="button" class="cs-trigger" id="be-rear-trigger" aria-expanded="false" aria-controls="be-rear-panel" aria-labelledby="be-rear-label be-rear-value" aria-describedby="be-err-rear" onclick="toggleBikePicker('rear', event)">
-                    <span class="cs-value" id="be-rear-value">None</span>
-                    <span class="cs-chevron"><svg class="ic ic-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                  </button>
-                  <div class="cs-panel" id="be-rear-panel" role="group" aria-label="Rear tyre models"></div>
-                </div>
-              </div>
-              <p class="be-error" id="be-err-rear"></p>
-            </div>
-            <div class="be-field">
-              <div class="selector-box">
-                <span class="box-label" id="be-rear-width-label">Rear width</span>
-                <div class="cs-wrap" id="be-rear-width-wrap">
-                  <button type="button" class="cs-trigger" id="be-rear-width-trigger" aria-expanded="false" aria-controls="be-rear-width-panel" aria-labelledby="be-rear-width-label be-rear-width-value" onclick="toggleBikePicker('rear-width', event)">
-                    <span class="cs-value" id="be-rear-width-value">Tyre default</span>
-                    <span class="cs-chevron"><svg class="ic ic-4" aria-hidden="true"><use href="#i-chevron-down"/></svg></span>
-                  </button>
-                  <div class="cs-panel" id="be-rear-width-panel" role="group" aria-label="Rear tyre widths"></div>
-                </div>
-              </div>
-            </div>
-            <div class="be-toggle-row">
-              <label for="be-rear-tubeless">Tubeless</label>
-              <label class="toggle-switch"><input type="checkbox" id="be-rear-tubeless" data-tyre-opt="rear:tubeless"><span class="toggle-slider"></span></label>
-            </div>
-            <div class="be-toggle-row">
-              <label for="be-rear-insert">Insert / CushCore</label>
-              <label class="toggle-switch"><input type="checkbox" id="be-rear-insert" data-tyre-opt="rear:insert"><span class="toggle-slider"></span></label>
-            </div>
+      <section class="th-group" aria-labelledby="be-grp-rider">
+        <h3 class="th-group-h" id="be-grp-rider">Rider &amp; bike</h3>
+        <div class="th-panel">
+          <div class="th-weights" role="group" aria-labelledby="be-grp-rider">
+            <label class="th-wfield" for="be-rider-weight">
+              <span class="th-wfield-k">Rider in kit<span class="sr-only">, kilograms</span></span>
+              <span class="th-wfield-v"><input id="be-rider-weight" class="be-kg" type="text" inputmode="decimal" autocomplete="off" placeholder="80" aria-describedby="be-err-riderWeightKg"><span class="th-unit" aria-hidden="true">kg</span></span>
+            </label>
+            <label class="th-wfield" for="be-bike-weight">
+              <span class="th-wfield-k">Bike<span class="sr-only"> weight in kilograms</span></span>
+              <span class="th-wfield-v"><input id="be-bike-weight" class="be-kg" type="text" inputmode="decimal" autocomplete="off" placeholder="15.5" aria-describedby="be-err-bikeWeightKg"><span class="th-unit" aria-hidden="true">kg</span></span>
+            </label>
+            <label class="th-wfield th-ebike" for="be-ebike">
+              <span class="th-wfield-k">E-bike</span>
+              <span class="toggle-switch"><input type="checkbox" id="be-ebike" role="switch"><span class="toggle-slider" aria-hidden="true"></span></span>
+            </label>
           </div>
         </div>
+        <p class="be-error" id="be-err-riderWeightKg"></p>
+        <p class="be-error" id="be-err-bikeWeightKg"></p>
       </section>
+
+      <section class="th-group" aria-labelledby="be-grp-parts">
+        <h3 class="th-group-h" id="be-grp-parts">Fork &amp; shock</h3>
+        <div class="th-panel">
+          <div class="cs-wrap th-line-wrap" id="be-fork-wrap">
+            <button type="button" class="cs-trigger th-line" id="be-fork-trigger" aria-expanded="false" aria-controls="be-fork-panel" aria-labelledby="be-fork-label be-fork-value" aria-describedby="be-err-fork" onclick="toggleBikePicker('fork', event)">
+              <span class="th-line-k th-k-fork" id="be-fork-label"><svg class="ic ic-5" aria-hidden="true"><use href="#i-fork"/></svg>Fork</span><span class="th-lead" aria-hidden="true"></span>
+              <span class="cs-value" id="be-fork-value">Not set</span>
+              <svg class="ic ic-4 th-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="cs-panel" id="be-fork-panel" role="group" aria-label="Fork models"></div>
+          </div>
+          <div class="cs-wrap th-line-wrap" id="be-shock-wrap">
+            <button type="button" class="cs-trigger th-line" id="be-shock-trigger" aria-expanded="false" aria-controls="be-shock-panel" aria-labelledby="be-shock-label be-shock-value" aria-describedby="be-err-shock" onclick="toggleBikePicker('shock', event)">
+              <span class="th-line-k th-k-shock" id="be-shock-label"><svg class="ic ic-5" aria-hidden="true"><use href="#i-shock"/></svg>Rear shock</span><span class="th-lead" aria-hidden="true"></span>
+              <span class="cs-value" id="be-shock-value">Hardtail</span>
+              <svg class="ic ic-4 th-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="cs-panel" id="be-shock-panel" role="group" aria-label="Rear shock models"></div>
+          </div>
+        </div>
+        <p class="be-error" id="be-err-fork"></p>
+        <p class="be-error" id="be-err-shock"></p>
+      </section>
+
+      <section class="th-group" aria-labelledby="be-grp-tyres">
+        <h3 class="th-group-h" id="be-grp-tyres">Wheels &amp; tyres</h3>
+        <div class="be-radios th-grades th-grades-4 th-wheels" role="radiogroup" aria-label="Wheel size" aria-describedby="be-err-wheelConfig">
+          <input type="radio" name="be-wheels" id="be-ws-26" value="26"><label class="th-grade-btn" for="be-ws-26">26″</label>
+          <input type="radio" name="be-wheels" id="be-ws-275" value="27.5"><label class="th-grade-btn" for="be-ws-275">27.5″</label>
+          <input type="radio" name="be-wheels" id="be-ws-29" value="29"><label class="th-grade-btn" for="be-ws-29">29″</label>
+          <input type="radio" name="be-wheels" id="be-ws-mullet" value="mullet"><label class="th-grade-btn" for="be-ws-mullet">Mullet</label>
+        </div>
+        <p class="be-error" id="be-err-wheelConfig"></p>
+        <div class="th-panel">
+          <div class="cs-wrap th-line-wrap" id="be-front-wrap">
+            <button type="button" class="cs-trigger th-line" id="be-front-trigger" aria-expanded="false" aria-controls="be-front-panel" aria-labelledby="be-front-label be-front-value" aria-describedby="be-err-front" onclick="toggleBikePicker('front', event)">
+              <span class="th-line-k th-k-front" id="be-front-label"><svg class="ic ic-5" aria-hidden="true"><use href="#i-tyre"/></svg>Front<span class="sr-only"> tyre</span></span><span class="th-lead" aria-hidden="true"></span>
+              <span class="cs-value" id="be-front-value">Not set</span>
+              <svg class="ic ic-4 th-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="cs-panel" id="be-front-panel" role="group" aria-label="Front tyre models"></div>
+          </div>
+          <div class="th-cells" role="group" aria-label="Front tyre options">
+            <div class="th-wfield th-cell-pick cs-wrap" id="be-front-width-wrap">
+              <button type="button" class="cs-trigger" id="be-front-width-trigger" aria-expanded="false" aria-controls="be-front-width-panel" aria-labelledby="be-front-width-label be-front-width-value" onclick="toggleBikePicker('front-width', event)">
+                <span class="th-wfield-k" id="be-front-width-label">Width<span class="sr-only">, front tyre</span></span>
+                <span class="cs-value" id="be-front-width-value">Stock</span>
+                <svg class="ic ic-4 th-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+              <div class="cs-panel" id="be-front-width-panel" role="group" aria-label="Front tyre widths"></div>
+            </div>
+            <label class="th-wfield th-cell-toggle" for="be-front-tubeless">
+              <span class="th-wfield-k">Tubeless</span>
+              <span class="toggle-switch"><input type="checkbox" id="be-front-tubeless" role="switch" data-tyre-opt="front:tubeless"><span class="toggle-slider" aria-hidden="true"></span></span>
+            </label>
+            <label class="th-wfield th-cell-toggle" for="be-front-insert">
+              <span class="th-wfield-k">Insert</span>
+              <span class="toggle-switch"><input type="checkbox" id="be-front-insert" role="switch" data-tyre-opt="front:insert"><span class="toggle-slider" aria-hidden="true"></span></span>
+            </label>
+          </div>
+          <div class="cs-wrap th-line-wrap" id="be-rear-wrap">
+            <button type="button" class="cs-trigger th-line" id="be-rear-trigger" aria-expanded="false" aria-controls="be-rear-panel" aria-labelledby="be-rear-label be-rear-value" aria-describedby="be-err-rear" onclick="toggleBikePicker('rear', event)">
+              <span class="th-line-k th-k-rear" id="be-rear-label"><svg class="ic ic-5" aria-hidden="true"><use href="#i-tyre"/></svg>Rear<span class="sr-only"> tyre</span></span><span class="th-lead" aria-hidden="true"></span>
+              <span class="cs-value" id="be-rear-value">Not set</span>
+              <svg class="ic ic-4 th-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="cs-panel" id="be-rear-panel" role="group" aria-label="Rear tyre models"></div>
+          </div>
+          <div class="th-cells" role="group" aria-label="Rear tyre options">
+            <div class="th-wfield th-cell-pick cs-wrap" id="be-rear-width-wrap">
+              <button type="button" class="cs-trigger" id="be-rear-width-trigger" aria-expanded="false" aria-controls="be-rear-width-panel" aria-labelledby="be-rear-width-label be-rear-width-value" onclick="toggleBikePicker('rear-width', event)">
+                <span class="th-wfield-k" id="be-rear-width-label">Width<span class="sr-only">, rear tyre</span></span>
+                <span class="cs-value" id="be-rear-width-value">Stock</span>
+                <svg class="ic ic-4 th-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+              <div class="cs-panel" id="be-rear-width-panel" role="group" aria-label="Rear tyre widths"></div>
+            </div>
+            <label class="th-wfield th-cell-toggle" for="be-rear-tubeless">
+              <span class="th-wfield-k">Tubeless</span>
+              <span class="toggle-switch"><input type="checkbox" id="be-rear-tubeless" role="switch" data-tyre-opt="rear:tubeless"><span class="toggle-slider" aria-hidden="true"></span></span>
+            </label>
+            <label class="th-wfield th-cell-toggle" for="be-rear-insert">
+              <span class="th-wfield-k">Insert</span>
+              <span class="toggle-switch"><input type="checkbox" id="be-rear-insert" role="switch" data-tyre-opt="rear:insert"><span class="toggle-slider" aria-hidden="true"></span></span>
+            </label>
+          </div>
+        </div>
+        <p class="be-error" id="be-err-front"></p>
+        <p class="be-error" id="be-err-rear"></p>
+      </section>
+
+      <button type="button" class="be-delete" id="be-delete-btn" onclick="deleteFromEditor()" hidden>
+        <svg class="ic ic-4" aria-hidden="true"><use href="#i-trash-2"/></svg> Delete bike
+      </button>
     </form>
     <div class="bike-sheet-foot">
-      <button type="button" class="be-cancel-btn" onclick="closeBikeEditor()">Cancel</button>
-      <button type="submit" form="bike-form" class="be-save-btn" id="be-save-btn">Save bike</button>
+      <button type="button" class="th-reset" onclick="closeBikeEditor()">Cancel</button>
+      <button type="submit" form="bike-form" class="th-primary" id="be-save-btn"><span id="be-save-label">Add to garage</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button>
     </div>
   </div>
 </div>
@@ -4654,15 +4416,14 @@
   <div class="bike-sheet specs-sheet" id="specs-sheet" role="dialog" aria-modal="true" aria-labelledby="specs-modal-title" aria-describedby="specs-eyebrow">
     <div class="bike-sheet-head">
       <div class="specs-head-text">
-        <p class="specs-eyebrow" id="specs-eyebrow"></p>
         <h2 class="bike-sheet-title" id="specs-modal-title" tabindex="-1"></h2>
+        <p class="specs-meta-line" id="specs-eyebrow"></p>
       </div>
       <button type="button" class="bike-sheet-close" onclick="closeSaveSpecs()" aria-label="Close specs"><svg class="ic ic-5" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="bike-sheet-body specs-body" id="specs-modal-body"></div>
     <div class="bike-sheet-foot">
-      <button type="button" class="be-cancel-btn" onclick="closeSaveSpecs()">Close</button>
-      <button type="button" class="be-save-btn" id="specs-load-btn" onclick="loadSaveFromSpecs()">Load into calculator</button>
+      <button type="button" class="th-primary" id="specs-load-btn" onclick="loadSaveFromSpecs()"><span>Load in Setup</span><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button>
     </div>
   </div>
 </div>
@@ -5245,7 +5006,7 @@
   <!-- Tab: Saved -->
   <div id="tab-saved" class="tab-panel">
     <div class="saved-section-header">
-      <span class="saved-section-title">Saved Setups</span>
+      <span class="saved-section-title">Saved setups</span>
     </div>
 
     <!-- Saved sub-tab switcher -->
@@ -5643,17 +5404,21 @@ function buildPartSheetHTML(type, sel, weightKg, opts = {}) {
   const d = model.damping || {};
   const isFork = type === 'fork';
   const name = isFork ? 'Fork' : 'Rear shock';
-  const psi = partPsi(model, weightKg, opts.psiAdjust || 0);
+  // opts.saved = { psi, damping }: show a stored setup's own numbers (garage View specs), so a later
+  // data change can't rewrite what the rider saved.
+  const saved = opts.saved || null;
+  const coil = partPsi(model, weightKg, 0) == null;
+  const psi = saved ? (coil ? null : saved.psi ?? null) : partPsi(model, weightKg, opts.psiAdjust || 0);
   const sagMm = isFork ? sagMmText(model) : null;
   const travelMax = model.travel_mm ? model.travel_mm[model.travel_mm.length - 1] : null;
-  const sagBtn = model.sag_percent && !opts.compact ? `<button type="button" class="sag-help-btn" aria-label="How to check sag"
+  const sagBtn = model.sag_percent && !opts.compact && !saved ? `<button type="button" class="sag-help-btn" aria-label="How to check sag"
       data-sag-min="${model.sag_percent.min}" data-sag-max="${model.sag_percent.max}"
       data-sag-mm="${sagMm || ''}" data-sag-travel-max="${travelMax || ''}"
       onclick="openSagVerify(this)">${icon('circle-help', 5)}</button>` : '';
 
   // Air + sag
   let top = psi == null
-    ? sheetLine('Spring', 'Coil, no air to set', { txt: true })
+    ? sheetLine('Spring', coil ? 'Coil, no air to set' : 'Not saved', { txt: true })
     : sheetLine('Air pressure', `${fmtPressure(psi)}<small>${pressureUnitLabel()}</small>`, { cls: 'is-air' });
   if (model.sag_percent) {
     top += sagMm
@@ -5662,7 +5427,8 @@ function buildPartSheetHTML(type, sel, weightKg, opts = {}) {
   }
 
   // Dials: values from the same snapshot as the hero (ride style, e-bike)
-  const snap = computeDampingSnapshot(model, weightKg, { isEBike: opts.isEBike, rideStyle: opts.rideStyle || currentRideStyle }) || {};
+  const snap = saved ? (saved.damping || {})
+    : computeDampingSnapshot(model, weightKg, { isEBike: opts.isEBike, rideStyle: opts.rideStyle || currentRideStyle }) || {};
   const dials = SHEET_DIALS.filter(([k, sk]) => d[k]?.starting_clicks && snap[sk] != null)
     .map(([k, sk, label, code]) => ({ adj: d[k], v: snap[sk], label, code, from: d[k].count_from || 'fully_closed' }));
   const shared = dials.length && dials.every(x => x.from === dials[0].from) ? dials[0].from : null;
@@ -5671,7 +5437,7 @@ function buildPartSheetHTML(type, sel, weightKg, opts = {}) {
   if (dials.length) {
     dialHTML += shared ? dirP(shared) : '<div class="jc-dir-rule"></div>';
     dialHTML += '<dl class="jc-lines">' + dials.map(x => {
-      const val = x.from === 'sweep' ? 'Set by feel' : `${x.v}<span class="jc-of">/ ${x.adj.total_clicks}</span>`;
+      const val = x.from === 'sweep' ? 'Set by feel' : `${escHtml(x.v)}<span class="jc-of">/ ${x.adj.total_clicks}</span>`;
       const line = sheetLine(x.label, val, { code: x.code, txt: x.from === 'sweep' });
       if (shared) return line;
       const [, text] = COUNT_FROM_TEXT[x.from] || COUNT_FROM_TEXT.fully_closed;
@@ -5787,8 +5553,8 @@ function buildSavedPreviewHTML(save) {
     fully_closed: 'From closed (+)',
     fully_open:   'From open (−)',
     center:       'From centre (0)',
-    sweep:        'Sweep Adjust',
-    lever:        'Lever / Remote',
+    sweep:        'Sweep adjust',
+    lever:        'Lever or remote',
   };
   let html = '';
 
@@ -5828,7 +5594,7 @@ function buildSavedPreviewHTML(save) {
     if (dSnap.hsc        != null) rows += row('High-speed compression', dSnap.hsc,        d.hsc);
     if (dSnap.compressionMode) {
       rows += `<div class="damp-row damp-row-lever">
-        <div class="damp-row-top"><div class="damp-row-left"><div class="damp-row-label">Compression Mode</div></div></div>
+        <div class="damp-row-top"><div class="damp-row-left"><div class="damp-row-label">Compression mode</div></div></div>
         <div class="damp-lever-pills">${dSnap.compressionMode.split('/').map((p, i) =>
           `<span class="damp-lever-pill${i === 0 ? ' active-lever' : ''}">${p.trim()}</span>`
         ).join('')}</div>
@@ -5844,7 +5610,7 @@ function buildSavedPreviewHTML(save) {
       <div class="damping-section">
         <div class="damping-header">
           <div class="damping-header-top">
-            <span class="damping-heading">${type === 'fork' ? 'Fork' : 'Shock'} Damping</span>
+            <span class="damping-heading">${type === 'fork' ? 'Fork' : 'Shock'} damping</span>
             <span class="damping-damper-name">${d.damper || ''}</span>
           </div>
           ${ctChip}
@@ -6661,9 +6427,9 @@ function openReplaceSheet(name, dbRow, onDone, opts = {}) {
   sheet.className = 'replace-sheet';
   sheet.innerHTML = `
     <div class="replace-sheet-title">All ${max} slots are full</div>
-    <div class="replace-sheet-sub">Choose which ${noun} to replace with <strong>${name}</strong>:</div>
+    <div class="replace-sheet-sub">Pick the ${noun} that <strong>${escHtml(name)}</strong> replaces.</div>
     <div id="replace-sheet-items"></div>
-    <button class="replace-sheet-cancel">Cancel</button>
+    <button class="replace-sheet-cancel">Keep them all</button>
   `;
   overlay.appendChild(sheet);
   document.body.appendChild(overlay);
@@ -6672,7 +6438,7 @@ function openReplaceSheet(name, dbRow, onDone, opts = {}) {
     item.className = 'replace-sheet-item';
     item.innerHTML = `
       <div>
-        <div class="replace-sheet-item-name">${s.name}</div>
+        <div class="replace-sheet-item-name">${escHtml(s.name)}</div>
         <div class="replace-sheet-item-meta">${relativeTime(s.createdAt)} · ${s.weightKg ?? '—'} kg</div>
       </div>
       ${icon('chevron-right', 4, 'ic-faint')}
@@ -6708,7 +6474,7 @@ function loadSaveNoEdit(id) {
     const btn = card.querySelector('.sc-load-btn');
     if (btn) btn.innerHTML = active
       ? `${icon('circle-check')} Loaded`
-      : `${icon('share')} Load into calculator`;
+      : `${icon('share')} Load in Setup`;
   });
 }
 
@@ -6720,9 +6486,9 @@ function unloadSave() {
   document.querySelectorAll('#saved-list .saved-card').forEach(card => {
     card.classList.remove('is-active');
     const btn = card.querySelector('.sc-load-btn');
-    if (btn) btn.innerHTML = `${icon('share')} Load into calculator`;
+    if (btn) btn.innerHTML = `${icon('share')} Load in Setup`;
   });
-  showToast('Setup unloaded. Your form values are kept.', 'success');
+  showToast('Unloaded. Your numbers stay in Setup.', 'success');
 }
 
 function updateLoadedSave() {
@@ -6755,9 +6521,9 @@ function unloadTyreSave() {
   document.querySelectorAll('#saved-tyres-list .saved-card').forEach(card => {
     card.classList.remove('is-active');
     const btn = card.querySelector('.sc-load-btn');
-    if (btn) btn.innerHTML = `${icon('share')} Load into calculator`;
+    if (btn) btn.innerHTML = `${icon('share')} Load in Setup`;
   });
-  showToast('Tyre setup unloaded. Your form values are kept.', 'success');
+  showToast('Unloaded. Your tyre numbers stay in Setup.', 'success');
 }
 let pendingCalc = null;
 let currentUser = null;
@@ -7163,7 +6929,7 @@ async function confirmSave() {
       closeSaveNameRow();
       cancelEdit();
       await renderSaves();
-      showToast(`"${name}" updated!`, 'success');
+      showToast(`“${name}” updated.`, 'success');
       return;
     }
 
@@ -7179,9 +6945,9 @@ async function confirmSave() {
         const { error: rErr } = await withTimeout(
           supabaseClient.from('saves').update({ ...dbRow, ...unlink, name, updated_at: new Date().toISOString() }).eq('id', replaceId), 8000
         );
-        if (rErr) { showToast(friendlyDbError(rErr, 'Save failed'), 'error'); return; }
+        if (rErr) { showToast(friendlyDbError(rErr, "Couldn't save the setup"), 'error'); return; }
         await renderSaves();
-        showToast(`"${name}" saved!`, 'success');
+        showToast(`“${name}” saved.`, 'success');
       });
       return;
     }
@@ -7190,10 +6956,10 @@ async function confirmSave() {
     closeSaveNameRow();
     await renderSaves();
     updateSaveTrigger();
-    showToast(`"${name}" saved!`, 'success');
+    showToast(`“${name}” saved.`, 'success');
   } catch (err) {
     console.error('Save failed:', err);
-    showSaveFeedback(friendlyDbError(err, 'Save failed'), true);
+    showSaveFeedback(friendlyDbError(err, "Couldn't save the setup"), true);
     // Cap hit in the DB but not in our cache (e.g. saved from another device):
     // refresh so the next attempt opens the replace sheet.
     if (dbErrorCode(err) === 'saves_full') renderSaves();
@@ -7208,9 +6974,10 @@ function deleteSave(id) {
   const name = save?.name || 'this setup';
   openConfirm({
     icon:    icon('trash-2', 5, 'ic-danger'),
-    title:   'Delete setup',
-    body:    `"${name}" will be permanently removed. This cannot be undone.`,
-    okLabel: 'Delete',
+    title:   save ? `Delete “${name}”?` : 'Delete this setup?',
+    body:    "You can't undo this.",
+    okLabel: 'Delete setup',
+    cancelLabel: 'Keep it',
     needsType: false,
     onConfirm: async () => {
       // Optimistic: animate card out immediately
@@ -7225,13 +6992,13 @@ function deleteSave(id) {
       } catch (err) {
         console.error('Delete failed:', err);
         card?.classList.remove('removing');
-        showToast(friendlyDbError(err, 'Delete failed'), 'error');
+        showToast(friendlyDbError(err, "Couldn't delete the setup"), 'error');
         return;
       }
       if (loadedSaveId === id) loadedSaveId = null;
       await renderSaves();
       updateSaveTrigger();
-      showToast(`"${name}" deleted`, 'success');
+      showToast(`“${name}” deleted.`, 'success');
     }
   });
 }
@@ -7346,7 +7113,7 @@ async function renderSaves({ refresh = true } = {}) {
     if (fetchError) {
       console.error('renderSaves fetch error:', fetchError);
       const list = document.getElementById('saved-list');
-      if (list) list.innerHTML = `<div class="saved-empty-state"><div class="saved-empty-title" style="color:#ff6b6b">Could not load saves</div><div class="saved-empty-sub">${fetchError.message}</div></div>`;
+      if (list) list.innerHTML = `<div class="saved-empty-state"><div class="saved-empty-title" style="color:var(--danger)">Couldn't load your setups</div><div class="saved-empty-sub">Check your connection and try again.</div></div>`;
       return;
     }
     saves = (rows || []).map(row => {
@@ -7375,24 +7142,8 @@ async function renderSaves({ refresh = true } = {}) {
 
   updateSavedNavBadge();
   const savedTitle = document.querySelector('#tab-saved .saved-section-title');
-  if (savedTitle) savedTitle.textContent = `Saved · ${saves.length}/${MAX_SAVES}`;
+  if (savedTitle) savedTitle.textContent = `Saved · ${saves.length} of ${MAX_SAVES}`;
 
-  const dampChips = (dampSnap) => {
-    if (!dampSnap) return '';
-    const chips = [];
-    if (dampSnap.rebound    != null) chips.push(['Rebound', dampSnap.rebound, 'clk']);
-    if (dampSnap.reboundLSR != null) chips.push(['R-LSR',   dampSnap.reboundLSR, 'clk']);
-    if (dampSnap.reboundHSR != null) chips.push(['R-HSR',   dampSnap.reboundHSR, 'clk']);
-    if (dampSnap.lsc        != null) chips.push(['LSC',     dampSnap.lsc, 'clk']);
-    if (dampSnap.hsc        != null) chips.push(['HSC',     dampSnap.hsc, 'clk']);
-    if (dampSnap.compressionMode) chips.push(['Mode', dampSnap.compressionMode, '']);
-    return chips.map(([lbl, val, unit]) =>
-      `<div class="sc-damp-chip">
-        <span class="sc-damp-chip-label">${lbl}</span>
-        <span class="sc-damp-chip-val">${val}<span class="sc-damp-chip-unit">${unit}</span></span>
-      </div>`
-    ).join('');
-  };
 
   const RS_DISPLAY = { xc_trail: 'XC / Trail', all_mountain: 'All Mountain', enduro_dh: 'Enduro / DH' };
 
@@ -7432,17 +7183,17 @@ async function renderSaves({ refresh = true } = {}) {
     return `<div class="saved-card${isActive ? ' is-active' : ''}" id="sc-${s.id}">
       <div class="saved-card-top">
         <div class="saved-card-name-wrap">
-          <div class="saved-card-name">${s.name}</div>
-          <div class="saved-card-weight">${s.weightKg} kg · ${Math.round(s.weightKg * 2.2046)} lbs</div>
+          <div class="saved-card-name">${escHtml(s.name)}</div>
+          ${s.weightKg != null ? `<div class="saved-card-weight">${fmtKg(s.weightKg)} rider</div>` : ''}
           ${ts ? `<div class="saved-card-ts">${ts}</div>` : ''}
           ${bikeLabelHTML(s.bikeId)}
           ${isActive ? `<div class="saved-active-badge">${icon('circle-check', 3)} Loaded</div>` : ''}
         </div>
         <div class="saved-card-actions">
-          <button class="sc-action-btn edit-btn" title="Edit setup" aria-label="Edit setup" onclick="startEditName('${s.id}')">
+          <button class="sc-action-btn edit-btn" title="Edit setup" aria-label="Edit ${escHtml(s.name)}" onclick="startEditName('${s.id}')">
             ${icon('square-pen')}
           </button>
-          <button class="sc-action-btn delete-btn" title="Delete" aria-label="Delete setup" onclick="deleteSave('${s.id}')">
+          <button class="sc-action-btn delete-btn" title="Delete setup" aria-label="Delete ${escHtml(s.name)}" onclick="deleteSave('${s.id}')">
             ${icon('trash-2')}
           </button>
         </div>
@@ -7459,7 +7210,7 @@ async function renderSaves({ refresh = true } = {}) {
       <button class="sc-load-btn" onclick="loadSaveNoEdit('${s.id}')">
         ${isActive
           ? `${icon('circle-check')} Loaded`
-          : `${icon('share')} Load into calculator`}
+          : `${icon('share')} Load in Setup`}
       </button>
       <button class="hist-open-btn" onclick="openHistoryModal('${s.id}')">
         ${icon('history')} Ride history ${s.history.length > 0 ? `(${s.history.length})` : ''}
@@ -7473,7 +7224,7 @@ async function renderSaves({ refresh = true } = {}) {
       <div class="saved-slot-empty-num">${i + 1}</div>
       <div style="flex:1">
         <div class="saved-slot-empty-label">Empty slot</div>
-        <div class="saved-slot-empty-hint">Tap to make a setup</div>
+        <div class="saved-slot-empty-hint">Tap to set one up</div>
       </div>
       ${icon('chevron-right', 3, 'ic-faint')}
     </button>`);
@@ -7489,7 +7240,7 @@ const HIST_CMP_LABELS  = { fork: 'Fork', shock: 'Shock', both: 'Fork & shock' };
 function openHistoryModal(saveId) {
   const save = cachedSaves.find(s => s.id === saveId);
   if (!save) return;
-  document.getElementById('hist-modal-title').textContent = save.name || 'Ride History';
+  document.getElementById('hist-modal-title').textContent = save.name || 'Ride history';
   document.getElementById('hist-backdrop').dataset.saveId = saveId;
   renderHistModalBody(save);
   document.getElementById('hist-backdrop').classList.add('open');
@@ -7506,7 +7257,7 @@ function renderHistModalBody(save) {
   const defCmp   = hasFork && hasShock ? 'both' : hasFork ? 'fork' : 'shock';
 
   const listHTML = entries.length === 0
-    ? `<p class="hist-empty">No rides logged yet.<br>Log your first ride below.</p>`
+    ? `<p class="hist-empty">No rides logged yet.</p>`
     : `<div class="hist-log">${[...entries].reverse().map(e =>
         `<div class="hist-entry">
           <span class="hist-entry-date">${relativeTime(e.date)}</span>
@@ -7536,7 +7287,7 @@ function renderHistModalBody(save) {
       <button class="hist-feel-btn" data-feel="too-stiff" onclick="selectHistFeel(this)">Too stiff</button>
       <button class="hist-feel-btn" data-feel="too-soft"  onclick="selectHistFeel(this)">Too soft</button>
     </div>
-    <button class="hist-save-btn" onclick="submitHistEntry()">Save ride</button>`;
+    <button class="hist-save-btn" onclick="submitHistEntry()">Log ride</button>`;
 }
 
 function selectHistCmp(btn) {
@@ -7575,7 +7326,7 @@ async function submitHistEntry() {
     supabaseClient.from('saves').update({ history: updatedHistory }).eq('id', saveId),
     8000
   );
-  if (error) { console.error('History save error:', error); return; }
+  if (error) { console.error('History save error:', error); showToast("Couldn't log the ride. Check your connection and try again.", 'error'); return; }
 
   save.history = updatedHistory;
 
@@ -7810,22 +7561,22 @@ function normaliseBike(raw) {
  */
 function validateBike(bike) {
   const errors = {};
-  if (!bike || typeof bike !== 'object') return { ok: false, errors: { bike: 'Missing bike details.' } };
+  if (!bike || typeof bike !== 'object') return { ok: false, errors: { bike: 'Something went wrong reading the form. Close it and try again.' } };
 
   const name = typeof bike.name === 'string' ? bike.name.trim() : '';
   if (!name) errors.name = 'Give your bike a name.';
-  else if (name.length > 60) errors.name = 'Keep the name to 60 characters or fewer.';
+  else if (name.length > 60) errors.name = 'Shorten the name to 60 characters.';
   ['brand', 'model'].forEach(f => {
     const v = bike[f];
-    if (v != null && v !== '' && (typeof v !== 'string' || v.trim().length > 60)) errors[f] = 'Keep this to 60 characters or fewer.';
+    if (v != null && v !== '' && (typeof v !== 'string' || v.trim().length > 60)) errors[f] = 'Shorten this to 60 characters.';
   });
 
   const inRange = (v, min, max) => { const n = numOrNull(v); return n !== null && n >= min && n <= max; };
   const isBlank = v => v === null || v === undefined || v === '';
-  if (!isBlank(bike.year) && !(inRange(bike.year, 1990, 2100) && Number.isInteger(Number(bike.year)))) errors.year = 'Year must be between 1990 and 2100.';
-  if (!BIKE_CATEGORIES.includes(bike.category)) errors.category = 'Pick a riding category.';
-  if (!isBlank(bike.bikeWeightKg)  && !inRange(bike.bikeWeightKg, 5, 60))    errors.bikeWeightKg  = 'Bike weight must be 5 to 60 kg.';
-  if (!isBlank(bike.riderWeightKg) && !inRange(bike.riderWeightKg, 20, 200)) errors.riderWeightKg = 'Rider weight must be 20 to 200 kg.';
+  if (!isBlank(bike.year) && !(inRange(bike.year, 1990, 2100) && Number.isInteger(Number(bike.year)))) errors.year = 'Enter a year from 1990 to 2100, or leave it blank.';
+  if (!BIKE_CATEGORIES.includes(bike.category)) errors.category = 'Pick a category.';
+  if (!isBlank(bike.bikeWeightKg)  && !inRange(bike.bikeWeightKg, 5, 60))    errors.bikeWeightKg  = 'Enter a bike weight from 5 to 60 kg, or leave it blank.';
+  if (!isBlank(bike.riderWeightKg) && !inRange(bike.riderWeightKg, 20, 200)) errors.riderWeightKg = 'Enter your weight in kit, 20 to 200 kg, or leave it blank.';
 
   ['fork', 'shock'].forEach(t => {
     const r = bike.suspension?.[t];
@@ -7837,7 +7588,7 @@ function validateBike(bike) {
     const s = bike.tyres?.[w];
     if (s == null) return;
     if (!normaliseRef(s)) errors[w] = `Pick a ${w} tyre from the list.`;
-    else if (!isBlank(s.widthIn) && !inRange(s.widthIn, 1.5, 3.5)) errors[w] = 'Tyre width must be 1.5" to 3.5".';
+    else if (!isBlank(s.widthIn) && !inRange(s.widthIn, 1.5, 3.5)) errors[w] = 'Pick a width from 1.5" to 3.5".';
   });
 
   return { ok: Object.keys(errors).length === 0, errors };
@@ -7899,9 +7650,9 @@ function dbErrorCode(err) {
 }
 
 function capMessage(code) {
-  if (code === 'garage_full')     return `Your garage is full (${MAX_BIKES} bikes). Delete one to add another.`;
-  if (code === 'saves_full')      return `All ${MAX_SAVES} setup slots are full. Delete or replace one first.`;
-  if (code === 'tyre_saves_full') return `All ${MAX_TYRE_SAVES} tyre slots are full. Delete or replace one first.`;
+  if (code === 'garage_full')     return `Your garage is full (${MAX_BIKES} bikes). Delete one from its editor to add another.`;
+  if (code === 'saves_full')      return `All ${MAX_SAVES} suspension slots are full. Save again to pick one to replace.`;
+  if (code === 'tyre_saves_full') return `All ${MAX_TYRE_SAVES} tyre slots are full. Save again to pick one to replace.`;
   return '';
 }
 
@@ -7916,8 +7667,8 @@ function isMissingRelation(err) {
 function friendlyDbError(err, prefix) {
   const code = dbErrorCode(err);
   if (code) return capMessage(code);
-  if (isMissingRelation(err)) return `${prefix}: this feature isn't set up on the server yet.`;
-  return `${prefix}: ${err?.message || 'unknown error'}`;
+  if (isMissingRelation(err)) return `${prefix}. This isn't switched on yet. Try again later.`;
+  return `${prefix}. Check your connection and try again.`;
 }
 
 function garageError(code, details) {
@@ -8081,7 +7832,7 @@ const garageStore = {
       return created;
     } catch (err) {
       console.error('garageStore.create:', err);
-      showToast(friendlyDbError(err, 'Could not add bike'), dbErrorCode(err) ? 'warning' : 'error');
+      showToast(friendlyDbError(err, "Couldn't add the bike"), dbErrorCode(err) ? 'warning' : 'error');
       if (dbErrorCode(err) === 'garage_full') garageStore.list().catch(() => {});
       throw err;
     }
@@ -8115,7 +7866,7 @@ const garageStore = {
       return updated;
     } catch (err) {
       console.error('garageStore.update:', err);
-      showToast(friendlyDbError(err, 'Could not update bike'), 'error');
+      showToast(friendlyDbError(err, "Couldn't save your changes"), 'error');
       throw err;
     }
   },
@@ -8132,15 +7883,15 @@ const garageStore = {
 
     const { saves, tyreSaves } = await countLinkedSaves(id);
     const total = saves + tyreSaves;
-    const linked = total === 0
-      ? 'No saves are linked to it.'
-      : `${plural(total, 'linked save')} will be deleted with it (${plural(saves, 'suspension setup')}, ${plural(tyreSaves, 'tyre setup')}).`;
+    const parts = [saves && plural(saves, 'suspension setup'), tyreSaves && plural(tyreSaves, 'tyre setup')].filter(Boolean).join(' and ');
+    const linked = parts ? `This also deletes ${parts}. ` : '';
 
     const confirmed = await new Promise(resolve => openConfirm({
       icon:      icon('trash-2', 5, 'ic-danger'),
-      title:     'Delete bike',
-      body:      `"${bike.name}" will be permanently removed. ${linked} This cannot be undone.`,
-      okLabel:   total ? `Delete bike and ${plural(total, 'save')}` : 'Delete bike',
+      title:     `Delete “${bike.name}”?`,
+      body:      `${linked}You can't undo this.`,
+      okLabel:   total ? `Delete bike and ${plural(total, 'setup')}` : 'Delete bike',
+      cancelLabel: 'Keep bike',
       needsType: false,
       onConfirm: () => resolve(true),
       onCancel:  () => resolve(false),
@@ -8155,7 +7906,7 @@ const garageStore = {
       }
     } catch (err) {
       console.error('garageStore.remove:', err);
-      showToast(friendlyDbError(err, 'Delete failed'), 'error');
+      showToast(friendlyDbError(err, "Couldn't delete the bike"), 'error');
       throw err;
     }
 
@@ -8176,7 +7927,7 @@ const garageStore = {
       loadedTyreSaveId = null;
       const b = document.getElementById('tyre-loaded-banner'); if (b) b.style.display = 'none';
     }
-    showToast(`"${bike.name}" deleted`, 'success');
+    showToast(`“${bike.name}” deleted${total ? `, with ${plural(total, 'setup')}` : ''}.`, 'success');
     return true;
   },
 };
@@ -8381,7 +8132,7 @@ const BIKE_PART_LABELS     = { fork: 'Fork', shock: 'Rear shock', front: 'Front 
 
 let garageLoading   = false; // loadGarage() in flight: show a placeholder card
 let garageSeenIds   = null;  // bike ids already shown, so cards animate in only once
-let garageAnim      = null;  // one-shot { drop, lift } for the signature animation
+let garageAnim      = null;  // one-shot { drop } for the settle animation
 let rideSwitchTimer = null;  // pending hop to Setup after "Ride this bike"
 
 function escHtml(v) {
@@ -8406,21 +8157,15 @@ function bikeArtKey({ category = 'trail', fork = null, shock = null } = {}) {
       || (sm?.series && bikeForSeries(sm.series, true))
       || categoryBikeKey(category, !!shock);
 }
-// Where each cut-out's top tube rests on the two wall hooks: [x %, y % of the tube's underside],
-// measured from the images' pixels (the hook's cup sits just under the tube once hung).
-const BIKE_HOOKS = {
-  'downhill': [[41, 30.8], [48, 24.5]], 'enduro': [[40, 33.6], [48, 26.3]], 'trail': [[43, 37.8], [51, 30.1]],
-  'xc-hard':  [[52, 36.7], [60, 31.2]], 'xc-soft':  [[52, 36.9], [60, 30.3]],
-};
-// Same class names as the old line drawing (.gb-bike / .gb-frame / .gb-shadow / .gb-hooks),
-// so the hanging, "Ride this bike" drop + sag and lift animations apply unchanged.
-function bikePhotoHTML(key, { hooks = false, cls = '' } = {}) {
-  const hookHTML = (BIKE_HOOKS[key] || BIKE_HOOKS.trail)
-    .map(([x, y]) => `<span class="gb-hook" style="left: calc(${x}% - 4px); height: calc(${y}% - 4px)"></span>`).join('');
-  return `<div class="gb-art${cls ? ` ${cls}` : ''}" aria-hidden="true">`
-    + (hooks ? `<span class="gb-hooks">${hookHTML}</span>` : '')
+// One canvas per cut-out (assets/bikes): the bike stands on the bottom edge.
+// outline: the painted silhouette (empty / guest garage) instead of the photo.
+function bikePhotoHTML(key, { cls = '', outline = false } = {}) {
+  const src = `/assets/bikes/${key}.webp`;
+  return `<div class="gb-art${outline ? ' is-outline' : ''}${cls ? ` ${cls}` : ''}" aria-hidden="true">`
     + '<span class="gb-shadow"></span>'
-    + `<span class="gb-bike"><img class="gb-frame" src="/assets/bikes/${key}.webp" alt="" width="652" height="548" loading="lazy" decoding="async"></span>`
+    + (outline
+      ? `<span class="gb-bike"><span class="gb-silhouette" style="--src: url('${src}')"></span></span>`
+      : `<span class="gb-bike"><img class="gb-frame" src="${src}" alt="" width="652" height="548" loading="lazy" decoding="async"></span>`)
     + '</div>';
 }
 
@@ -8458,14 +8203,7 @@ function isCoilShock(ref) {
 
 function bikeArtFor(bike, opts = {}) {
   return bikePhotoHTML(bikeArtKey({ category: bike.category, fork: bike.suspension?.fork, shock: bike.suspension?.shock }),
-    { hooks: !!opts.hooks, cls: opts.cls || '' });
-}
-
-function linkedCounts(bikeId) {
-  return {
-    saves: cachedSaves.filter(s => s.bikeId === bikeId).length,
-    tyre:  cachedTyreSaves.filter(s => s.bikeId === bikeId).length,
-  };
+    { cls: opts.cls || '' });
 }
 
 /** Mini hang tag with the bike's name, for Saved cards. Empty when unlinked. */
@@ -8476,6 +8214,15 @@ function bikeLabelHTML(bikeId) {
 }
 
 // ── Garage tab ──
+// Every bike stands on its wheels: the one you ride big, under "Riding"; the rest
+// small, under "Other bikes". Each card: stage, name tag, make, category marker,
+// its one action (Open Setup / Ride this bike) + Edit, then two drawers: the bike's
+// setups (job tickets, torn along Setup's perforation) and its build sheet.
+// Delete lives in the editor, not on the card.
+const CATEGORY_GRADE = { xc: 'green', trail: 'blue', all_mountain: 'blue', enduro: 'black', dh: 'dblack' };
+let garageOpenSetups = new Set(); // bike ids whose setups drawer is open (survives re-renders)
+let garageOpenBuild  = new Set(); // bike ids whose build sheet is open
+
 function renderGarage() {
   renderRidingBar(); // the Setup "Riding" picker mirrors the garage on every change
   const root = document.getElementById('garage-inner');
@@ -8491,20 +8238,18 @@ function renderGarage() {
   const n = cachedBikes.length;
   const full = n >= MAX_BIKES;
   const addBtn = n ? `<button type="button" class="garage-add-btn" id="garage-add-btn" data-focus-key="garage-add"
-        ${full ? 'aria-disabled="true" aria-describedby="garage-full-note"' : ''} onclick="openBikeEditor(this)">
-        ${icon('plus')} Add bike
-      </button>` : '';
+        ${full ? 'aria-disabled="true" aria-describedby="garage-full-note"' : ''} onclick="openBikeEditor(this)">${icon('plus')} Add bike</button>` : '';
   const head = `<div class="garage-head">
       <div>
-        <h2 class="garage-title">My Garage</h2>
-        <div class="garage-count"><b>${n}</b>/${MAX_BIKES} bikes</div>
+        <h2 class="garage-title">My garage</h2>
+        <div class="garage-count"><b>${n}</b> of ${MAX_BIKES} bikes</div>
       </div>
       ${addBtn}
     </div>
-    ${full ? `<p class="garage-full-note" id="garage-full-note">${icon('info')}<span>Your garage is full: ${MAX_BIKES} of ${MAX_BIKES} bikes. Delete a bike to add another.</span></p>` : ''}`;
+    ${full ? `<p class="garage-full-note" id="garage-full-note">${capMessage('garage_full')}</p>` : ''}`;
 
   if (!n && garageLoading) {
-    root.innerHTML = head + `<div class="gb-card gb-skel" aria-hidden="true"><div class="gb-stage"></div><div class="gb-body"></div></div>
+    root.innerHTML = head + `<div class="gb-card is-active gb-skel" aria-hidden="true"><div class="gb-stage"></div><div class="gb-body"></div></div>
       <p class="sr-only" role="status">Loading your garage…</p>`;
     return;
   }
@@ -8515,115 +8260,98 @@ function renderGarage() {
   }
 
   const seen = garageSeenIds;
-  const cards = cachedBikes.map((b, i) => garageCardHTML(b, i, !seen || !seen.has(b.id))).join('');
-  const slot = full ? '' : `<button type="button" class="gb-slot" data-focus-key="garage-slot" onclick="openBikeEditor(this)">
-      <span class="gb-slot-hook">${icon('plus', 5)}</span>
-      <span><span class="gb-slot-label">Hang another bike</span>
-      <span class="gb-slot-hint" style="display:block">${MAX_BIKES - n} of ${MAX_BIKES} hooks free</span></span>
-    </button>`;
-  root.innerHTML = head + cards + slot;
+  const riding = cachedBikes.find(b => b.id === activeBikeId);
+  const wall = cachedBikes.filter(b => b !== riding);
+  let i = 0;
+  const group = (key, title, bikes) => bikes.length ? `<section class="th-group" aria-labelledby="gb-grp-${key}">
+      <h3 class="th-group-h" id="gb-grp-${key}">${title}</h3>
+      ${bikes.map(b => garageCardHTML(b, i++, !seen || !seen.has(b.id))).join('')}
+    </section>` : '';
+  root.innerHTML = head + group('riding', 'Riding', riding ? [riding] : []) + group('others', 'Other bikes', wall);
   if (visible) garageSeenIds = new Set(cachedBikes.map(b => b.id));
   garageAnim = null;
 }
 
+/** "Fork and rear shock" from part keys (first word capitalised). */
+function partList(keys) {
+  return keys.map((p, i) => (i ? BIKE_PART_LABELS[p].toLowerCase() : BIKE_PART_LABELS[p])).join(' and ');
+}
+
 function garageCardHTML(b, i, enter) {
   const active = b.id === activeBikeId;
-  const anim = garageAnim?.drop === b.id ? ' gb-drop' : garageAnim?.lift === b.id ? ' gb-lift' : '';
-  const miss = new Set(b.unresolved || []);
+  const anim = garageAnim?.drop === b.id ? ' gb-drop' : '';
+  const miss = [...new Set(b.unresolved || [])];
   const id = escHtml(b.id), name = escHtml(b.name);
-  const made = [[b.brand, b.model].filter(Boolean).join(' '), b.year].filter(Boolean).join(' · ');
-  const { saves, tyre } = linkedCounts(b.id);
-  const linked = saves + tyre;
-
-  const row = (label, ic, value, { none = false, missing = false, sub = '' } = {}) =>
-    `<div class="gb-row"><dt>${ic}${label}</dt><dd class="${none ? 'is-none' : missing ? 'is-missing' : ''}">${value}${sub ? `<small>${sub}</small>` : ''}</dd></div>`;
-  const part = (type, ref, noneText) => {
-    if (!ref) return [noneText, { none: true }];
-    const tyreSlot = type === 'front' || type === 'rear';
-    const label = escHtml(tyreSlot ? tyreName(ref) : suspensionName(ref));
-    if (miss.has(type)) return [`${icon('triangle-alert', 3)} ${label}`, { missing: true, sub: 'Not in our database' }];
-    return [label, { sub: tyreSlot ? tyreExtras(ref) : '' }];
-  };
-  const rows = [
-    row('Rider + gear', '', fmtKg(b.riderWeightKg) || 'Not set', { none: b.riderWeightKg == null }),
-    row('Bike', '', fmtKg(b.bikeWeightKg) || 'Not set', { none: b.bikeWeightKg == null }),
-    row('Fork',  icon('fork', 3, 'gb-ic-fork'),   ...part('fork',  b.suspension.fork,  'None')),
-    row('Shock', icon('shock', 3, 'gb-ic-shock'), ...part('shock', b.suspension.shock, 'None · hardtail')),
-    row('Wheels', icon('wheel-size', 3), wheelConfigLabel(b.tyres.wheelConfig)),
-    row('Front', icon('tyre', 3, 'gb-ic-front'), ...part('front', b.tyres.front, 'Not set')),
-    row('Rear',  icon('tyre', 3, 'gb-ic-rear'),  ...part('rear',  b.tyres.rear,  'Not set')),
-  ].join('');
-
-  const warn = miss.size ? `<div class="gb-warn" role="note">${icon('triangle-alert')}<ul>${
-    [...miss].map(p => `<li><strong>${BIKE_PART_LABELS[p]}</strong> no longer in database, edit to re-select.</li>`).join('')
-  }</ul></div>` : '';
-
-  const delLabel = `Delete ${b.name}${linked ? ` and its ${plural(linked, 'linked save')}` : ''}`;
+  const bm = [b.brand, b.model].filter(Boolean).join(' ');
+  const made = [bm, b.year].filter(Boolean).map(escHtml).join(' · ');
+  const grade = CATEGORY_GRADE[b.category] || 'blue';
+  const meta = `<p class="gb-meta"><span><svg class="th-grade${grade === 'dblack' ? ' th-grade-2' : ''}" aria-hidden="true"><use href="#g-${grade}"/></svg>${BIKE_CATEGORY_LABELS[b.category] || escHtml(b.category)}</span>${
+    b.isEbike ? `<span>${icon('zap')}E-bike</span>` : ''}</p>`;
+  const status = miss.length ? `<div class="th-status gb-status" role="note">${icon('triangle-alert')}
+      <span class="th-status-name">${partList(miss)} no longer listed</span>
+      <button type="button" class="th-status-btn" data-bike-id="${id}" data-focus-key="fix-${id}" aria-label="Edit ${name} and pick the ${partList(miss).toLowerCase()} again" onclick="openBikeEditor(this)">Edit</button>
+    </div>` : '';
+  const ride = active
+    ? `<button type="button" class="gb-ride th-primary" data-bike-id="${id}" data-focus-key="ride-${id}" aria-label="Riding ${name}. Open Setup" onclick="rideBike(this.dataset.bikeId)"><span>Open Setup</span>${icon('chevron-right')}</button>`
+    : `<button type="button" class="gb-ride" data-bike-id="${id}" data-focus-key="ride-${id}" aria-label="Ride ${name}" onclick="rideBike(this.dataset.bikeId)">${icon('bike')} Ride this bike</button>`;
 
   return `<article class="gb-card${active ? ' is-active' : ''}${enter ? ' gb-enter' : ''}${anim}" id="gb-${id}" style="--i:${i}" aria-labelledby="gb-name-${id}">
-    <div class="gb-stage" aria-hidden="true">${bikeArtFor(b, { hooks: true })}</div>
-    <div class="gb-body">
-      <div class="gb-head">
-        <h3 class="gb-tag" id="gb-name-${id}"><span class="gb-tag-text">${name}</span></h3>
-        ${active ? `<span class="gb-riding">${icon('circle-check', 3)} Riding</span>` : ''}
-      </div>
-      ${made ? `<p class="gb-sub">${escHtml(made)}</p>` : ''}
-      <div class="gb-chips">
-        <span class="gb-chip">${BIKE_CATEGORY_LABELS[b.category] || b.category}</span>
-        ${b.isEbike ? `<span class="gb-chip">${icon('zap', 3)} E-bike</span>` : ''}
-        <span class="gb-chip gb-chip-count${linked ? '' : ' is-zero'}">${icon('bookmark', 3)} ${plural(linked, 'setup')}</span>
-      </div>
-      <dl class="gb-sheet">${rows}</dl>
-      ${warn}
-      <div class="gb-actions">
-        <button type="button" class="sc-load-btn gb-ride" data-bike-id="${id}" data-focus-key="ride-${id}"
-          aria-label="${active ? `Riding ${name}. Open Setup` : `Ride this bike: ${name}`}" onclick="rideBike(this.dataset.bikeId)">
-          ${active ? `${icon('circle-check')} Riding · Open Setup` : `${icon('bike')} Ride this bike`}
-        </button>
-        <button type="button" class="gb-icon-btn" data-bike-id="${id}" data-focus-key="edit-${id}" aria-label="Edit ${name}" title="Edit bike" onclick="openBikeEditor(this)">${icon('square-pen')}</button>
-        <button type="button" class="gb-icon-btn danger" data-bike-id="${id}" data-focus-key="del-${id}" aria-label="${escHtml(delLabel)}" title="Delete bike" onclick="deleteGarageBike(this.dataset.bikeId)">${icon('trash-2')}</button>
+    <div class="gb-top">
+      <div class="gb-stage" aria-hidden="true">${bikeArtFor(b)}</div>
+      <div class="gb-body">
+        <h4 class="gb-tag" id="gb-name-${id}"><span class="gb-tag-text">${name}</span></h4>
+        ${made ? `<p class="gb-sub">${made}</p>` : ''}
+        ${meta}
       </div>
     </div>
-    ${garageSetupsHTML(b)}
+    ${status}
+    <div class="gb-actions">
+      ${ride}
+      <button type="button" class="gb-icon-btn" data-bike-id="${id}" data-focus-key="edit-${id}" aria-label="Edit ${name}" title="Edit bike" onclick="openBikeEditor(this)">${icon('square-pen', 5)}</button>
+    </div>
+    <div class="gb-drawers">
+      ${garageSetupsHTML(b)}
+      ${garageBuildHTML(b, new Set(miss))}
+    </div>
   </article>`;
 }
 
+function setupHasParts() {
+  try { return !!(selectedValues.fork || selectedValues.shock || selectedTyres.front || selectedTyres.rear); }
+  catch { return false; }
+}
+
+// Empty and guest: a painted outline of a bike where yours will stand.
 function garageEmptyHTML() {
   return `<div class="garage-empty">
-    <div class="garage-empty-stage" aria-hidden="true">${bikePhotoHTML('enduro', { hooks: true, cls: 'is-ghost' })}</div>
-    <h3 class="garage-empty-title">Hang your first bike</h3>
-    <p class="garage-empty-sub">Add the bike you ride with its fork, shock and tyres. Then one tap sets up both calculators for it.</p>
+    <div class="garage-empty-stage" aria-hidden="true">${bikePhotoHTML('enduro', { outline: true })}</div>
+    <h3 class="garage-empty-title">Your first bike goes here</h3>
     <div class="garage-cta">
-      <button type="button" class="calc-btn" data-focus-key="garage-first" onclick="openBikeEditor(this)">${icon('plus')} Add your first bike</button>
+      <button type="button" class="th-primary" data-focus-key="garage-first" onclick="openBikeEditor(this)"><span>Add a bike</span>${icon('plus')}</button>
+      ${setupHasParts() ? `<button type="button" class="th-reset" data-focus-key="garage-copy" onclick="openBikeEditor(this); fillBikeFromCalculator()">${icon('clipboard-paste')} Copy from Setup</button>` : ''}
     </div>
-    <p class="garage-tip">Quickest way: set up the calculators in Setup first, then tap "Fill from current calculator" in the editor.</p>
   </div>`;
 }
 
 function garageGuestHTML() {
   return `<div class="garage-empty garage-guest">
-    <div class="garage-empty-stage" aria-hidden="true">${bikePhotoHTML('enduro', { hooks: true, cls: 'is-ghost' })}</div>
-    <h2 class="garage-empty-title">Your bikes, on the wall and ready</h2>
-    <p class="garage-empty-sub">My Garage keeps every bike you ride with its fork, shock, tyres and weights, so you never set one up twice.</p>
-    <ul class="garage-points">
-      <li><span class="gp-ic" aria-hidden="true">${icon('bike', 5)}</span><span><strong>Save up to ${MAX_BIKES} bikes</strong>Fork, shock, wheels, tyres, bike and rider weight.</span></li>
-      <li><span class="gp-ic" aria-hidden="true">${icon('bookmark', 5)}</span><span><strong>Link setups to each bike</strong>Saved suspension and tyre setups show which bike they belong to.</span></li>
-      <li><span class="gp-ic" aria-hidden="true">${icon('zap', 5)}</span><span><strong>One tap to load a bike</strong>"Ride this bike" fills both calculators for it.</span></li>
-    </ul>
+    <div class="garage-empty-stage" aria-hidden="true">${bikePhotoHTML('enduro', { outline: true })}</div>
+    <h2 class="garage-empty-title">Set up each bike once</h2>
+    <p class="garage-empty-sub">Keep up to ${MAX_BIKES} bikes with their fork, shock, tyres and weights. Tap Ride this bike and Setup fills itself in.</p>
     <div class="garage-cta">
-      <button type="button" class="calc-btn" onclick="openAuthFromGuest('signup')">Sign up free</button>
-      <button type="button" class="garage-btn-secondary" onclick="openAuthFromGuest('login')">Log in</button>
+      <button type="button" class="th-primary" onclick="openAuthFromGuest('signup')"><span>Sign up free</span>${icon('chevron-right')}</button>
+      <button type="button" class="th-reset" onclick="openAuthFromGuest('login')">Log in</button>
     </div>
   </div>`;
 }
 
 function bikeRideToast(bike) {
-  const missing = (bike.unresolved || []).map(p => BIKE_PART_LABELS[p]);
+  const missing = (bike.unresolved || []).map(p => BIKE_PART_LABELS[p].toLowerCase());
   if (missing.length) {
     const list = missing.join(' and ');
-    showToast(`Riding "${bike.name}". ${list} not in our database: pick ${missing.length > 1 ? 'them' : 'it'} in Setup.`, 'warning');
+    showToast(`Riding “${bike.name}”. Pick the ${list} again in Setup.`, 'warning');
   } else {
-    showToast(`Riding "${bike.name}". Both calculators are set up.`, 'success');
+    showToast(`Riding “${bike.name}”. Setup is ready.`, 'success');
   }
 }
 
@@ -8631,11 +8359,12 @@ function bikeRideToast(bike) {
 function rideBike(id) {
   if (!id) return;
   if (id === activeBikeId) { switchTab('setup'); focusSetupHeading(); return; }
-  const prev = activeBikeId;
   const bike = setActiveBike(id);
   if (!bike) return;
-  garageAnim = { drop: id, lift: prev };
+  garageAnim = { drop: id };
   renderGarage();
+  // The bike moves to the floor at the top of the page: show it land.
+  document.getElementById('garage-inner')?.scrollIntoView({ block: 'start' });
   bikeRideToast(bike);
   document.querySelector(`[data-focus-key="ride-${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
   // Let the drop play, then hop to Setup. Never blocks input: any tab tap cancels it.
@@ -8650,7 +8379,7 @@ function rideBike(id) {
   else rideSwitchTimer = setTimeout(go, 820);
 }
 
-// After a hop to Setup (Ride this bike / Load into calculator): focus the hero headline,
+// After a hop to Setup (Ride this bike / Load in Setup): focus the hero headline,
 // not an input, so no soft keyboard opens.
 function focusSetupHeading() {
   document.getElementById('hero-headline')?.focus({ preventScroll: true });
@@ -8664,7 +8393,7 @@ async function deleteGarageBike(id) {
     return; // garageStore already showed the error
   }
   if (!removed) {
-    document.querySelector(`[data-focus-key="del-${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+    document.querySelector(`[data-focus-key="edit-${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
     return;
   }
   const card = document.getElementById(`gb-${id}`);
@@ -8672,119 +8401,145 @@ async function deleteGarageBike(id) {
     card.classList.add('gb-leaving');
     await new Promise(r => setTimeout(r, 240));
   }
+  garageOpenSetups.delete(id);
+  garageOpenBuild.delete(id);
   renderGarage();
   (document.getElementById('garage-add-btn') || document.querySelector('[data-focus-key="garage-first"]'))?.focus({ preventScroll: true });
 }
 
-// ── Setups on this bike (drawer in each card) ──
-// Saved setups hang off the bike like workshop job tickets: a perforated
-// ticket per save with its key numbers, "View specs" and "Load into calculator".
-let garageOpenSetups = new Set(); // bike ids whose drawer is open (survives re-renders)
-
+// ── The bike's setups: drawer row ("3 setups · Dry Trail · 2 days ago") + job tickets ──
 const TERRAIN_LABELS    = { dry: 'Dry', mixed: 'Mixed', wet: 'Wet' };
 const TYRE_STYLE_LABELS = { xc: 'XC', trail: 'Trail', enduro: 'Enduro', dh: 'DH' };
 
-/** "R 8 · LSC 4 · HSC 2" from a damping snapshot (empty when it has no clicks). */
-function dampSummary(d) {
-  if (!d) return '';
-  return [['R', d.rebound], ['LSR', d.reboundLSR], ['HSR', d.reboundHSR], ['LSC', d.lsc], ['HSC', d.hsc]]
-    .filter(([, v]) => v != null).map(([k, v]) => `${k} ${v}`).join(' · ');
+function saveStamp(s) { return new Date(s.updatedAt || s.createdAt || 0).getTime() || 0; }
+
+/** The bike's linked setups and the newest one (its story on the card). */
+function bikeStory(b) {
+  const susp  = cachedSaves.filter(s => s.bikeId === b.id);
+  const tyres = cachedTyreSaves.filter(s => s.bikeId === b.id);
+  const last = [...susp, ...tyres].reduce((m, s) => (!m || saveStamp(s) > saveStamp(m) ? s : m), null);
+  return { susp, tyres, n: susp.length + tyres.length, last };
+}
+
+/** [[code, clicks]] from a damping snapshot, in Setup's order. */
+function dampCodes(d) {
+  return d ? [['REB', d.rebound], ['LSR', d.reboundLSR], ['HSR', d.reboundHSR], ['LSC', d.lsc], ['HSC', d.hsc]].filter(([, v]) => v != null) : [];
 }
 
 function garageSetupsHTML(b) {
-  const susp  = cachedSaves.filter(s => s.bikeId === b.id);
-  const tyres = cachedTyreSaves.filter(s => s.bikeId === b.id);
-  const n = susp.length + tyres.length;
-  const open = garageOpenSetups.has(b.id);
+  const { susp, tyres, n, last } = bikeStory(b);
+  if (!n) return `<div class="gb-drawer-btn is-static">${icon('bookmark')}<span>No setups yet</span></div>`;
   const id = escHtml(b.id);
-  const body = n
-    ? `<ul class="gb-tickets">${[...susp.map((s, i) => suspTicketHTML(s, b, i)), ...tyres.map((s, i) => tyreTicketHTML(s, b, susp.length + i))].join('')}</ul>`
-    : `<div class="gb-setups-empty">${icon('bookmark', 5)}<p><strong>No setups on this bike yet.</strong> Tap "Ride this bike", set it up on Setup, then save. Anything you save while riding it shows up here.</p></div>`;
-  return `<div class="gb-setups${open ? ' is-open' : ''}${n ? '' : ' is-empty'}">
-    <button type="button" class="gb-setups-toggle" id="gb-setups-btn-${id}" aria-expanded="${open}" aria-controls="gb-setups-${id}"
+  const open = garageOpenSetups.has(b.id);
+  const when = relativeTime(last.updatedAt || last.createdAt);
+  const tickets = [...susp.map(s => suspTicketHTML(s, b)), ...tyres.map(s => tyreTicketHTML(s, b))].join('');
+  return `<button type="button" class="gb-drawer-btn" id="gb-setups-btn-${id}" aria-expanded="${open}" aria-controls="gb-setups-${id}"
       data-bike-id="${id}" onclick="toggleBikeSetups(this.dataset.bikeId)">
-      <span class="gb-setups-title">Setups on this bike</span>
-      <span class="gb-setups-count" aria-label="${plural(n, 'setup')}">${n}</span>
-      ${icon('chevron-down', 4, 'gb-setups-chev')}
+      ${icon('bookmark')}<span>${plural(n, 'setup')}</span>
+      <span class="gb-drawer-sum">${escHtml(last.name)}${when ? ` · ${escHtml(when)}` : ''}</span>${icon('chevron-down', 4, 'gb-drawer-chev')}
     </button>
-    <div class="gb-setups-body" id="gb-setups-${id}" role="region" aria-labelledby="gb-setups-btn-${id}"${open ? '' : ' hidden'}>${body}</div>
-  </div>`;
+    <div class="gb-setups-body" id="gb-setups-${id}" role="region" aria-labelledby="gb-setups-btn-${id}"${open ? '' : ' hidden'}>
+      <ul class="gb-tickets">${tickets}</ul>
+    </div>`;
 }
 
-function ticketActionsHTML(kind, s, b) {
-  const data = `data-save-id="${escHtml(s.id)}" data-save-kind="${kind}" data-bike-id="${escHtml(b.id)}"`;
-  return `<div class="gb-ticket-actions">
-    <button type="button" class="gb-tk-btn" ${data} data-focus-key="specs-${escHtml(s.id)}" aria-label="View specs: ${escHtml(s.name)}" onclick="openSaveSpecs(this)">${icon('sliders-horizontal')} View specs</button>
-    <button type="button" class="gb-tk-btn is-load" ${data} aria-label="Load ${escHtml(s.name)} into calculator" onclick="loadGarageSave(this)">${icon('share')} Load into calculator</button>
-  </div>`;
+function ticketHTML(kind, s, b, meta, cols) {
+  const sid = escHtml(s.id), sname = escHtml(s.name);
+  const data = `data-save-id="${sid}" data-save-kind="${kind}" data-bike-id="${escHtml(b.id)}"`;
+  return `<li><div class="jc-perf" aria-hidden="true"></div>
+    <div class="gb-ticket" data-save-id="${sid}">
+      <h5 class="gb-ticket-name">${sname}</h5>
+      <p class="gb-ticket-meta">${meta.filter(Boolean).map(escHtml).join(' · ')}</p>
+      <dl class="gb-tn-list">${cols}</dl>
+      <div class="gb-ticket-actions">
+        <button type="button" class="gb-tk-btn" ${data} data-focus-key="specs-${sid}" aria-label="Full specs for ${sname}" onclick="openSaveSpecs(this)">${icon('sliders-horizontal')} Full specs</button>
+        <button type="button" class="gb-tk-btn is-load" ${data} aria-label="Load ${sname} in Setup" onclick="loadGarageSave(this)">${icon('share')} Load in Setup</button>
+      </div>
+    </div>
+  </li>`;
 }
 
-function suspTicketHTML(s, b, i) {
-  const line = (type, label) => {
+function tnPsiHTML(psi) {
+  return `<div class="gb-tn-psi">${psi != null ? fmtPressure(psi) : '—'}<small>${pressureUnitLabel()}</small></div>`;
+}
+
+function suspTicketHTML(s, b) {
+  const col = (type, label) => {
     const p = s[type];
     if (!p) return '';
-    const psi = p.model.pressure_chart
-      ? `<b>${p.psi ?? '—'}</b><span class="gb-tn-unit">PSI</span>`
-      : `<b class="gb-tn-coil">Coil</b>`;
-    const damp = dampSummary(p.damping);
-    return `<div class="gb-tn gb-tn-${type}"><dt>${icon(type, 3)}${label}</dt>
-      <dd><span class="gb-tn-psi">${psi}</span>${damp ? `<span class="gb-tn-damp">${damp}</span>` : ''}</dd></div>`;
+    const psi = p.model.pressure_chart ? tnPsiHTML(p.psi) : '<div class="gb-tn-psi"><span class="gb-tn-coil">Coil</span></div>';
+    const codes = dampCodes(p.damping);
+    return `<div class="gb-tn gb-tn-${type}"><dt>${label}</dt><dd>${psi}${
+      codes.length ? `<dl class="gb-tn-codes">${codes.map(([k, v]) => `<dt>${k}</dt><dd>${escHtml(v)}</dd>`).join('')}</dl>` : ''}</dd></div>`;
   };
-  return `<li class="gb-ticket" style="--i:${i}" data-save-id="${escHtml(s.id)}">
-    <div class="gb-ticket-head">
-      <h4 class="gb-ticket-name">${escHtml(s.name)}</h4>
-      <span class="gb-ticket-kind">${icon('fork', 3)} Suspension</span>
-    </div>
-    <p class="gb-ticket-meta">${[RS_LABELS[s.rideStyle], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : ''].filter(Boolean).join(' · ')}</p>
-    <dl class="gb-tn-list">${line('fork', 'Fork')}${line('shock', 'Shock')}</dl>
-    ${ticketActionsHTML('suspension', s, b)}
-  </li>`;
+  return ticketHTML('suspension', s, b,
+    [RS_LABELS[s.rideStyle], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : ''],
+    col('fork', 'Fork') + col('shock', 'Shock'));
 }
 
-function tyreTicketHTML(s, b, i) {
-  const line = (w, label) => {
+function tyreTicketHTML(s, b) {
+  const col = (w, label) => {
     const t = s[w];
     if (!t) return '';
-    const marks = [t.tubeless ? 'TL' : 'Tubes', t.insert ? 'Insert' : ''].filter(Boolean)
-      .map(m => `<span class="gb-tn-mark">${m}</span>`).join('');
-    return `<div class="gb-tn gb-tn-${w}"><dt>${icon('tyre', 3)}${label}</dt>
-      <dd><span class="gb-tn-psi"><b>${t.psi ?? '—'}</b><span class="gb-tn-unit">PSI</span></span>${marks}</dd></div>`;
+    return `<div class="gb-tn gb-tn-${w}"><dt>${label}</dt><dd>${tnPsiHTML(t.psi)}<div class="gb-tn-marks">${tyreExtras(t)}</div></dd></div>`;
   };
-  return `<li class="gb-ticket" style="--i:${i}" data-save-id="${escHtml(s.id)}">
-    <div class="gb-ticket-head">
-      <h4 class="gb-ticket-name">${escHtml(s.name)}</h4>
-      <span class="gb-ticket-kind">${icon('tyre', 3)} Tyres</span>
-    </div>
-    <p class="gb-ticket-meta">${[wheelConfigLabel(s.wheelSize), TERRAIN_LABELS[s.terrain], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : ''].filter(Boolean).join(' · ')}</p>
-    <dl class="gb-tn-list">${line('front', 'Front')}${line('rear', 'Rear')}</dl>
-    ${ticketActionsHTML('tyre', s, b)}
-  </li>`;
+  return ticketHTML('tyre', s, b,
+    [s.wheelSize === 'mullet' ? 'Mullet' : s.wheelSize ? `${s.wheelSize}″` : '', TERRAIN_LABELS[s.terrain], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : ''],
+    col('front', 'Front') + col('rear', 'Rear'));
 }
 
-/** Accordion: open/close a card's setups. Tickets slide down off the tag; transform/opacity only. */
-function toggleBikeSetups(id) {
-  const btn  = document.getElementById(`gb-setups-btn-${id}`);
-  const body = document.getElementById(`gb-setups-${id}`);
+// ── The bike's build sheet: drawer row ("Fox 38 · Float X2") + Setup's sheet lines ──
+function buildSummary(b) {
+  const f = b.suspension.fork, s = b.suspension.shock;
+  if (!f && !s) return 'Fork and shock not set';
+  const short = r => shortModelName(r.model);
+  if (!s) return `${short(f)} · hardtail`;
+  return f ? `${short(f)} · ${short(s)}` : `No fork · ${short(s)}`;
+}
+
+function garageBuildHTML(b, miss) {
+  const id = escHtml(b.id);
+  const open = garageOpenBuild.has(b.id);
+  const row = (label, ic, value, { none = false, missing = false, sub = '' } = {}) =>
+    `<div class="gb-row"><dt>${ic}${label}</dt><span class="th-lead" aria-hidden="true"></span><dd class="${none ? 'is-none' : missing ? 'is-missing' : ''}">${value}${sub ? `<small>${sub}</small>` : ''}</dd></div>`;
+  const part = (type, ref, noneText) => {
+    if (!ref) return [noneText, { none: true }];
+    const tyreSlot = type === 'front' || type === 'rear';
+    const label = escHtml(tyreSlot ? tyreName(ref) : suspensionName(ref));
+    if (miss.has(type)) return [`${icon('triangle-alert')} ${label}`, { missing: true, sub: 'No longer listed' }];
+    return [label, { sub: tyreSlot ? tyreExtras(ref) : '' }];
+  };
+  const rows = [
+    row('Rider in kit', '', fmtKg(b.riderWeightKg) || 'Not set', { none: b.riderWeightKg == null }),
+    row('Bike', '', fmtKg(b.bikeWeightKg) || 'Not set', { none: b.bikeWeightKg == null }),
+    row('Fork',  icon('fork', 4, 'gb-ic-fork'),   ...part('fork',  b.suspension.fork,  'Not set')),
+    row('Shock', icon('shock', 4, 'gb-ic-shock'), ...part('shock', b.suspension.shock, 'Hardtail')),
+    row('Wheels', icon('wheel-size', 4), wheelConfigLabel(b.tyres.wheelConfig)),
+    row('Front', icon('tyre', 4, 'gb-ic-front'), ...part('front', b.tyres.front, 'Not set')),
+    row('Rear',  icon('tyre', 4, 'gb-ic-rear'),  ...part('rear',  b.tyres.rear,  'Not set')),
+  ].join('');
+  return `<button type="button" class="gb-drawer-btn" id="gb-build-btn-${id}" aria-expanded="${open}" aria-controls="gb-build-${id}"
+      data-bike-id="${id}" onclick="toggleBikeBuild(this.dataset.bikeId)">
+      ${icon('ruler')}<span>Build sheet</span><span class="gb-drawer-sum">${escHtml(buildSummary(b))}</span>${icon('chevron-down', 4, 'gb-drawer-chev')}
+    </button>
+    <div id="gb-build-${id}" role="region" aria-labelledby="gb-build-btn-${id}"${open ? '' : ' hidden'}><dl class="gb-sheet">${rows}</dl></div>`;
+}
+
+/** Open / close a card drawer. Instant, like Setup's <details>; the state survives re-renders. */
+function toggleGarageDrawer(kind, id) {
+  const btn  = document.getElementById(`gb-${kind}-btn-${id}`);
+  const body = document.getElementById(`gb-${kind}-${id}`);
   if (!btn || !body) return;
-  const opening = btn.getAttribute('aria-expanded') !== 'true';
-  btn.setAttribute('aria-expanded', String(opening));
-  btn.closest('.gb-setups').classList.toggle('is-open', opening);
-  if (opening) garageOpenSetups.add(id); else garageOpenSetups.delete(id);
-  clearTimeout(body._t);
-  body.classList.remove('is-opening', 'is-closing');
-  const reduce = prefersReducedMotion();
-  if (opening) {
-    body.hidden = false;
-    if (!reduce) { void body.offsetWidth; body.classList.add('is-opening'); }
-  } else if (reduce) {
-    body.hidden = true;
-  } else {
-    body.classList.add('is-closing');
-    body._t = setTimeout(() => { body.hidden = true; body.classList.remove('is-closing'); }, 170);
-  }
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', String(open));
+  body.hidden = !open;
+  const set = kind === 'build' ? garageOpenBuild : garageOpenSetups;
+  if (open) set.add(id); else set.delete(id);
 }
+function toggleBikeSetups(id) { toggleGarageDrawer('setups', id); }
+function toggleBikeBuild(id)  { toggleGarageDrawer('build', id); }
 
-/** "Load into calculator" from a ticket or the specs sheet: ride this bike, then load the save into its calculator. */
+/** "Load in Setup" from a ticket or the specs sheet: ride this bike, then load the save into its calculator. */
 function loadGarageSave(btn) {
   const { saveId, saveKind, bikeId } = btn.dataset;
   loadGarageSaveById(saveKind, saveId, bikeId);
@@ -8792,13 +8547,13 @@ function loadGarageSave(btn) {
 
 function loadGarageSaveById(kind, saveId, bikeId) {
   const save = (kind === 'tyre' ? cachedTyreSaves : cachedSaves).find(s => s.id === saveId);
-  if (!save) { showToast('That setup is no longer saved.', 'error'); return; }
+  if (!save) { showToast('That setup isn\'t saved any more.', 'error'); return; }
   // The bike first (weights, e-bike, parts), then the save on top: same inputs the save was made with.
   const bike = bikeId ? setActiveBike(bikeId) : null;
   if (bike) renderRidingBar();
   if (kind === 'tyre') loadTyreSaveById(saveId);   // switches to Setup › Tyres and calculates
   else loadSaveNoEdit(saveId);                     // switches to Setup › Suspension and calculates
-  showToast(`Loaded "${save.name}"${bike ? ` on ${bike.name}` : ''}.`, 'success');
+  showToast(`Loaded “${save.name}”${bike ? ` on ${bike.name}` : ''}.`, 'success');
   focusSetupHeading();
 }
 
@@ -8808,7 +8563,7 @@ let specsReturnEl = null, specsReturnKey = null;
 function openSaveSpecs(btn) {
   const { saveId, saveKind, bikeId } = btn.dataset;
   const save = (saveKind === 'tyre' ? cachedTyreSaves : cachedSaves).find(s => s.id === saveId);
-  if (!save) { showToast('That setup is no longer saved.', 'error'); return; }
+  if (!save) { showToast('That setup isn\'t saved any more.', 'error'); return; }
   const bike = cachedBikes.find(b => b.id === bikeId);
   const bd = document.getElementById('specs-modal-backdrop');
   bd.dataset.saveId = saveId;
@@ -8817,7 +8572,11 @@ function openSaveSpecs(btn) {
   specsReturnEl  = btn;
   specsReturnKey = btn.dataset.focusKey || null;
 
-  document.getElementById('specs-eyebrow').textContent = `${saveKind === 'tyre' ? 'Tyre setup' : 'Suspension setup'}${bike ? ` · ${bike.name}` : ''}`;
+  const when = relativeTime(save.updatedAt || save.createdAt);
+  const kg = save.weightKg != null ? fmtKg(save.weightKg) : '';
+  document.getElementById('specs-eyebrow').textContent = (saveKind === 'tyre'
+    ? [bike?.name, save.wheelSize === 'mullet' ? 'Mullet' : save.wheelSize ? `${save.wheelSize}″` : '', TERRAIN_LABELS[save.terrain], TYRE_STYLE_LABELS[save.rideStyle], kg, when]
+    : [bike?.name, RS_LABELS[save.rideStyle], kg, when]).filter(Boolean).join(' · ');
   document.getElementById('specs-modal-title').textContent = save.name;
   const body = document.getElementById('specs-modal-body');
   body.innerHTML = saveKind === 'tyre' ? tyreSpecsHTML(save) : suspensionSpecsHTML(save);
@@ -8860,73 +8619,37 @@ function loadSaveFromSpecs() {
   loadGarageSaveById(saveKind, saveId, bikeId);
 }
 
-/** Full breakdown of a suspension save: PSI, sag target, range, then every adjuster (Saved tab's damping blocks). */
+/** A suspension save as Setup's sheet blocks, with the save's own PSI and clicks (not recalculated). */
 function suspensionSpecsHTML(save) {
-  const lbs = Math.round(save.weightKg * 2.2046);
-  const meta = [
-    ['Rider', fmtKg(save.weightKg)],
-    ['Ride style', RS_LABELS[save.rideStyle] || '—'],
-    ['Saved', relativeTime(save.updatedAt || save.createdAt) || '—'],
-  ];
   const parts = ['fork', 'shock'].filter(t => save[t]).map(t => {
-    const p = save[t], m = p.model;
-    const other = t === 'fork' ? 'shock' : 'fork';
-    const sag = m.sag_percent ? `${m.sag_percent.min}–${m.sag_percent.max}%${sagMmText(m) ? ` · ${sagMmText(m)}` : ''}` : '';
-    const range = m.pressure_chart ? interpolatePSI(m.pressure_chart, save.weightKg).range : '';
-    const pressure = m.pressure_chart
-      ? `<div class="rc-psi"><div class="psi-num ${t}-color">${p.psi ?? '—'}<span class="psi-unit">PSI</span></div>
-          <div class="psi-sub">Saved starting pressure · ${lbs} lbs rider</div></div>`
-      : `<div class="coil-notice"><strong>Coil spring, so there's no air pressure to set.</strong></div>`;
-    const chip = (ic, label, val) => val ? `<div class="chip"><div class="chip-label">${icon(ic, 3)} ${label}</div><div class="chip-val">${val}</div></div>` : '';
-    return `<section class="specs-part specs-${t}" aria-labelledby="specs-${t}-name">
-      <div class="rc-top">
-        <div class="rc-model">
-          <div class="rc-icon ${t}-icon">${icon(t, 5)}</div>
-          <div>
-            <div class="rc-model-name" id="specs-${t}-name">${escHtml(m.model)}</div>
-            <div class="rc-model-sub">${escHtml(brandLabel(p.brand))} · ${escHtml(m.series || '')}</div>
-          </div>
-        </div>
-        <div class="rc-type-tag">${t === 'fork' ? 'Fork' : 'Rear shock'}</div>
-      </div>
-      ${pressure}
-      <div class="meta-chips">
-        ${chip('percent', 'Sag target', sag)}
-        ${chip('gauge', 'PSI range', range)}
-        ${chip('circle-gauge', 'Max PSI', m.max_pressure_psi)}
-      </div>
-      ${buildSavedPreviewHTML({ ...save, [other]: null })}
-    </section>`;
+    const p = save[t];
+    return `<section class="jc-part specs-${t}">${buildPartSheetHTML(t, { brand: p.brand, model: p.model }, save.weightKg,
+      { saved: { psi: p.psi, damping: p.damping } })}</section>`;
   });
-  return `<dl class="specs-meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${escHtml(v)}</dd></div>`).join('')}</dl>${parts.join('')}`;
+  return `<div class="specs-parts">${parts.join('')}</div>`;
 }
 
-/** Full breakdown of a tyre save: both wheels' PSI, tyre, width, tubeless, insert; wheel size and terrain. */
+/** A tyre save as sheet blocks: pressure, wheel, width, tubeless, insert per tyre. */
 function tyreSpecsHTML(save) {
   const sizes = wheelSizesFor(save.wheelSize);
-  const meta = [
-    ['Wheels', save.wheelSize === 'mullet' ? 'Mullet' : `${save.wheelSize}"`],
-    ['Terrain', TERRAIN_LABELS[save.terrain] || '—'],
-    ['Riding', TYRE_STYLE_LABELS[save.rideStyle] || 'From tyre'],
-    ['Rider', fmtKg(save.weightKg) || '—'],
-  ];
+  const yes = v => (v ? 'Yes' : 'No');
   const wheel = w => {
     const t = save[w];
     if (!t) return '';
     const width = t.widthIn ?? findTyreModel(t.brand, t.model)?.baseline_width;
-    return `<section class="tyre-sc-box ${w}-box specs-tyre" aria-labelledby="specs-${w}-name">
-      <div class="tyre-sc-label">${icon('tyre', 3)} ${w === 'front' ? 'Front' : 'Rear'} · ${sizes[w]}"</div>
-      <div class="tyre-sc-model" id="specs-${w}-name">${escHtml(tyreName({ ...t, widthIn: null }))}</div>
-      <div class="tyre-sc-psi ${w}-psi">${t.psi ?? '—'}<span class="sc-unit">PSI</span></div>
-      <div class="modifier-pills">
-        <span class="mod-pill">${width != null ? `${Number(width).toFixed(1)}" wide` : 'Default width'}</span>
-        <span class="mod-pill${t.tubeless ? ' mod-tubeless' : ''}">${t.tubeless ? 'Tubeless' : 'Tubes'}</span>
-        <span class="mod-pill${t.insert ? ' mod-inserts' : ''}">${t.insert ? 'Insert' : 'No insert'}</span>
-      </div>
+    return `<section class="jc-part specs-${w}">
+      <div class="jc-part-h">${icon('tyre', 5)}<h3 class="jc-part-name">${w === 'front' ? 'Front tyre' : 'Rear tyre'}</h3>
+        <span class="jc-part-model">${escHtml(tyreName({ ...t, widthIn: null }))}</span></div>
+      <dl class="jc-lines">
+        ${sheetLine('Pressure', t.psi != null ? `${fmtPressure(t.psi)}<small>${pressureUnitLabel()}</small>` : '—', { cls: 'is-air' })}
+        ${sheetLine('Wheel', `${sizes[w]}″`, { txt: true })}
+        ${sheetLine('Width', width != null ? `${Number(width).toFixed(1)}″` : 'Stock', { txt: true })}
+        ${sheetLine('Tubeless', yes(t.tubeless), { txt: true })}
+        ${sheetLine('Insert', yes(t.insert), { txt: true })}
+      </dl>
     </section>`;
   };
-  return `<dl class="specs-meta is-tyre">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${escHtml(v)}</dd></div>`).join('')}</dl>
-    <div class="specs-tyres">${wheel('front')}${wheel('rear')}</div>`;
+  return `<div class="specs-parts">${wheel('front')}${wheel('rear')}</div>`;
 }
 
 // ── "Riding" picker at the top of the Setup sheet ──
@@ -9016,7 +8739,6 @@ const BE_ERROR_FIELDS = {
   fork: 'be-fork-trigger', shock: 'be-shock-trigger',
   wheelConfig: 'be-ws-29', front: 'be-front-trigger', rear: 'be-rear-trigger',
 };
-const BE_FIELD_SECTION = { fork: 'suspension', shock: 'suspension', wheelConfig: 'tyres', front: 'tyres', rear: 'tyres' };
 const BE_WHEEL_IDS = { '26': 'be-ws-26', '27.5': 'be-ws-275', '29': 'be-ws-29', mullet: 'be-ws-mullet' };
 
 let beDraft        = null;  // picker state while the editor is open: { fork, shock, front, rear }
@@ -9024,7 +8746,6 @@ let beTouched      = false; // validate live after the first save attempt
 let beReturnEl     = null;  // trigger to give focus back to on close
 let beReturnKey    = null;  //   …or its data-focus-key, if the trigger was re-rendered
 let bePickersBuilt = false;
-let bePreviewKey   = '';
 
 function beTyreDraft(slot) {
   return slot
@@ -9067,11 +8788,8 @@ function buildBikePickers() {
     }
     document.getElementById(`be-${w}-panel`).innerHTML = html;
     makeSearchablePanel(document.getElementById(`be-${w}-panel`), `${w} tyres`);
-    document.getElementById(`be-${w}-width-panel`).innerHTML = opt(`${w}-width`, '', 'Tyre default', '', ' cs-none')
+    document.getElementById(`be-${w}-width-panel`).innerHTML = opt(`${w}-width`, '', 'Stock width', '', ' cs-none')
       + TYRE_WIDTH_OPTIONS.map(x => opt(`${w}-width`, String(x), `${x.toFixed(1)}"`)).join('');
-  });
-  document.querySelectorAll('[data-cat-art]').forEach(el => {
-    el.innerHTML = bikePhotoHTML(categoryBikeKey(el.dataset.catArt, el.dataset.catArt !== 'xc'), { cls: 'on-floor' });
   });
 
   const sheet = document.getElementById('bike-sheet');
@@ -9095,7 +8813,7 @@ function openBikeEditor(btn) {
   const id = btn?.dataset?.bikeId || '';
   if (!id && cachedBikes.length >= MAX_BIKES) { showToast(capMessage('garage_full'), 'warning'); return; }
   const bike = id ? cachedBikes.find(b => b.id === id) : null;
-  if (id && !bike) { showToast('That bike is no longer in your garage.', 'error'); renderGarage(); return; }
+  if (id && !bike) { showToast('That bike isn\'t in your garage any more.', 'error'); renderGarage(); return; }
 
   buildBikePickers();
   const bd = document.getElementById('bike-modal-backdrop');
@@ -9103,10 +8821,11 @@ function openBikeEditor(btn) {
   beReturnEl  = btn || null;
   beReturnKey = btn?.dataset?.focusKey || null;
   beTouched   = false;
-  bePreviewKey = '';
 
   document.getElementById('bike-modal-title').textContent = bike ? 'Edit bike' : 'Add bike';
-  document.getElementById('be-save-btn').textContent = bike ? 'Save changes' : 'Add to garage';
+  document.getElementById('be-save-label').textContent = bike ? 'Save changes' : 'Add to garage';
+  const del = document.getElementById('be-delete-btn');
+  del.hidden = !bike;
   const set = (fid, v) => { document.getElementById(fid).value = v ?? ''; };
   set('be-name', bike?.name);
   set('be-brand', bike?.brand);
@@ -9125,10 +8844,8 @@ function openBikeEditor(btn) {
     front: beTyreDraft(bike?.tyres.front),
     rear:  beTyreDraft(bike?.tyres.rear),
   };
-  const miss = bike?.unresolved || [];
-  setBikeSection('suspension', !bike || miss.includes('fork') || miss.includes('shock'));
-  setBikeSection('tyres', miss.includes('front') || miss.includes('rear'));
   refreshBikeEditor();
+  fitBikeKgInputs();
   showBikeErrors({});
   document.getElementById('be-fill-note').textContent = '';
   document.getElementById('bike-form').scrollTop = 0;
@@ -9184,14 +8901,18 @@ function syncBikeSheetViewport() {
   bd.style.bottom = 'auto';
 }
 
-function setBikeSection(name, open) {
-  document.getElementById(`be-sec-${name}-btn`).setAttribute('aria-expanded', String(open));
-  document.getElementById(`be-sec-${name}-body`).hidden = !open;
+// The kg inputs size to their text so "kg" sits right after the number (as on Setup).
+function fitBikeKgInputs() {
+  document.querySelectorAll('#bike-form .be-kg').forEach(fitWeightInput);
 }
 
-function toggleBikeSection(name) {
-  const open = document.getElementById(`be-sec-${name}-btn`).getAttribute('aria-expanded') !== 'true';
-  setBikeSection(name, open);
+/** Delete from the editor (the card has no Delete): close the sheet, then confirm. */
+function deleteFromEditor() {
+  const id = document.getElementById('bike-modal-backdrop').dataset.bikeId;
+  if (!id) return;
+  beReturnKey = `edit-${id}`; // kept the bike? focus goes back to its Edit button
+  closeBikeEditor();
+  setTimeout(() => deleteGarageBike(id), prefersReducedMotion() ? 0 : 220);
 }
 
 function toggleBikePicker(key, e) {
@@ -9231,19 +8952,18 @@ function onBikeFormInput(e) {
   if (!beDraft) return;
   const opt = e?.target?.dataset?.tyreOpt;
   if (opt) { const [w, k] = opt.split(':'); beDraft[w][k] = e.target.checked; }
-  if (e?.target?.name === 'be-wheels' || e?.target?.name === 'be-category' || e?.target?.id === 'be-ebike') refreshBikeEditor();
-  else refreshBikePreview();
+  if (e?.target?.classList?.contains('be-kg')) fitWeightInput(e.target);
   if (beTouched) showBikeErrors(validateBike(readBikeEditor()).errors);
 }
 
-/** Sync picker labels, selected options, toggles, summaries and the preview with beDraft. */
+/** Sync picker labels, selected options and toggles with beDraft. */
 function refreshBikeEditor() {
   if (!beDraft) return;
   const setLabel = (key, text, missing = false) => {
     const el = document.getElementById(`be-${key}-value`);
     // "None" is a real choice here (a hardtail has no shock), so it stays visible instead of collapsing to the label.
-    const none = key.endsWith('-width') ? 'Tyre default' : key === 'shock' ? 'None · hardtail' : 'None';
-    el.textContent = text ? (missing ? `${text} (not in database)` : text) : none;
+    const none = key.endsWith('-width') ? 'Stock' : key === 'shock' ? 'Hardtail' : 'Not set';
+    el.textContent = text ? (missing ? `${text} (no longer listed)` : text) : none;
     el.classList.remove('placeholder');
     el.classList.toggle('is-unset', !text);
     el.classList.toggle('be-missing', !!missing);
@@ -9271,27 +8991,6 @@ function refreshBikeEditor() {
     document.getElementById(`be-${w}-tubeless`).checked = d.tubeless;
     document.getElementById(`be-${w}-insert`).checked = d.insert;
   });
-
-  const ws = document.querySelector('input[name="be-wheels"]:checked')?.value || '29';
-  document.getElementById('be-ws-hint').hidden = ws !== 'mullet';
-
-  const susp = [beDraft.fork && shortModelName(suspensionName(beDraft.fork)), beDraft.shock && shortModelName(suspensionName(beDraft.shock))].filter(Boolean);
-  document.getElementById('be-sum-suspension').textContent = susp.length ? susp.join(' · ') : 'Not set';
-  const ty = [beDraft.front.ref?.model, beDraft.rear.ref?.model].filter(Boolean);
-  document.getElementById('be-sum-tyres').textContent = `${ws === 'mullet' ? 'Mullet' : `${ws}"`}${ty.length ? ` · ${ty.join(' / ')}` : ''}`;
-  refreshBikePreview();
-}
-
-function refreshBikePreview() {
-  if (!beDraft) return;
-  const cat = document.querySelector('input[name="be-category"]:checked')?.value || 'trail';
-  const eb  = document.getElementById('be-ebike').checked;
-  const key = bikeArtKey({ category: cat, fork: beDraft.fork, shock: beDraft.shock });
-  if (key !== bePreviewKey) {
-    bePreviewKey = key;
-    document.getElementById('be-preview-art').innerHTML = bikePhotoHTML(key, { cls: 'on-floor' });
-  }
-  document.getElementById('be-preview-name').textContent = document.getElementById('be-name').value.trim() || 'New bike';
 }
 
 /** Editor form → BikeProfile-shaped input for validateBike / garageStore (numbers may be strings). */
@@ -9326,12 +9025,12 @@ function showBikeErrors(errors, { focus = false } = {}) {
     const field = document.getElementById(fieldId);
     if (field) {
       if (msg) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
-      field.closest('.selector-box')?.classList.toggle('has-error', !!msg);
+      field.closest('.th-wfield')?.classList.toggle('is-invalid', !!msg);
+      if (field.classList.contains('th-line')) field.classList.toggle('has-error', !!msg);
     }
     if (msg && !first) first = key;
   });
   if (focus && first) {
-    if (BE_FIELD_SECTION[first]) setBikeSection(BE_FIELD_SECTION[first], true);
     const f = document.getElementById(BE_ERROR_FIELDS[first]);
     f?.focus({ preventScroll: true });
     f?.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
@@ -9350,18 +9049,19 @@ async function submitBikeEditor() {
   showBikeErrors({});
 
   const id = bd.dataset.bikeId || null;
-  const label = saveBtn.textContent;
+  const labelEl = document.getElementById('be-save-label');
+  const label = labelEl.textContent;
   saveBtn.disabled = true;
-  saveBtn.textContent = 'Saving…';
+  labelEl.textContent = 'Saving…';
   try {
     const saved = id ? await garageStore.update(id, input) : await garageStore.create(input);
     // Edited the bike you're riding: the calculators follow.
     if (id && id === activeBikeId) applyBikeToCalculators(saved);
-    closeBikeEditor();
     renderGarage();
+    closeBikeEditor();
     renderSaves({ refresh: false });       // bike labels on save cards
     renderTyreSaves({ refresh: false });
-    showToast(id ? `"${saved.name}" updated` : `"${saved.name}" is in your garage`, 'success');
+    showToast(id ? `“${saved.name}” updated.` : `“${saved.name}” is in your garage.`, 'success');
     if (!id) {
       requestAnimationFrame(() => document.getElementById(`gb-${saved.id}`)?.scrollIntoView({
         block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -9373,7 +9073,7 @@ async function submitBikeEditor() {
     // open so nothing typed is lost.
   } finally {
     saveBtn.disabled = false;
-    saveBtn.textContent = label;
+    labelEl.textContent = label;
   }
 }
 
@@ -9413,7 +9113,7 @@ function fillBikeFromCalculator() {
   }
   const note = document.getElementById('be-fill-note');
   if (!got.length) {
-    note.textContent = 'Nothing to copy yet. Set up your weight, fork, shock or tyres in Setup first.';
+    note.textContent = 'Setup is empty. Add your weight, fork, shock or tyres there first.';
     return;
   }
   // Category from the calculators' ride styles (only once something real was copied).
@@ -9421,10 +9121,11 @@ function fillBikeFromCalculator() {
             : currentRideStyle === 'enduro_dh' ? (currentTyreRideStyle === 'dh' ? 'dh' : 'enduro')
             : 'all_mountain';
   document.getElementById(`be-cat-${cat}`).checked = true;
-  bePreviewKey = '';
   refreshBikeEditor();
+  fitBikeKgInputs();
   onBikeFormInput();
-  note.textContent = `Filled in ${got.join(', ')} and the ${BIKE_CATEGORY_LABELS[cat]} category.${document.getElementById('be-name').value.trim() ? '' : ' Give it a name and save.'}`;
+  const list = got.length > 1 ? `${got.slice(0, -1).join(', ')} and ${got[got.length - 1]}` : got[0];
+  note.textContent = `Copied ${list} from Setup. Category: ${BIKE_CATEGORY_LABELS[cat]}.${document.getElementById('be-name').value.trim() ? '' : ' Name it and save.'}`;
 }
 
 // ── Searchable dropdowns (shared .cs-panel component: Setup + bike editor) ──
@@ -9704,7 +9405,9 @@ function showGuestSavePrompt(context = 'save') {
   openConfirm({
     icon:        icon(garage ? 'bike' : 'bookmark', 5),
     title:       garage ? 'Build your garage' : 'Save this setup',
-    body:        `Sign up free to save up to ${MAX_SAVES} setups per calculator and keep ${MAX_BIKES} bikes in My Garage, on any device.`,
+    body:        garage
+      ? `A free account keeps up to ${MAX_BIKES} bikes and their setups, on any device.`
+      : `A free account keeps up to ${MAX_SAVES} setups for suspension and ${MAX_TYRE_SAVES} for tyres, on any device.`,
     okLabel:     'Sign up free',
     cancelLabel: 'Not now',
     tone:        'primary',
@@ -10877,9 +10580,9 @@ async function importLocalTyreSaves() {
 
 async function confirmTyreSave() {
   if (!currentUser) { showGuestSavePrompt('save'); return; }
-  if (!pendingTyreCalc) { showToast('Calculate a tyre setup first.', 'warning'); return; }
+  if (!pendingTyreCalc) { showToast('Finish the tyre setup first.', 'warning'); return; }
   const raw  = document.getElementById('tyre-save-name-input').value.trim();
-  const name = (raw || 'Tyre Setup ' + (cachedTyreSaves.length + 1)).slice(0, 60);
+  const name = (raw || 'Tyre setup ' + (cachedTyreSaves.length + 1)).slice(0, 60);
   const row  = {
     name,
     weight_kg: round2(pendingTyreCalc.weightKg),
@@ -10890,7 +10593,7 @@ async function confirmTyreSave() {
   const done = async () => {
     closeTyreSaveNameRow();
     await renderTyreSaves();
-    showToast(`"${name}" saved!`, 'success');
+    showToast(`“${name}” saved.`, 'success');
     document.getElementById('tyre-save-strip')?.classList.remove('visible');
   };
 
@@ -10903,7 +10606,7 @@ async function confirmTyreSave() {
         await done();
       } catch (err) {
         console.error('Tyre save replace failed:', err);
-        showToast(friendlyDbError(err, 'Save failed'), 'error');
+        showToast(friendlyDbError(err, "Couldn't save the setup"), 'error');
       }
     }, { items: cachedTyreSaves, max: MAX_TYRE_SAVES, noun: 'tyre setup' });
     return;
@@ -10915,7 +10618,7 @@ async function confirmTyreSave() {
     await done();
   } catch (err) {
     console.error('Tyre save failed:', err);
-    showToast(friendlyDbError(err, 'Save failed'), dbErrorCode(err) ? 'warning' : 'error');
+    showToast(friendlyDbError(err, "Couldn't save the setup"), dbErrorCode(err) ? 'warning' : 'error');
     // Full in the DB but not in our cache (saved elsewhere): refresh so the
     // next attempt opens the replace sheet.
     if (dbErrorCode(err) === 'tyre_saves_full') renderTyreSaves();
@@ -10928,9 +10631,10 @@ function deleteTyreSave(id) {
   const name = save?.name || 'this setup';
   openConfirm({
     icon:    icon('trash-2', 5, 'ic-danger'),
-    title:   'Delete tyre setup',
-    body:    `"${name}" will be permanently removed. This cannot be undone.`,
-    okLabel: 'Delete',
+    title:   save ? `Delete “${name}”?` : 'Delete this tyre setup?',
+    body:    "You can't undo this.",
+    okLabel: 'Delete setup',
+    cancelLabel: 'Keep it',
     needsType: false,
     onConfirm: async () => {
       const card = document.getElementById(`tsc-${id}`);
@@ -10944,12 +10648,12 @@ function deleteTyreSave(id) {
       } catch (err) {
         console.error('Tyre save delete failed:', err);
         card?.classList.remove('removing');
-        showToast(friendlyDbError(err, 'Delete failed'), 'error');
+        showToast(friendlyDbError(err, "Couldn't delete the setup"), 'error');
         return;
       }
       if (loadedTyreSaveId === id) loadedTyreSaveId = null;
       await renderTyreSaves();
-      showToast(`"${name}" deleted`, 'success');
+      showToast(`“${name}” deleted.`, 'success');
     }
   });
 }
@@ -11082,7 +10786,7 @@ async function renderTyreSaves({ refresh = true } = {}) {
         await fetchTyreSaves();
       } catch (err) {
         console.error('renderTyreSaves fetch error:', err);
-        if (list) list.innerHTML = `<div class="saved-empty-state"><div class="saved-empty-title" style="color:var(--danger)">Could not load tyre setups</div><div class="saved-empty-sub">${friendlyDbError(err, 'Load failed')}</div></div>`;
+        if (list) list.innerHTML = `<div class="saved-empty-state"><div class="saved-empty-title" style="color:var(--danger)">Couldn't load your tyre setups</div><div class="saved-empty-sub">${capMessage(dbErrorCode(err)) || 'Check your connection and try again.'}</div></div>`;
         return;
       }
     } else {
@@ -11117,13 +10821,13 @@ async function renderTyreSaves({ refresh = true } = {}) {
     return `<div class="tyre-saved-card saved-card${isActive ? ' is-active' : ''}" id="tsc-${s.id}">
       <div class="tyre-saved-header">
         <div>
-          <div class="tyre-saved-name">${s.name}</div>
+          <div class="tyre-saved-name">${escHtml(s.name)}</div>
           <div class="tyre-saved-meta">${s.weightKg ?? '—'} kg · ${wsLabel} · ${terrainLabel}</div>
           ${ts ? `<div class="saved-card-ts">${ts}</div>` : ''}
           ${bikeLabelHTML(s.bikeId)}
           ${isActive ? `<div class="saved-active-badge">${icon('circle-check', 3)} Loaded</div>` : ''}
         </div>
-        <button class="sc-action-btn delete-btn" title="Delete" aria-label="Delete setup" onclick="deleteTyreSave('${s.id}')">
+        <button class="sc-action-btn delete-btn" title="Delete setup" aria-label="Delete ${escHtml(s.name)}" onclick="deleteTyreSave('${s.id}')">
           ${icon('trash-2')}
         </button>
       </div>
@@ -11131,20 +10835,21 @@ async function renderTyreSaves({ refresh = true } = {}) {
       <button class="sc-load-btn" onclick="loadTyreSaveById('${s.id}')">
         ${isActive
           ? `${icon('circle-check')} Loaded`
-          : `${icon('share')} Load into calculator`}
+          : `${icon('share')} Load in Setup`}
       </button>
     </div>`;
   });
 
   // Fill remaining slots with dashed placeholders
   for (let i = saves.length; i < MAX_TYRE_SAVES; i++) {
-    cardHTML.push(`<div class="saved-slot-empty">
+    cardHTML.push(`<button class="saved-slot-empty" onclick="switchTab('setup'); switchSetupSubTab('tyres')">
       <div class="saved-slot-empty-num">${i + 1}</div>
-      <div>
+      <div style="flex:1">
         <div class="saved-slot-empty-label">Empty slot</div>
-        <div class="saved-slot-empty-hint">Calculate a tyre setup and tap "Save this setup"</div>
+        <div class="saved-slot-empty-hint">Tap to set one up</div>
       </div>
-    </div>`);
+      ${icon('chevron-right', 3, 'ic-faint')}
+    </button>`);
   }
 
   list.innerHTML = cardHTML.join('');
