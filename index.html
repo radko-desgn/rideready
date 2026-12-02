@@ -747,14 +747,11 @@
     .save-cancel-btn, .sag-modal-close, .hist-close, .sag-help-btn {
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .tubeless-label, .sc-result-label, .tyre-sc-label {
+    .tubeless-label, .sc-result-label {
       display: flex; align-items: center; gap: 6px;
     }
-    .sag-modal-num .ic, .sc-load-btn .ic { flex-shrink: 0; }
+    .sag-modal-num .ic { flex-shrink: 0; }
 
-    /* Sub-tab icons: muted when inactive, brand orange when active */
-    .subtab-btn .ic { opacity: 0.6; transition: opacity 0.2s ease, color 0.2s ease; }
-    .subtab-btn.active .ic { opacity: 1; color: var(--orange-text); }
     .rc-model-name {
       font-size: 0.95rem;
       font-weight: 700;
@@ -1405,31 +1402,6 @@
     }
     .save-cancel-btn:hover { color: var(--text); border-color: var(--border-strong); }
 
-    /* ── Saved cards section ── */
-    .saved-section { margin-top: 24px; }
-    .saved-section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding: 0 2px;
-    }
-    .saved-section-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-    }
-    .saved-count-badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--orange-text);
-      background: rgba(224,48,16,0.1);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
     .saved-card {
       background: var(--saved-card-bg);
       border: 1px solid var(--border);
@@ -1456,56 +1428,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .saved-card-name-edit {
-      display: none;
-      width: 100%;
-      background: var(--surface2);
-      border: 1.5px solid var(--orange);
-      border-radius: var(--radius-xs);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      outline: none;
-    }
     .saved-card-weight {
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 3px;
-    }
-
-    .saved-card-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .sc-action-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-xs);
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.15s;
-      padding: 0;
-    }
-    .sc-action-btn:hover { background: var(--chip-bg); color: var(--text); }
-    .sc-action-btn.edit-btn:hover { border-color: var(--orange); color: var(--orange); }
-    .sc-action-btn.delete-btn:hover { border-color: #e05555; color: #e05555; }
-    .sc-action-btn.save-edit-btn {
-      width: auto;
-      padding: 0 12px;
-      background: var(--orange);
-      border-color: var(--orange);
-      color: var(--on-accent);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
     }
 
     .saved-card-results {
@@ -1549,28 +1475,6 @@
     .sc-result-box.fork-box .sc-result-psi { color: var(--fork-accent-dk); }
     .sc-result-box.shock-box .sc-result-psi { color: var(--shock-accent-dk); }
     .sc-result-box.coil-box .sc-result-psi { font-size: 0.82rem; color: var(--text-muted); }
-
-    .sc-result-bar {
-      height: 3px;
-      background: var(--range-bar-bg);
-      border-radius: 99px;
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .sc-result-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-    }
-    .fork-box .sc-result-bar-fill { background: var(--fork-accent-dk); }
-    .shock-box .sc-result-bar-fill { background: var(--shock-accent-dk); }
-
-    .saved-empty {
-      text-align: center;
-      padding: 20px 0;
-      font-size: 0.82rem;
-      color: var(--text-faint);
-    }
-
 
     /* ── Theme toggle ── */
     .theme-toggle {
@@ -1720,100 +1624,6 @@
       font-family: inherit;
     }
     .loaded-banner-unload:hover { color: var(--text); border-color: var(--border-strong); }
-
-    /* ── Saved card damping summary ── */
-    .sc-damping-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .sc-damp-chip {
-      display: flex;
-      flex-direction: column;
-      background: var(--chip-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-      padding: 6px 10px;
-      min-width: 52px;
-    }
-    .sc-damp-chip-label {
-      font-size: 0.6rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--text-faint);
-      margin-bottom: 2px;
-    }
-    .sc-damp-chip-val {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1;
-    }
-    .sc-damp-chip-unit {
-      font-size: 0.6rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-left: 2px;
-    }
-    .sc-damp-style-tag {
-      display: flex;
-      align-items: center;
-      padding: 6px 10px;
-      background: rgba(224,48,16,0.1);
-      border-radius: var(--radius-xs);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--orange-text);
-      white-space: nowrap;
-      align-self: center;
-    }
-    .sc-ride-style-row {
-      display: flex;
-      margin-top: 10px;
-    }
-
-    .sc-preview-block {
-      padding-top: 18px;
-      margin-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .sc-preview-block .rc-top { margin-bottom: 10px; }
-    .sc-preview-block .rc-psi { margin: 10px 0 8px; }
-    .sc-preview-block .notes-box { font-size: 0.78rem; margin-top: 10px; }
-    .sc-preview-block .damping-section { margin-top: 10px; }
-
-    .sc-details {
-      overflow: hidden;
-      max-height: 0;
-      transition: max-height 0.35s ease;
-    }
-    .sc-details.sc-expanded {
-      max-height: 4000px;
-    }
-    .sc-toggle-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      width: 100%;
-      padding: 9px 0 6px;
-      margin-top: 12px;
-      background: none;
-      border: none;
-      border-top: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      transition: color 0.15s;
-    }
-    .sc-toggle-btn:hover { color: var(--orange); }
 
     /* Save strip update mode */
     .save-trigger-btn.update-mode {
@@ -2581,32 +2391,6 @@
     margin-top: 2px;
   }
 
-  /* ── Saved tab empty state ── */
-  .saved-empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 64px 20px;
-    text-align: center;
-  }
-  .saved-empty-icon {
-    color: var(--text-faint);
-    margin-bottom: 16px;
-  }
-  .saved-empty-icon .ic { width: 40px; height: 40px; }
-  .saved-empty-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    margin-bottom: 6px;
-  }
-  .saved-empty-sub {
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    line-height: 1.55;
-    max-width: 260px;
-  }
-
   /* ── Card animations ── */
   @keyframes cardEnter {
     from { opacity: 0; transform: translateY(-8px); }
@@ -2617,103 +2401,6 @@
   }
   .saved-card { animation: cardEnter 0.2s ease; }
   .saved-card.removing { animation: cardExit 0.22s ease forwards; pointer-events: none; }
-
-  /* ── Empty slot placeholder ── */
-  .saved-slot-empty {
-    border: 1.5px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    opacity: 0.6;
-    cursor: pointer;
-    width: 100%;
-    background: transparent;
-    text-align: left;
-    font-family: inherit;
-    transition: opacity 0.15s, border-color 0.15s;
-  }
-  .saved-slot-empty:hover { opacity: 1; border-color: var(--border-strong); }
-  .saved-slot-empty-num {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    border: 1.5px dashed var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem;
-    color: var(--text-faint);
-    flex-shrink: 0;
-  }
-  .saved-slot-empty-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-faint);
-  }
-  .saved-slot-empty-hint {
-    font-size: 0.72rem;
-    color: var(--text-faint);
-    margin-top: 2px;
-  }
-
-  /* ── Active / loaded card state ── */
-  .saved-card.is-active {
-    border-color: var(--orange);
-    box-shadow: 0 0 0 1px var(--orange);
-  }
-  .saved-active-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.66rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--orange-text);
-    background: rgba(224,48,16,0.15);
-    border-radius: 4px;
-    padding: 2px 6px;
-    margin-top: 4px;
-  }
-
-  /* ── Card timestamp ── */
-  .saved-card-ts {
-    font-size: 0.72rem;
-    color: var(--text-faint);
-    margin-top: 3px;
-  }
-
-  /* ── Load in Setup button ── */
-  .sc-load-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 10px 14px;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xs);
-    color: var(--text-secondary);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: inherit;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-  }
-  .sc-load-btn:hover {
-    background: rgba(224,48,16,0.08);
-    border-color: var(--orange);
-    color: var(--text);
-  }
-  .saved-card.is-active .sc-load-btn {
-    border-color: var(--orange);
-    background: rgba(224,48,16,0.1);
-    color: var(--orange-text);
-  }
 
   /* ── Replace slot bottom sheet ── */
   .replace-sheet-overlay {
@@ -2914,40 +2601,6 @@
     .confirm-ok-btn:hover { opacity: 0.88; }
     .confirm-ok-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* ── Sub-tabs (shared by Setup and Saved tabs) ── */
-    .subtab-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface2);
-      border-radius: var(--radius-sm);
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 16px;
-    }
-    .subtab-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 10px 12px;
-      border: none;
-      border-radius: var(--radius-xs);
-      background: transparent;
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      transition: all 0.18s;
-      font-family: inherit;
-    }
-    .subtab-btn.active {
-      background: var(--surface3);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
-    }
-
     /* ── Tyre result card accent colours ── */
     .tyre-front-color { color: var(--tyre-front); }
     .tyre-rear-color  { color: var(--tyre-rear); }
@@ -3048,26 +2701,6 @@
     .fixit-section-label:first-child { border-top: none; padding-top: 0; margin-top: 0; }
 
     /* ── Tyre saved cards ── */
-    .tyre-saved-card { background: var(--saved-card-bg); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; border: 1px solid var(--border); transition: border-color 0.15s; }
-    .tyre-saved-card:hover { border-color: var(--border-strong); }
-    .tyre-saved-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-    .tyre-saved-name { font-size: 0.95rem; font-weight: 700; color: var(--text); }
-    .tyre-saved-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
-    .tyre-saved-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .tyre-sc-box { background: var(--sc-box-bg); border-radius: var(--radius-sm); padding: 10px 12px; }
-    .tyre-sc-box.front-box { border-top: 2px solid var(--tyre-front); }
-    .tyre-sc-box.rear-box  { border-top: 2px solid var(--tyre-rear); }
-    .tyre-sc-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 4px; }
-    .tyre-sc-model { font-size: 0.78rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .tyre-sc-psi { font-size: 1.3rem; font-weight: 800; line-height: 1; }
-    .tyre-sc-psi .sc-unit { font-size: 0.7rem; font-weight: 600; margin-left: 2px; color: var(--text-muted); }
-    .tyre-sc-psi.front-psi { color: var(--tyre-front); }
-    .tyre-sc-psi.rear-psi  { color: var(--tyre-rear); }
-    .tyre-saved-actions { display: flex; gap: 8px; }
-    .tyre-saved-load-btn { flex: 1; padding: 9px; border-radius: var(--radius-xs); background: var(--surface3); border: none; color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
-    .tyre-saved-load-btn:hover { opacity: 0.8; }
-    .tyre-saved-del-btn { padding: 9px 12px; border-radius: var(--radius-xs); background: transparent; border: 1.5px solid var(--border-strong); color: var(--text-muted); font-size: 0.8rem; cursor: pointer; font-family: inherit; transition: color 0.15s, border-color 0.15s; }
-    .tyre-saved-del-btn:hover { color: #ff6b6b; border-color: #ff6b6b; }
 
     /* Ride style hint */
     .ride-style-hint {
@@ -3120,17 +2753,6 @@
     .gb-skel .gb-body { height: 132px; }
     @keyframes gbPulse { to { opacity: 0.3; } }
 
-
-    /* Bike label on Saved cards: a mini hang tag */
-    .bike-label {
-      position: relative; display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
-      margin-top: 6px; padding: 3px 9px 3px 15px;
-      background: var(--chip-bg); color: var(--text-secondary);
-      clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%); border-radius: 0 5px 5px 0;
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-    }
-    .bike-label::before { content: ''; position: absolute; left: 7px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--saved-card-bg); }
-    .bike-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 
     /* ── Bike editor sheet ── */
     .bike-modal-backdrop {
@@ -3503,37 +3125,36 @@
        10px for the top of bottom sheets.
        ════════════════════════════════════════════════════════════════════ */
     .panel-row-label, .selector-box .box-label, .cs-group-label, .rc-type-tag,
-    .chip .chip-label, .sag-corrector-label, .hist-form-title, .saved-section-title,
+    .chip .chip-label, .sag-corrector-label, .hist-form-title,
     .sc-result-label, .edit-banner-label, .loaded-banner-label,
     .th-sheet .edit-banner-label, .th-sheet .loaded-banner-label,
-    .sc-damp-chip-label, .damping-heading, .damp-ct-chip, .damp-row-label,
+    .damping-heading, .damp-ct-chip, .damp-row-label,
     .roast-field label, .roast-eyebrow, .fixit-card-component, .fixit-baseline-eyebrow,
-    .settings-group-title, .saved-active-badge, .tubeless-label, .fixit-section-label,
-    .tyre-sc-label, .garage-count, .gb-row dt, .bike-label, .gb-tn dt,
-    .th-wfield-k {
+    .settings-group-title, .tubeless-label, .fixit-section-label,
+    .garage-count, .gb-row dt, .gb-tn dt,
+    .th-wfield-k, .sv-count, .sv-riding, .sv-menu-item, .sv-slots-btn {
       font-family: var(--font-ui); font-weight: 600; letter-spacing: 0; text-transform: none;
     }
     /* Sizes: nothing under 12px; section labels read as small headings */
-    .settings-group-title, .fixit-section-label, .saved-section-title, .damping-heading {
+    .settings-group-title, .fixit-section-label, .damping-heading {
       font-size: 0.9375rem; line-height: 1.2; color: var(--text);
     }
     .th-wfield-k, .rc-type-tag, .chip .chip-label, .damp-row-label,
-    .sc-result-label, .tyre-sc-label, .gb-row dt, .gb-tn dt, .fixit-card-component,
+    .sc-result-label, .gb-row dt, .gb-tn dt, .fixit-card-component,
     .roast-field label, .roast-eyebrow, .sag-corrector-label, .hist-form-title,
     .edit-banner-label, .loaded-banner-label, .th-sheet .edit-banner-label, .th-sheet .loaded-banner-label {
       font-size: 0.8125rem; line-height: 1.25;
     }
-    .saved-active-badge, .tubeless-label, .garage-count,
-    .bike-label, .sc-damp-chip-label, .damp-ct-chip, .cs-group-label { font-size: 0.75rem; }
+    .tubeless-label, .garage-count, .damp-ct-chip, .cs-group-label { font-size: 0.75rem; }
     .rc-type-tag { color: var(--part, var(--text-secondary)); }
 
     /* Buttons: sentence case in the UI face (the Calculate bars stay as they are) */
-    .save-trigger-btn, .sc-action-btn.save-edit-btn, .loaded-banner-update, .loaded-banner-unload,
-    .rs-btn, .sc-load-btn, .garage-add-btn, .th-reset, .rc-toggle-btn, .sc-toggle-btn, .subtab-btn, .unit-toggle button {
+    .save-trigger-btn, .loaded-banner-update, .loaded-banner-unload,
+    .rs-btn, .garage-add-btn, .th-reset, .rc-toggle-btn, .unit-toggle button {
       font-family: var(--font-ui); font-weight: 600; letter-spacing: 0; text-transform: none;
     }
-    .save-trigger-btn, .th-reset, .sc-load-btn, .garage-add-btn, .subtab-btn { font-size: 0.9375rem; }
-    .rc-toggle-btn, .sc-toggle-btn, .unit-toggle button { font-size: 0.875rem; }
+    .save-trigger-btn, .th-reset, .garage-add-btn { font-size: 0.9375rem; }
+    .rc-toggle-btn, .unit-toggle button { font-size: 0.875rem; }
 
     /* Result card: the spec lines are one sheet with dotted leaders (like the
        Garage build sheet), not a grid of boxes. The part colour lives in the
@@ -3563,12 +3184,11 @@
     .damp-row:first-child { border-top: 0; padding-top: 4px; }
     .damp-direction { border-top: 0; margin-top: 6px; padding-top: 0; }
 
-    /* Saved cards: the fork / shock (front / rear) results sit side by side
-       on the card, split by a hairline, instead of boxes inside a box */
+    /* Onboarding step 3's saved card: the fork / shock results sit side by side,
+       split by a hairline, instead of boxes inside a box */
     .saved-card-results { gap: 0; }
-    .sc-result-box, .tyre-sc-box { background: none; border-radius: 0; padding: 2px 14px 4px 0; }
-    .sc-result-box + .sc-result-box, .tyre-sc-box + .tyre-sc-box { padding-left: 14px; padding-right: 0; border-left: 1px solid var(--rule); }
-    .tyre-sc-box.front-box, .tyre-sc-box.rear-box { border-top: 0; }
+    .sc-result-box { background: none; border-radius: 0; padding: 2px 14px 4px 0; }
+    .sc-result-box + .sc-result-box { padding-left: 14px; padding-right: 0; border-left: 1px solid var(--rule); }
 
     /* One shape language */
     .sag-modal { border-radius: 8px; }
@@ -4071,9 +3691,208 @@
     .bike-sheet .th-primary:disabled { opacity: 0.6; cursor: progress; }
     .specs-parts .jc-part { padding-bottom: var(--space-2); }
 
+    /* ════════════════════════════════════════════════════════════════════
+       Saved — NEW (spec: ui-designer, Dec 2026). The ticket spike.
+       Every setup is the ticket torn off Setup's job card; Saved files them
+       in one ticket book per bike (cachedBikes order, then "No bike"), torn
+       along the same .jc-perf. Tickets are the Garage component
+       (ticketHTML / .gb-ticket / .gb-tn); this block only adds the book,
+       the ⋯ menu, rename, the loaded/editing stub and the page head.
+       ════════════════════════════════════════════════════════════════════ */
+    :root, body { --pop-bg: var(--base-3); }          /* raised surface for the ⋯ menu */
+    body.light-theme { --pop-bg: var(--base-1); }
+
+    /* Page head: display title, then the Suspension | Tyres control with counts */
+    #app-content[data-tab="saved"] .container > header p { display: none; }
+    .sv-head { margin: 0 0 var(--space-4); }
+    .sv-seg { display: flex; width: 100%; margin: 0 0 var(--space-5); border-radius: var(--radius); background: var(--base-2); box-shadow: none; }
+    .sv-seg[hidden] { display: none; }
+    .sv-seg .th-seg-btn { flex: 1 1 0; justify-content: center; gap: var(--space-2); padding: 0 var(--space-2); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: 0.9375rem; }
+    .sv-seg .th-seg-btn:hover { color: var(--text); }
+    .sv-seg .th-seg-btn.active { background: var(--base-4); color: var(--text); box-shadow: inset 0 -3px 0 var(--ember); }
+    .sv-seg .th-seg-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .sv-count { font: 600 0.8125rem/1 var(--font-ui); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .sv-seg .th-seg-btn.active .sv-count { color: var(--text-secondary); }
+
+    /* Groups: Setup's group heading, one ticket book per bike */
+    .sv-group { margin-top: 0; }
+    .sv-group + .sv-group { margin-top: var(--space-5); }
+    .sv-group-h .th-grade { width: 12px; height: 12px; color: var(--text); }
+    .sv-group-h .th-grade.th-grade-2 { width: 22px; }
+    .sv-group-name { min-width: 0; overflow-wrap: anywhere; }
+    .sv-group-h::after { order: 1; min-width: var(--space-5); }
+    .sv-riding { order: 2; flex: none; font: 600 0.8125rem/1.2 var(--font-ui); color: var(--ember-ink); }
+
+    /* The book: one surface; tickets torn along the perforation (not above the first) */
+    .sv-book { position: relative; border-radius: var(--radius); background: var(--base-2); }
+    .sv-book .gb-tickets > li:first-child > .jc-perf { display: none; }
+    .sv-book .gb-tickets > li:last-child .gb-ticket-actions { border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; }
+
+    /* Ticket on Saved: the ⋯ button in the top-right corner */
+    .sv-book .gb-ticket { position: relative; }
+    .sv-book .gb-ticket-name, .sv-book .gb-ticket-meta { padding-right: 32px; overflow-wrap: anywhere; }
+    .sv-more {
+      position: absolute; top: 0; right: var(--space-1); display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      border: 0; border-radius: var(--radius); background: none; color: var(--text-secondary); cursor: pointer;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    .sv-more .ic { width: 20px; height: 20px; }
+    .sv-more:hover, .sv-more[aria-expanded="true"] { background: var(--base-4); color: var(--text); }
+    .sv-more:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+    /* Loaded / editing: plate name with the ember underline (Setup's selected grade) */
+    .gb-ticket.is-loaded .gb-ticket-name { line-height: 1.6; }
+    .gb-ticket.is-loaded .gb-ticket-name > span {
+      margin-left: -6px; padding: 2px 6px 4px; border-radius: var(--radius-xs);
+      background: var(--grade-sel-bg); color: var(--grade-sel-ink); box-shadow: inset 0 -3px 0 var(--ember);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+    /* Right half of the stub while loaded: Setup's status-line tint, opens Setup without reloading */
+    .gb-tk-btn.is-loaded, .gb-tk-btn.is-loaded .ic { color: var(--ember-ink); }
+    .gb-tk-btn.is-loaded { background: var(--ember-tint); }
+    .gb-tk-btn.is-loaded:hover { background: var(--ember-tint); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ⋯ menu: one static shell (#saved-menu), moved into the ticket that opened it */
+    .sv-menu {
+      position: absolute; z-index: 20; top: 44px; right: var(--space-1); min-width: 208px; padding: var(--space-1) 0;
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--pop-bg); box-shadow: var(--shadow-pop);
+    }
+    .sv-menu[hidden] { display: none; }
+    .sv-menu.is-up { top: auto; bottom: 100%; } /* flipped: opens above the ticket's top edge, where the ⋯ button sits */
+    .sv-menu-item {
+      display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 48px; padding: 0 var(--space-4);
+      border: 0; background: none; color: var(--text); text-align: left; font: 600 0.9375rem/1.2 var(--font-ui); cursor: pointer;
+    }
+    .sv-menu-item .ic { width: 18px; height: 18px; color: var(--text-muted); }
+    .sv-menu-item:hover { background: var(--chip-bg); }
+    .sv-menu-item:focus-visible { outline: none; background: var(--chip-bg); box-shadow: inset 0 0 0 2px var(--focus); }
+    .sv-menu-item.is-danger, .sv-menu-item.is-danger .ic { color: var(--danger); }
+    .sv-menu-sep { height: 1px; margin: var(--space-1) 0; background: var(--rule); }
+
+    /* Rename: inline, in place of the name (Setup's save-name row, at ticket size) */
+    .sv-rename { display: flex; gap: var(--space-2); align-items: center; margin: 0; }
+    .sv-rename-input {
+      flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius);
+      background: var(--base-3); color: var(--text); font: 600 1rem/1 var(--font-ui); box-shadow: inset 0 0 0 2px var(--focus); outline: none;
+    }
+    .sv-rename-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--danger); }
+    .sv-rename-save {
+      flex: none; min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius); background: var(--ember); color: var(--on-ember);
+      font: 900 1.0625rem/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    }
+    .sv-rename-save:hover { background: var(--ember-hi); }
+    .sv-rename-cancel { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--text-secondary); cursor: pointer; }
+    .sv-rename-cancel:hover { background: var(--base-4); color: var(--text); }
+    .sv-rename-save:focus-visible, .sv-rename-cancel:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .sv-rename-err { margin: var(--space-1) 0 0; font: 600 0.8125rem/1.3 var(--font-ui); color: var(--danger); }
+    .sv-renaming .gb-ticket-meta { margin-top: var(--space-2); }
+
+    /* Free slots: one Setup line under the books (text · leader · button) */
+    .sv-slots { margin-top: var(--space-4); }
+    .sv-slots .th-line { cursor: default; padding: 0 0 0 var(--space-3); border-radius: var(--radius); }
+    .sv-slots .th-line:hover { background: transparent; }
+    .sv-slots .th-line-k { color: var(--text); }
+    .sv-slots-btn {
+      display: flex; align-items: center; gap: var(--space-1); flex: none; min-height: 48px; padding: 0 var(--space-3) 0 var(--space-2);
+      border: 0; border-radius: 0 var(--radius) var(--radius) 0; background: none; color: var(--ember-ink); font: 600 0.9375rem/1.2 var(--font-ui); cursor: pointer;
+    }
+    .sv-slots-btn:hover { background: var(--base-4); }
+    .sv-slots-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus); }
+    .sv-slots.is-full { padding: var(--space-3); font: 600 0.875rem/1.4 var(--font-ui); color: var(--text-secondary); }
+
+    /* Empty, guest, loading: a blank ticket book (decoration) + the Garage's empty-state type and CTAs */
+    .sv-empty { text-align: center; }
+    .sv-ghost { text-align: left; }
+    .sv-ghost .gb-tn { --part: var(--text-faint); }
+    .sv-ghost .gb-tn-fork dt, .sv-ghost .gb-tn-front dt { color: var(--fork-accent); }
+    .sv-ghost .gb-tn-shock dt, .sv-ghost .gb-tn-rear dt { color: var(--shock-accent); }
+    .sv-ghost .gb-tn-codes dt, .sv-ghost .gb-tn-codes dd { color: var(--text-faint); }
+    .sv-ghost-bar { height: 12px; width: 52%; margin-top: 4px; border-radius: var(--radius-xs); background: var(--base-3); }
+    .sv-ghost-bar.is-short { width: 34%; height: 10px; margin-top: var(--space-2); }
+    .sv-ghost .gb-ticket-actions { min-height: 48px; }
+    .sv-ghost .gb-ticket-actions > span + span { box-shadow: inset 1px 0 0 var(--rule); }
+    .sv-ghost-next { height: var(--space-3); }
+    .sv-empty .garage-empty-title { margin-top: var(--space-5); }
+
+    @media (max-width: 374px) {
+      .sv-seg .th-seg-btn { font-size: 0.875rem; }
+      .sv-book .gb-tk-btn { gap: 6px; font-size: 0.8125rem; }
+    }
+
+    /* Delete: the ticket leaves with the old card exit (skipped under reduced motion in JS) */
+    .sv-book .gb-tickets > li.removing { animation: cardExit 0.22s ease forwards; pointer-events: none; }
+    /* Replace sheet: items are real buttons */
+    button.replace-sheet-item { width: 100%; font: inherit; color: var(--text); text-align: left; }
+    button.replace-sheet-item:focus-visible, .replace-sheet-cancel:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+
+    /* ════════════════════════════════════════════════════════════════════
+       Launch splash: shown on every app open, ~1.2 s, tap or any key skips.
+       The mark drops in and settles into its sag (the app's suspension motion,
+       like gbSag), the wordmark wipes in, then the slogan. Reduced motion: still.
+       ════════════════════════════════════════════════════════════════════ */
+    .splash {
+      position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: var(--space-5); background: var(--bg); cursor: pointer; -webkit-tap-highlight-color: transparent;
+      animation: splashOut 0.32s cubic-bezier(0.4, 0, 1, 1) 1.2s forwards;
+    }
+    .splash.is-leaving { animation: splashOut 0.2s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .splash-lockup { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+    .splash-mark { display: block; width: 132px; height: auto; transform-origin: 50% 100%; animation: splashMark 0.66s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .splash-word { display: block; width: 168px; height: auto; clip-path: inset(0 100% 0 0); animation: splashWipe 0.42s cubic-bezier(0.25, 1, 0.5, 1) 0.36s forwards; }
+    .splash-mark.is-light, .splash-word.is-light { display: none; }
+    body.light-theme .splash-mark.is-light, body.light-theme .splash-word.is-light { display: block; }
+    body.light-theme .splash-mark:not(.is-light), body.light-theme .splash-word:not(.is-light) { display: none; }
+    .splash-slogan {
+      margin: 0; display: flex; gap: 0.32em; font: 900 1.75rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text);
+    }
+    .splash-slogan span { opacity: 0; animation: splashUp 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+    .splash-slogan span:first-child { animation-delay: 0.58s; }
+    .splash-slogan span:last-child  { animation-delay: 0.72s; color: var(--ember-ink); }
+    @keyframes splashMark {
+      0%   { opacity: 0; transform: translateY(-28px) scaleY(1); }
+      45%  { opacity: 1; transform: translateY(0) scaleY(1); }
+      62%  { transform: translateY(0) scaleY(0.93); }
+      82%  { transform: translateY(0) scaleY(1.012); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    @keyframes splashWipe { to { clip-path: inset(0 0 0 0); } }
+    @keyframes splashUp   { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes splashOut  { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) {
+      .splash { animation: splashOut 0.2s linear 0.7s forwards; }
+      .splash.is-leaving { animation-delay: 0s; }
+      .splash-mark, .splash-word, .splash-slogan span { animation: none; opacity: 1; clip-path: none; transform: none; }
+    }
+
   </style>
 </head>
 <body>
+<!-- Launch splash (every open). Decoration: hidden from screen readers; tap or any key skips. -->
+<script>try { if (localStorage.getItem('suspension_theme') === 'light') document.body.classList.add('light-theme'); } catch (e) {}</script>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-lockup">
+    <img class="splash-mark" src="/assets/brand/logo-mark.webp" alt="" width="241" height="144" fetchpriority="high">
+    <img class="splash-mark is-light" src="/assets/brand/logo-mark-light.webp" alt="" width="241" height="144">
+    <img class="splash-word" src="/assets/brand/logo-wordmark.webp" alt="" width="540" height="64">
+    <img class="splash-word is-light" src="/assets/brand/logo-wordmark-light.webp" alt="" width="540" height="64">
+  </div>
+  <p class="splash-slogan"><span>Set it.</span><span>Ride it.</span></p>
+</div>
+<script>
+(function () {
+  const el = document.getElementById('splash');
+  if (!el) return;
+  // Automated browsers (tests, crawlers) skip it so the app is usable at once.
+  if (navigator.webdriver) { el.remove(); return; }
+  const done = () => { el.remove(); removeEventListener('keydown', skip, true); };
+  const skip = () => { if (!el.classList.contains('is-leaving')) el.classList.add('is-leaving'); };
+  el.addEventListener('animationend', e => { if (e.target === el) done(); });
+  el.addEventListener('pointerdown', e => { e.preventDefault(); skip(); });
+  addEventListener('keydown', skip, true);
+  setTimeout(() => el.isConnected && done(), 4000); // safety net if animations never run
+})();
+</script>
 <!-- Icon sprite. UI icons: path data from Lucide (https://lucide.dev), ISC License, Copyright (c) Lucide Contributors.
      i-fork, i-shock, i-tyre, i-wheel-size: drawn for RideReady on the same 24px grid and stroke rules.
      Use via icon(name, size) in JS or <svg class="ic ic-4" aria-hidden="true"><use href="#i-name"/></svg> in HTML. -->
@@ -4143,6 +3962,7 @@
     <symbol id="i-circle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
     <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
     <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
     <symbol id="i-circle-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.6 2.7a10 10 0 1 0 5.7 5.7"/><circle cx="12" cy="12" r="2"/><path d="M13.4 10.6 19 5"/></symbol>
     <symbol id="i-sliders-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
@@ -4845,7 +4665,7 @@
         <div class="save-strip" id="save-strip">
           <button type="button" class="th-primary save-trigger-btn" id="save-trigger-btn" aria-disabled="true" onclick="onPrimary('suspension')"><span>Save setup</span><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
           <div class="save-name-row" id="save-name-row">
-            <input class="save-name-input" id="save-name-input" type="text" placeholder="Name it, e.g. Bike park" maxlength="40" aria-label="Setup name" />
+            <input class="save-name-input" id="save-name-input" type="text" placeholder="Name it, e.g. Bike park" maxlength="60" aria-label="Setup name" />
             <button type="button" class="save-confirm-btn" id="save-confirm-btn" onclick="confirmSave()">Save</button>
             <button type="button" class="save-cancel-btn" onclick="closeSaveNameRow()" aria-label="Cancel"><svg class="ic ic-5" aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
@@ -4974,7 +4794,7 @@
         <div class="save-strip" id="tyre-save-strip">
           <button type="button" class="th-primary save-trigger-btn" id="tyre-save-trigger-btn" aria-disabled="true" onclick="onPrimary('tyres')"><span>Save setup</span><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
           <div class="save-name-row" id="tyre-save-name-row">
-            <input class="save-name-input" id="tyre-save-name-input" type="text" placeholder="Name it, e.g. Wet weekend" maxlength="40" aria-label="Setup name" />
+            <input class="save-name-input" id="tyre-save-name-input" type="text" placeholder="Name it, e.g. Wet weekend" maxlength="60" aria-label="Setup name" />
             <button type="button" class="save-confirm-btn" onclick="confirmTyreSave()">Save</button>
             <button type="button" class="save-cancel-btn" onclick="closeTyreSaveNameRow()" aria-label="Cancel"><svg class="ic ic-5" aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
@@ -5003,29 +4823,34 @@
 
   </div><!-- end tab-setup -->
 
-  <!-- Tab: Saved -->
+  <!-- Tab: Saved (renderSaves / renderTyreSaves fill the two lists: one ticket book per bike) -->
   <div id="tab-saved" class="tab-panel">
-    <div class="saved-section-header">
-      <span class="saved-section-title">Saved setups</span>
+    <div class="sv-head"><h2 class="garage-title" id="saved-title">Saved setups</h2></div>
+
+    <!-- Suspension | Tyres: WAI-ARIA tabs (arrow keys), counts per tab. Hidden for guests. -->
+    <div class="th-seg sv-seg" id="saved-seg" role="tablist" aria-label="Setup type">
+      <button type="button" role="tab" class="th-seg-btn active" id="savedsub-suspension"
+              aria-selected="true" aria-controls="saved-suspension-panel" tabindex="0"
+              onclick="switchSavedSubTab('suspension')">
+        <span>Suspension</span><span class="sv-count" id="saved-count-suspension" aria-hidden="true">0/5</span><span class="sr-only" id="saved-count-suspension-sr">, 0 of 5 saved</span>
+      </button>
+      <button type="button" role="tab" class="th-seg-btn" id="savedsub-tyres"
+              aria-selected="false" aria-controls="saved-tyres-panel" tabindex="-1"
+              onclick="switchSavedSubTab('tyres')">
+        <span>Tyres</span><span class="sv-count" id="saved-count-tyres" aria-hidden="true">0/5</span><span class="sr-only" id="saved-count-tyres-sr">, 0 of 5 saved</span>
+      </button>
     </div>
 
-    <!-- Saved sub-tab switcher -->
-    <div class="subtab-row">
-      <button class="subtab-btn active" id="savedsub-suspension" onclick="switchSavedSubTab('suspension')">
-        <svg class="ic ic-4" aria-hidden="true"><use href="#i-fork"/></svg> Suspension
-      </button>
-      <button class="subtab-btn" id="savedsub-tyres" onclick="switchSavedSubTab('tyres')">
-        <svg class="ic ic-4" aria-hidden="true"><use href="#i-tyre"/></svg> Tyres
-      </button>
-    </div>
-
-    <div id="saved-suspension-panel">
+    <div id="saved-suspension-panel" role="tabpanel" aria-labelledby="savedsub-suspension">
       <div id="saved-list"></div>
     </div>
 
-    <div id="saved-tyres-panel" style="display:none">
+    <div id="saved-tyres-panel" role="tabpanel" aria-labelledby="savedsub-tyres" hidden>
       <div id="saved-tyres-list"></div>
     </div>
+
+    <!-- One ⋯ menu shell, moved into the ticket that opens it (openSavedMenu) -->
+    <div class="sv-menu" id="saved-menu" role="menu" hidden></div>
   </div>
 
   <!-- Tab: Fix It -->
@@ -5111,7 +4936,7 @@
   </button>
   <button class="nav-btn" id="nav-saved" onclick="switchTab('saved')">
     <svg class="ic ic-5" aria-hidden="true"><use href="#i-bookmark"/></svg>
-    <span class="nav-btn-badge" id="saved-nav-badge" style="display:none">0</span>
+    <span class="nav-btn-badge" id="saved-nav-badge" style="display:none" aria-hidden="true">0</span>
     <span>Saved</span>
   </button>
   <button class="nav-btn" id="nav-fixit" onclick="switchTab('fixit')">
@@ -5533,114 +5358,13 @@ function calcSagCorrection() {
 }
 
 
-// Direction instruction under each damping bar — tells the rider which end of
-// the adjuster to count clicks from. Shared by the calculator result cards and
-// the saved-card previews so the two never drift apart.
-function dampDirectionHTML(countFrom) {
-  const D = {
-    center:       ['arrow-left-right', 'Count from <strong>neutral (0)</strong>, turning either direction'],
-    fully_open:   ['rotate-ccw',       'Count from <strong>fully open (−)</strong> in toward closed (+)'],
-    sweep:        ['refresh-cw',       '<strong>Continuous sweep</strong> with no fixed clicks. Set it by feel'],
-    fully_closed: ['rotate-cw',        'Count from <strong>fully closed (+)</strong> out toward open (−)'],
-  };
-  const [name, text] = D[countFrom] || D.fully_closed;
-  return `<div class="damp-direction">${icon(name)}<span>${text}</span></div>`;
-}
-
-function buildSavedPreviewHTML(save) {
-  const RSL = { xc_trail: 'XC / Trail', all_mountain: 'All Mountain', enduro_dh: 'Enduro / DH' };
-  const ctLabels = {
-    fully_closed: 'From closed (+)',
-    fully_open:   'From open (−)',
-    center:       'From centre (0)',
-    sweep:        'Sweep adjust',
-    lever:        'Lever or remote',
-  };
-  let html = '';
-
-  ['fork', 'shock'].forEach(type => {
-    const part = save[type];
-    if (!part) return;
-    const model = part.model;
-    const dSnap = part.damping;
-    const color = type === 'fork' ? 'fork' : 'shock';
-    if (!dSnap || !model.damping) return;
-
-    const d = model.damping;
-    const row = (label, clicks, adjuster) => {
-      if (clicks == null || !adjuster?.total_clicks) return '';
-      const total = adjuster.total_clicks;
-      const pct   = Math.round((clicks / total) * 100);
-      return `<div class="damp-row ${color}-damp">
-        <div class="damp-row-top">
-          <div class="damp-row-left"><div class="damp-row-label">${label}</div></div>
-          <div class="damp-row-right">
-            <span class="damp-clicks">${clicks}</span><span class="damp-clicks-unit">clicks</span>
-          </div>
-        </div>
-        <div class="damp-bar-row">
-          <div class="damp-bar"><div class="damp-bar-fill" style="width:${pct}%"></div></div>
-          <span class="damp-bar-meta">${clicks} / ${total}</span>
-        </div>
-        ${dampDirectionHTML(adjuster.count_from)}
-      </div>`;
-    };
-
-    let rows = '';
-    if (dSnap.rebound    != null) rows += row('Rebound',                dSnap.rebound,    d.rebound);
-    if (dSnap.reboundLSR != null) rows += row('Low-speed rebound',    dSnap.reboundLSR, d.rebound_lsr);
-    if (dSnap.reboundHSR != null) rows += row('High-speed rebound',   dSnap.reboundHSR, d.rebound_hsr);
-    if (dSnap.lsc        != null) rows += row('Low-speed compression',  dSnap.lsc,        d.lsc);
-    if (dSnap.hsc        != null) rows += row('High-speed compression', dSnap.hsc,        d.hsc);
-    if (dSnap.compressionMode) {
-      rows += `<div class="damp-row damp-row-lever">
-        <div class="damp-row-top"><div class="damp-row-left"><div class="damp-row-label">Compression mode</div></div></div>
-        <div class="damp-lever-pills">${dSnap.compressionMode.split('/').map((p, i) =>
-          `<span class="damp-lever-pill${i === 0 ? ' active-lever' : ''}">${p.trim()}</span>`
-        ).join('')}</div>
-      </div>`;
-    }
-    if (!rows) return;
-
-    const ctChip = d.click_type && ctLabels[d.click_type]
-      ? `<div class="damping-ct-row"><span class="damp-ct-chip">${ctLabels[d.click_type]}</span></div>`
-      : '';
-
-    html += `<div class="sc-preview-block">
-      <div class="damping-section">
-        <div class="damping-header">
-          <div class="damping-header-top">
-            <span class="damping-heading">${type === 'fork' ? 'Fork' : 'Shock'} damping</span>
-            <span class="damping-damper-name">${d.damper || ''}</span>
-          </div>
-          ${ctChip}
-          ${save.rideStyle ? `<div class="damping-style-note">Settings for ${RSL[save.rideStyle] || save.rideStyle}</div>` : ''}
-        </div>
-        <div class="damp-rows">${rows}</div>
-      </div>
-    </div>`;
-  });
-  return html;
-}
-
-function toggleSavedDetails(btn, saveId) {
-  const card = btn.closest('.saved-card');
-  const details = card.querySelector('.sc-details');
-  if (!details.dataset.rendered) {
-    const save = cachedSaves.find(s => String(s.id) === String(saveId));
-    if (save) {
-      details.innerHTML = buildSavedPreviewHTML(save);
-      details.dataset.rendered = '1';
-    }
-  }
-  const isExpanded = details.classList.toggle('sc-expanded');
-  btn.innerHTML = isExpanded
-    ? `${icon('chevron-up', 3)} Hide damping`
-    : `${icon('chevron-down', 3)} Show damping`;
-}
-
-
 function resetAll() {
+  // Reset empties the form, so a loaded setup is no longer what Setup shows: drop the "Loaded" state.
+  if (loadedSaveId) {
+    loadedSaveId = null;
+    document.getElementById('loaded-banner').style.display = 'none';
+    refreshSavedTickets();
+  }
   // Hide the roaster along with results
   const roast = document.getElementById('roast-section');
   if (roast) { roast.style.display = 'none'; document.getElementById('roast-verdict').innerHTML = ''; }
@@ -6414,46 +6138,61 @@ function relativeTime(iso) {
   return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
-// Shared by suspension and tyre saves. opts: { items, max, noun } default to suspension.
+// Shared by suspension and tyre saves. opts: { items, max, kind } default to suspension.
+// onDone(replaceId, oldName): the caller writes the row and toasts "“new” replaced “old”."
 function openReplaceSheet(name, dbRow, onDone, opts = {}) {
   const items = opts.items || cachedSaves;
   const max   = opts.max   || MAX_SAVES;
-  const noun  = opts.noun  || 'saved setup';
+  const kind  = opts.kind  || 'suspension';
   document.getElementById('replace-sheet-overlay')?.remove();
+  const returnEl = document.activeElement;
   const overlay = document.createElement('div');
   overlay.id = 'replace-sheet-overlay';
   overlay.className = 'replace-sheet-overlay';
   const sheet = document.createElement('div');
   sheet.className = 'replace-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-labelledby', 'replace-sheet-title');
   sheet.innerHTML = `
-    <div class="replace-sheet-title">All ${max} slots are full</div>
-    <div class="replace-sheet-sub">Pick the ${noun} that <strong>${escHtml(name)}</strong> replaces.</div>
+    <div class="replace-sheet-title" id="replace-sheet-title">All ${max} ${kind} slots are full</div>
+    <div class="replace-sheet-sub">Pick the setup that <strong>${escHtml(name)}</strong> replaces.</div>
     <div id="replace-sheet-items"></div>
-    <button class="replace-sheet-cancel">Keep them all</button>
+    <button type="button" class="replace-sheet-cancel">Keep them all</button>
   `;
   overlay.appendChild(sheet);
   document.body.appendChild(overlay);
+  const close = () => { overlay.remove(); if (returnEl?.isConnected) returnEl.focus({ preventScroll: true }); };
   items.forEach(s => {
-    const item = document.createElement('div');
+    const bike = s.bikeId ? cachedBikes.find(b => b.id === s.bikeId) : null;
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'replace-sheet-item';
+    item.setAttribute('aria-label', `Replace ${s.name}`);
     item.innerHTML = `
       <div>
         <div class="replace-sheet-item-name">${escHtml(s.name)}</div>
-        <div class="replace-sheet-item-meta">${relativeTime(s.createdAt)} · ${s.weightKg ?? '—'} kg</div>
+        <div class="replace-sheet-item-meta">${escHtml((bike ? bike.name + ' · ' : '') + relativeTime(s.updatedAt || s.createdAt))}</div>
       </div>
       ${icon('chevron-right', 4, 'ic-faint')}
     `;
-    item.addEventListener('click', () => { overlay.remove(); onDone(s.id); });
+    item.addEventListener('click', () => { overlay.remove(); onDone(s.id, s.name); });
     sheet.querySelector('#replace-sheet-items').appendChild(item);
   });
-  sheet.querySelector('.replace-sheet-cancel').addEventListener('click', () => overlay.remove());
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+  sheet.querySelector('.replace-sheet-cancel').addEventListener('click', close);
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  sheet.addEventListener('keydown', e => {
+    if (e.key === 'Enter') e.stopPropagation(); // never the global Enter listeners
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+  });
+  sheet.querySelector('.replace-sheet-item, .replace-sheet-cancel')?.focus({ preventScroll: true });
 }
 
 function loadSaveNoEdit(id) {
   const save = cachedSaves.find(s => s.id === id);
   if (!save) return;
   loadedSaveId = id;
+  editingId = null; // loading another setup ends an edit (its banner goes below)
   if (save.fork)  selectOption('fork',  save.fork.brand,  save.fork.model);
   if (save.shock) selectOption('shock', save.shock.brand, save.shock.model);
   document.getElementById('weight-input').value = save.weightKg;
@@ -6467,28 +6206,16 @@ function loadSaveNoEdit(id) {
   switchSetupSubTab('suspension');
   switchTab('setup');
   syncPrimaryBar();
-  // Update active indicators in saved list
-  document.querySelectorAll('.saved-card').forEach(card => {
-    const active = card.id === `sc-${id}`;
-    card.classList.toggle('is-active', active);
-    const btn = card.querySelector('.sc-load-btn');
-    if (btn) btn.innerHTML = active
-      ? `${icon('circle-check')} Loaded`
-      : `${icon('share')} Load in Setup`;
-  });
+  refreshSavedTickets();
 }
 
 function unloadSave() {
+  const name = cachedSaves.find(s => s.id === loadedSaveId)?.name;
   loadedSaveId = null;
   document.getElementById('loaded-banner').style.display = 'none';
   syncPrimaryBar();
-  // Remove active state from all cards
-  document.querySelectorAll('#saved-list .saved-card').forEach(card => {
-    card.classList.remove('is-active');
-    const btn = card.querySelector('.sc-load-btn');
-    if (btn) btn.innerHTML = `${icon('share')} Load in Setup`;
-  });
-  showToast('Unloaded. Your numbers stay in Setup.', 'success');
+  refreshSavedTickets();
+  showToast(name ? `Unloaded “${name}”. Your numbers stay in Setup.` : 'Unloaded. Your numbers stay in Setup.', 'success');
 }
 
 function updateLoadedSave() {
@@ -6513,17 +6240,15 @@ function updateLoadedSave() {
     inp.focus();
     inp.select();
   }
+  refreshSavedTickets();
 }
 
 function unloadTyreSave() {
+  const name = cachedTyreSaves.find(s => s.id === loadedTyreSaveId)?.name;
   loadedTyreSaveId = null;
   document.getElementById('tyre-loaded-banner').style.display = 'none';
-  document.querySelectorAll('#saved-tyres-list .saved-card').forEach(card => {
-    card.classList.remove('is-active');
-    const btn = card.querySelector('.sc-load-btn');
-    if (btn) btn.innerHTML = `${icon('share')} Load in Setup`;
-  });
-  showToast('Unloaded. Your tyre numbers stay in Setup.', 'success');
+  refreshSavedTickets();
+  showToast(name ? `Unloaded “${name}”. Your numbers stay in Setup.` : 'Unloaded. Your numbers stay in Setup.', 'success');
 }
 let pendingCalc = null;
 let currentUser = null;
@@ -6895,7 +6620,7 @@ function showSaveFeedback(msg, isError) {
 }
 
 async function confirmSave() {
-  if (!currentUser) { showSaveFeedback('Not signed in. Please log in again.', true); return; }
+  if (!currentUser) { showSaveFeedback("You're signed out. Log in to save.", true); return; }
   if (!pendingCalc)  { showSaveFeedback('Add your weight and a fork or shock first.', true); return; }
 
   const btn = document.getElementById('save-confirm-btn');
@@ -6934,10 +6659,10 @@ async function confirmSave() {
     }
 
     const raw  = document.getElementById('save-name-input').value.trim();
-    const name = raw || 'Setup ' + (cachedSaves.length + 1);
+    const name = raw || 'Suspension setup ' + (cachedSaves.length + 1);
     if (cachedSaves.length >= MAX_SAVES) {
       closeSaveNameRow();
-      openReplaceSheet(name, dbRow, async (replaceId) => {
+      openReplaceSheet(name, dbRow, async (replaceId, oldName) => {
         // A replacement is a new setup: it takes this calc's bike link, so a
         // replaced save that belonged to a bike is unlinked when no bike is active.
         const replaced = cachedSaves.find(s => s.id === replaceId);
@@ -6947,7 +6672,7 @@ async function confirmSave() {
         );
         if (rErr) { showToast(friendlyDbError(rErr, "Couldn't save the setup"), 'error'); return; }
         await renderSaves();
-        showToast(`“${name}” saved.`, 'success');
+        showToast(`“${name}” replaced “${oldName}”.`, 'success');
       });
       return;
     }
@@ -6968,49 +6693,99 @@ async function confirmSave() {
   }
 }
 
-function deleteSave(id) {
-  if (!currentUser) { showGuestSavePrompt('save'); return; } // e.g. localhost dev fakes
-  const save = cachedSaves.find(s => s.id === id);
-  const name = save?.name || 'this setup';
+function deleteSave(id) { deleteSavedSetup('suspension', id); }
+
+/**
+ * Delete a suspension or tyre setup (kind 'suspension' | 'tyre'), after a confirm
+ * that names it. The ticket leaves with the old card exit; a loaded setup also
+ * clears Setup's Loaded banner. Focus: the next ticket's ⋯, else the previous
+ * one, else the active Saved tab. Localhost dev fakes are removed in memory.
+ */
+function deleteSavedSetup(kind, id) {
+  if (!currentUser && !devGarageActive()) { showGuestSavePrompt('save'); return; }
+  const tyre  = kind === 'tyre';
+  const list  = tyre ? cachedTyreSaves : cachedSaves;
+  const save  = list.find(s => s.id === id);
+  const name  = save?.name || 'this setup';
+  const loaded = tyre ? loadedTyreSaveId === id : (loadedSaveId === id || editingId === id);
+  const trigger = savedMoreTrigger(kind, id);
+  // Where focus goes afterwards: the neighbour ticket's ⋯ (ids, since the list re-renders).
+  const order = [...document.querySelectorAll(`#${tyre ? 'saved-tyres-list' : 'saved-list'} .sv-more`)].map(b => b.dataset.focusKey);
+  const at = order.indexOf(`sv-more-${kind}-${id}`);
+  const nextKey = at >= 0 ? (order[at + 1] || order[at - 1] || null) : null;
+
   openConfirm({
     icon:    icon('trash-2', 5, 'ic-danger'),
     title:   save ? `Delete “${name}”?` : 'Delete this setup?',
-    body:    "You can't undo this.",
+    body:    loaded ? "You can't undo this. Your numbers stay in Setup." : "You can't undo this.",
     okLabel: 'Delete setup',
     cancelLabel: 'Keep it',
     needsType: false,
+    onCancel: () => trigger?.focus({ preventScroll: true }),
     onConfirm: async () => {
-      // Optimistic: animate card out immediately
-      const card = document.getElementById(`sc-${id}`);
-      if (card) {
-        card.classList.add('removing');
+      // Optimistic: the ticket leaves straight away
+      const li = document.getElementById(`tk-${kind}-${id}`);
+      if (li && !prefersReducedMotion()) {
+        li.classList.add('removing');
         await new Promise(r => setTimeout(r, 220));
       }
       try {
-        const { error } = await withTimeout(supabaseClient.from('saves').delete().eq('id', id), 8000);
-        if (error) throw error;
+        if (devGarageActive()) {
+          if (tyre) _devTyreSaves = (_devTyreSaves || []).filter(s => s.id !== id);
+          else      _devSuspSaves = (_devSuspSaves || []).filter(s => s.id !== id);
+        } else {
+          const { error } = await withTimeout(supabaseClient.from(tyre ? 'tyre_saves' : 'saves').delete().eq('id', id), 8000);
+          if (error) throw error;
+        }
       } catch (err) {
         console.error('Delete failed:', err);
-        card?.classList.remove('removing');
+        li?.classList.remove('removing');
         showToast(friendlyDbError(err, "Couldn't delete the setup"), 'error');
         return;
       }
-      if (loadedSaveId === id) loadedSaveId = null;
-      await renderSaves();
-      updateSaveTrigger();
+      if (tyre) {
+        if (loadedTyreSaveId === id) {
+          loadedTyreSaveId = null;
+          document.getElementById('tyre-loaded-banner').style.display = 'none';
+        }
+      } else {
+        if (editingId === id) {
+          editingId = null;
+          document.getElementById('edit-banner').style.display = 'none';
+          closeSaveNameRow();
+        }
+        if (loadedSaveId === id) {
+          loadedSaveId = null;
+          document.getElementById('loaded-banner').style.display = 'none';
+        }
+        syncPrimaryBar();
+      }
+      await (tyre ? renderTyreSaves() : renderSaves());
+      if (document.getElementById('tab-garage')?.classList.contains('active')) renderGarage();
       showToast(`“${name}” deleted.`, 'success');
+      const next = nextKey && document.querySelector(`#tab-saved [data-focus-key="${CSS.escape(nextKey)}"]`);
+      (next || document.getElementById(tyre ? 'savedsub-tyres' : 'savedsub-suspension'))?.focus({ preventScroll: true });
     }
   });
+  // The confirm doesn't move focus itself; put it on the dialog's action, not behind it.
+  document.getElementById('confirm-ok-btn')?.focus({ preventScroll: true });
 }
 
 let editingId = null; // ID of the save currently being edited
 
-function startEditName(id) {
-  const saves = cachedSaves;
-  const save  = saves.find(s => s.id === id);
+/**
+ * "Edit in Setup" (Saved ⋯ menu): Setup opens on Suspension with this setup in it,
+ * the Editing banner up and the bar reading "Save changes". The setup's bike
+ * becomes the active one first, as "Load in Setup" does.
+ */
+function editSaveInSetup(id) {
+  const save = cachedSaves.find(s => s.id === id);
   if (!save) return;
+  if (save.bikeId && cachedBikes.some(b => b.id === save.bikeId)) { setActiveBike(save.bikeId); renderRidingBar(); }
 
   editingId = id;
+  loadedSaveId = null; // the edited setup is the one in Setup now
+  document.getElementById('loaded-banner').style.display = 'none';
 
   // Load everything into the calculator form
   if (save.fork)  selectOption('fork',  save.fork.brand,  save.fork.model);
@@ -7022,10 +6797,14 @@ function startEditName(id) {
   document.getElementById('edit-banner-name').textContent = save.name;
   document.getElementById('edit-banner').style.display = '';
 
-  // Switch to Setup tab so the user sees the edit form (the sheet renders live)
+  // Switch to Setup › Suspension so the user sees the edit form (the sheet renders live)
+  switchSetupSubTab('suspension');
   switchTab('setup');
   syncPrimaryBar();
+  refreshSavedTickets();
+  focusSetupHeading();
 }
+const startEditName = editSaveInSetup; // old name, kept for existing callers
 
 function cancelEdit() {
   editingId = null;
@@ -7034,6 +6813,7 @@ function cancelEdit() {
   document.getElementById('loaded-banner').style.display = 'none';
   closeSaveNameRow();
   resetAll();
+  refreshSavedTickets();
 }
 
 function finishEditName(id) {
@@ -7051,12 +6831,6 @@ function loadSaveIntoForm(save) {
 }
 
 function updateSaveTrigger() { syncPrimaryBar(); }
-
-function barPct(psi, chart) {
-  if (!chart || !chart.length) return 0;
-  const mn = chart[0].min_psi, mx = chart[chart.length - 1].max_psi;
-  return Math.min(100, Math.max(0, ((psi - mn) / (mx - mn)) * 100));
-}
 
 // Localhost, signed out: fake suspension saves, created once and held in memory
 // (so the dev garage's cascade delete sticks). Linked to the dev garage bikes.
@@ -7096,24 +6870,29 @@ function devSuspensionSaves() {
 }
 
 /**
- * Fetches `saves` into cachedSaves and renders the cards. `refresh: false`
- * re-renders from cachedSaves (e.g. after the garage loads, for bike labels).
+ * Fetches `saves` into cachedSaves and renders the Saved list. `refresh: false`
+ * re-renders from cachedSaves (e.g. after the garage loads, to group by bike).
+ * Guests and signed-out riders get the guest state instead.
  */
 async function renderSaves({ refresh = true } = {}) {
-  const IS_DEV = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  if (!currentUser && !IS_DEV) return;
+  if (!hasSavedAccount()) { cachedSaves = []; updateSavedNavBadge(); renderSavedGuest(); return; }
+  showSavedTabs();
+  const list = document.getElementById('saved-list');
 
   let saves;
   if (!refresh) {
     saves = cachedSaves;
-  } else if (IS_DEV && !currentUser) {
-    saves = devSuspensionSaves();
+  } else if (!currentUser) {
+    saves = devSuspensionSaves(); // localhost dev fakes, no Supabase
   } else {
-    const { data: rows, error: fetchError } = await withTimeout(supabaseClient.from('saves').select('*').order('created_at'), 8000);
+    if (list && !list.hasChildNodes()) list.innerHTML = savedLoadingHTML('suspension');
+    let rows, fetchError;
+    try {
+      ({ data: rows, error: fetchError } = await withTimeout(supabaseClient.from('saves').select('*').order('created_at'), 8000));
+    } catch (err) { fetchError = err; }
     if (fetchError) {
       console.error('renderSaves fetch error:', fetchError);
-      const list = document.getElementById('saved-list');
-      if (list) list.innerHTML = `<div class="saved-empty-state"><div class="saved-empty-title" style="color:var(--danger)">Couldn't load your setups</div><div class="saved-empty-sub">Check your connection and try again.</div></div>`;
+      if (list) { parkSavedMenu(); list.innerHTML = savedErrorHTML("Couldn't load your setups", 'Check your connection and try again.'); }
       return;
     }
     saves = (rows || []).map(row => {
@@ -7136,101 +6915,354 @@ async function renderSaves({ refresh = true } = {}) {
     });
   }
   cachedSaves = saves;
-
-  const list     = document.getElementById('saved-list');
-  if (!list) return;
-
   updateSavedNavBadge();
-  const savedTitle = document.querySelector('#tab-saved .saved-section-title');
-  if (savedTitle) savedTitle.textContent = `Saved · ${saves.length} of ${MAX_SAVES}`;
+  syncSavedBanners();
+  renderSavedList('suspension');
+}
 
+// ── Saved tab ("The ticket spike", spec: ui-designer, Dec 2026) ──
+// Every setup is the Garage's job ticket (ticketHTML), filed in one ticket book per
+// bike (cachedBikes order, then "No bike"), torn along Setup's perforation. Each
+// ticket has a ⋯ menu (one static shell, #saved-menu): Unload (while loaded), Rename,
+// Edit in Setup (suspension only), Delete. A slot line closes the list.
+let savedSubTab = 'suspension'; // visible Saved sub-tab: 'suspension' | 'tyres'
+let renaming = null;            // { kind, id } while a ticket's name is an inline field
 
-  const RS_DISPLAY = { xc_trail: 'XC / Trail', all_mountain: 'All Mountain', enduro_dh: 'Enduro / DH' };
+/** Signed in, or the localhost dev garage (signed out, not a guest). */
+function hasSavedAccount() { return !!currentUser || devGarageActive(); }
 
-  const cardHTML = saves.map(s => {
-    const isActive = s.id === loadedSaveId;
-    const ts = relativeTime(s.updatedAt || s.createdAt);
+/** Is this setup the one in Setup? (Loaded, or being edited.) kind: 'suspension' | 'tyre'. */
+function isSaveLoaded(kind, id) {
+  return kind === 'tyre' ? id === loadedTyreSaveId : (id === loadedSaveId || id === editingId);
+}
 
-    const forkBox = s.fork ? (() => {
-      const pct = barPct(s.fork.psi, s.fork.model.pressure_chart);
-      return `<div class="sc-result-box fork-box">
-        <div class="sc-result-label">${icon('fork', 3)}Fork</div>
-        <div class="sc-result-model">${suspensionName({ brand: s.fork.brand, model: s.fork.model.model })}</div>
-        <div class="sc-result-psi">${s.fork.psi}<span class="sc-unit">PSI</span></div>
-        <div class="sc-result-bar"><div class="sc-result-bar-fill" style="width:${pct}%"></div></div>
-      </div>`;
-    })() : '';
+/** Re-render every ticket from the caches (Saved lists + the Garage when it shows). */
+function refreshSavedTickets() {
+  renderSaves({ refresh: false });
+  renderTyreSaves({ refresh: false });
+  if (document.getElementById('tab-garage')?.classList.contains('active')) renderGarage();
+}
 
-    const shockBox = s.shock ? (() => {
-      if (!s.shock.model.pressure_chart) {
-        return `<div class="sc-result-box coil-box">
-          <div class="sc-result-label">${icon('shock', 3)}Rear shock</div>
-          <div class="sc-result-model">${suspensionName({ brand: s.shock.brand, model: s.shock.model.model })}</div>
-          <div class="sc-result-psi">Coil</div>
-        </div>`;
-      }
-      const pct = barPct(s.shock.psi, s.shock.model.pressure_chart);
-      return `<div class="sc-result-box shock-box">
-        <div class="sc-result-label">${icon('shock', 3)}Rear shock</div>
-        <div class="sc-result-model">${suspensionName({ brand: s.shock.brand, model: s.shock.model.model })}</div>
-        <div class="sc-result-psi">${s.shock.psi}<span class="sc-unit">PSI</span></div>
-        <div class="sc-result-bar"><div class="sc-result-bar-fill" style="width:${pct}%"></div></div>
-      </div>`;
-    })() : '';
+/** Setup's status lines carry the setup's name: keep them in step after a rename or refetch. */
+function syncSavedBanners() {
+  const set = (id, save) => { const el = document.getElementById(id); if (el && save) el.textContent = save.name; };
+  set('loaded-banner-name', cachedSaves.find(s => s.id === loadedSaveId));
+  set('edit-banner-name', cachedSaves.find(s => s.id === editingId));
+  set('tyre-loaded-banner-name', cachedTyreSaves.find(s => s.id === loadedTyreSaveId));
+}
 
-    const hasDetails = s.fork || s.shock;
+/** Slot line, empty-state CTA and the loaded stub: open Setup on the matching sub-tab (never reloads). */
+function openSetupFromSaved(kind) {
+  switchSetupSubTab(kind === 'tyre' || kind === 'tyres' ? 'tyres' : 'suspension');
+  switchTab('setup');
+  focusSetupHeading();
+}
 
-    return `<div class="saved-card${isActive ? ' is-active' : ''}" id="sc-${s.id}">
-      <div class="saved-card-top">
-        <div class="saved-card-name-wrap">
-          <div class="saved-card-name">${escHtml(s.name)}</div>
-          ${s.weightKg != null ? `<div class="saved-card-weight">${fmtKg(s.weightKg)} rider</div>` : ''}
-          ${ts ? `<div class="saved-card-ts">${ts}</div>` : ''}
-          ${bikeLabelHTML(s.bikeId)}
-          ${isActive ? `<div class="saved-active-badge">${icon('circle-check', 3)} Loaded</div>` : ''}
-        </div>
-        <div class="saved-card-actions">
-          <button class="sc-action-btn edit-btn" title="Edit setup" aria-label="Edit ${escHtml(s.name)}" onclick="startEditName('${s.id}')">
-            ${icon('square-pen')}
-          </button>
-          <button class="sc-action-btn delete-btn" title="Delete setup" aria-label="Delete ${escHtml(s.name)}" onclick="deleteSave('${s.id}')">
-            ${icon('trash-2')}
-          </button>
-        </div>
-      </div>
-      <div class="saved-card-results">
-        ${forkBox}
-        ${shockBox}
-      </div>
-      ${hasDetails ? `
-      <button class="sc-toggle-btn" onclick="toggleSavedDetails(this,'${s.id}')">
-        ${icon('chevron-down', 3)} Show damping
-      </button>
-      <div class="sc-details"></div>` : ''}
-      <button class="sc-load-btn" onclick="loadSaveNoEdit('${s.id}')">
-        ${isActive
-          ? `${icon('circle-check')} Loaded`
-          : `${icon('share')} Load in Setup`}
-      </button>
-      <button class="hist-open-btn" onclick="openHistoryModal('${s.id}')">
-        ${icon('history')} Ride history ${s.history.length > 0 ? `(${s.history.length})` : ''}
-      </button>
-    </div>`;
+/** Tab counts "3/5" + the spoken ", 3 of 5 saved". */
+function updateSavedCounts() {
+  [['suspension', cachedSaves.length, MAX_SAVES], ['tyres', cachedTyreSaves.length, MAX_TYRE_SAVES]].forEach(([k, n, max]) => {
+    const c = document.getElementById(`saved-count-${k}`), sr = document.getElementById(`saved-count-${k}-sr`);
+    if (c) c.textContent = `${n}/${max}`;
+    if (sr) sr.textContent = `, ${n} of ${max} saved`;
   });
+}
 
-  // Fill remaining slots with dashed placeholders
-  for (let i = saves.length; i < MAX_SAVES; i++) {
-    cardHTML.push(`<button class="saved-slot-empty" onclick="switchTab('setup')">
-      <div class="saved-slot-empty-num">${i + 1}</div>
-      <div style="flex:1">
-        <div class="saved-slot-empty-label">Empty slot</div>
-        <div class="saved-slot-empty-hint">Tap to set one up</div>
-      </div>
-      ${icon('chevron-right', 3, 'ic-faint')}
-    </button>`);
+/** Tabs + panels back for an account (the guest state hides the tabs). */
+function showSavedTabs() {
+  const seg = document.getElementById('saved-seg');
+  if (!seg || !seg.hidden) return;
+  seg.hidden = false;
+  document.getElementById('saved-suspension-panel').setAttribute('role', 'tabpanel');
+  switchSavedSubTab(savedSubTab, { render: false });
+}
+
+function renderSavedGuest() {
+  parkSavedMenu();
+  renaming = null;
+  const seg = document.getElementById('saved-seg');
+  if (seg) seg.hidden = true;
+  const sp = document.getElementById('saved-suspension-panel'), tp = document.getElementById('saved-tyres-panel');
+  if (sp) { sp.hidden = false; sp.removeAttribute('role'); }
+  if (tp) tp.hidden = true;
+  const tl = document.getElementById('saved-tyres-list');
+  if (tl) tl.innerHTML = '';
+  const list = document.getElementById('saved-list');
+  if (list) list.innerHTML = savedGuestHTML();
+}
+
+/** Draw one list ('suspension' | 'tyre') from its cache; keeps keyboard focus on the same control. */
+function renderSavedList(kind) {
+  const list = document.getElementById(kind === 'tyre' ? 'saved-tyres-list' : 'saved-list');
+  if (!list) return;
+  parkSavedMenu();
+  const key = list.contains(document.activeElement) ? document.activeElement.dataset?.focusKey : null;
+  list.innerHTML = savedListHTML(kind);
+  if (key) list.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+}
+
+/** Groups by bike (headings only when a setup is on a known bike), then the slot line; or the empty state. */
+function savedListHTML(kind) {
+  const tyre  = kind === 'tyre';
+  const saves = tyre ? cachedTyreSaves : cachedSaves;
+  const max   = tyre ? MAX_TYRE_SAVES : MAX_SAVES;
+  if (!saves.length) return savedEmptyHTML(kind);
+
+  // Until the garage has loaded, a bikeId has no name: render one headless book, not "No bike".
+  const bikes = garageLoading ? new Map() : new Map(cachedBikes.map(b => [b.id, b]));
+  const onBike = s => (s.bikeId && bikes.has(s.bikeId) ? bikes.get(s.bikeId) : null);
+  const ticket = s => (tyre ? tyreTicketHTML : suspTicketHTML)(s, onBike(s), { level: 4, saved: true, loaded: isSaveLoaded(kind, s.id) });
+  const book = list => `<div class="sv-book"><ul class="gb-tickets">${list.map(ticket).join('')}</ul></div>`;
+
+  let groups;
+  if (!saves.some(onBike)) {
+    groups = `<section class="th-group sv-group">${book(saves)}</section>`;
+  } else {
+    const section = (gid, heading, list) => list.length ? `<section class="th-group sv-group" aria-labelledby="${gid}">
+        <h3 class="th-group-h sv-group-h" id="${gid}">${heading}</h3>${book(list)}</section>` : '';
+    groups = [...bikes.values()].map(b => {
+      const grade = CATEGORY_GRADE[b.category] || 'blue';
+      return section(`sv-grp-${kind}-${escHtml(b.id)}`,
+        `<svg class="th-grade${grade === 'dblack' ? ' th-grade-2' : ''}" aria-hidden="true"><use href="#g-${grade}"/></svg>`
+        + `<span class="sv-group-name">${escHtml(b.name)}</span>`
+        + (b.id === activeBikeId ? '<span class="sv-riding"><span class="sr-only">, </span>Riding</span>' : ''),
+        saves.filter(s => onBike(s) === b));
+    }).join('') + section(`sv-grp-${kind}-none`, '<span class="sv-group-name">No bike</span>', saves.filter(s => !onBike(s)));
   }
 
-  list.innerHTML = cardHTML.join('');
+  const free = max - saves.length;
+  const slots = free > 0
+    ? `<div class="th-panel sv-slots"><div class="th-line"><span class="th-line-k">${plural(free, 'slot')} free</span><span class="th-lead" aria-hidden="true"></span>
+        <button type="button" class="sv-slots-btn" data-focus-key="sv-slots-${kind}" aria-label="Set one up: open Setup for ${tyre ? 'tyres' : 'suspension'}" onclick="openSetupFromSaved('${kind}')">Set one up${icon('chevron-right')}</button></div></div>`
+    : `<p class="th-panel sv-slots is-full">All ${max} slots full. Save a new one and pick which to replace.</p>`;
+  return groups + slots;
+}
+
+/** Blank ticket book (decoration) for the empty, guest and loading states. */
+function savedGhostHTML(kind = 'suspension') {
+  const tyre = kind === 'tyre';
+  const col = (part, label) => `<div class="gb-tn gb-tn-${part}"><dt>${label}</dt><dd><div class="gb-tn-psi">—<small>${pressureUnitLabel()}</small></div>${
+    tyre ? '<div class="gb-tn-marks">—</div>' : '<dl class="gb-tn-codes"><dt>REB</dt><dd>—</dd><dt>LSC</dt><dd>—</dd></dl>'}</dd></div>`;
+  return `<div class="sv-book sv-ghost" aria-hidden="true"><div class="gb-ticket">
+      <div class="sv-ghost-bar"></div><div class="sv-ghost-bar is-short"></div>
+      <dl class="gb-tn-list">${tyre ? col('front', 'Front') + col('rear', 'Rear') : col('fork', 'Fork') + col('shock', 'Shock')}</dl>
+      <div class="gb-ticket-actions"><span></span><span></span></div></div>
+      <div class="jc-perf"></div><div class="sv-ghost-next"></div></div>`;
+}
+
+function savedEmptyHTML(kind) {
+  return `<div class="sv-empty">${savedGhostHTML(kind)}
+    <h3 class="garage-empty-title">Your first setup goes here</h3>
+    <div class="garage-cta"><button type="button" class="th-primary" data-focus-key="sv-first-${kind}" onclick="openSetupFromSaved('${kind}')"><span>Set one up</span>${icon('chevron-right')}</button></div>
+  </div>`;
+}
+
+function savedGuestHTML() {
+  return `<div class="sv-empty">${savedGhostHTML()}
+    <h3 class="garage-empty-title">Keep the numbers that work</h3>
+    <p class="garage-empty-sub">A free account keeps up to ${MAX_SAVES} setups for suspension and ${MAX_TYRE_SAVES} for tyres, on any device.</p>
+    <div class="garage-cta">
+      <button type="button" class="th-primary" onclick="openAuthFromGuest('signup')"><span>Sign up free</span>${icon('chevron-right')}</button>
+      <button type="button" class="th-reset" onclick="openAuthFromGuest('login')">Log in</button>
+    </div>
+  </div>`;
+}
+
+function savedLoadingHTML(kind) {
+  return `<div class="sv-empty">${savedGhostHTML(kind)}</div><p class="sr-only" role="status">Loading your setups…</p>`;
+}
+
+function savedErrorHTML(title, sub) {
+  return `<div class="sv-empty"><h3 class="garage-empty-title">${escHtml(title)}</h3><p class="garage-empty-sub">${escHtml(sub)}</p></div>`;
+}
+
+// ── ⋯ menu (menu button pattern; one static shell, moved into the ticket that opens it) ──
+function savedMoreTrigger(kind, id) { return document.getElementById(`sv-more-${kind}-${id}`); }
+
+function toggleSavedMenu(btn) {
+  const menu = document.getElementById('saved-menu');
+  if (!menu.hidden && menu.getAttribute('aria-labelledby') === btn.id) { closeSavedMenu(); return; }
+  openSavedMenu(btn);
+}
+
+function openSavedMenu(btn, focus = 'first') {
+  const { saveId: id, saveKind: kind } = btn.dataset;
+  const menu = document.getElementById('saved-menu');
+  closeSavedMenu({ restoreFocus: false });
+  // Unload only while loaded (an edit has its own Cancel on Setup's Editing banner).
+  const unload = kind === 'tyre' ? loadedTyreSaveId === id : (loadedSaveId === id && editingId !== id);
+  const item = (act, ic, label, cls = '') =>
+    `<button type="button" role="menuitem" tabindex="-1" class="sv-menu-item${cls}" data-act="${act}">${icon(ic)}${label}</button>`;
+  menu.innerHTML = [
+    unload ? item('unload', 'circle-check', 'Unload') : '',
+    item('rename', 'pencil', 'Rename'),
+    kind === 'tyre' ? '' : item('edit', 'gauge', 'Edit in Setup'),
+    '<div role="separator" class="sv-menu-sep"></div>',
+    item('delete', 'trash-2', 'Delete', ' is-danger'),
+  ].join('');
+  menu.dataset.saveId = id;
+  menu.dataset.saveKind = kind;
+  menu.setAttribute('aria-labelledby', btn.id);
+  menu.classList.remove('is-up');
+  btn.after(menu);
+  menu.hidden = false;
+  btn.setAttribute('aria-expanded', 'true');
+  // Opens below the button; flips above when it would run under the bottom nav.
+  const r = btn.getBoundingClientRect(), h = menu.offsetHeight + 8;
+  const floor = document.querySelector('.bottom-nav')?.getBoundingClientRect().top ?? window.innerHeight;
+  if (floor - r.bottom < h && r.top > h) menu.classList.add('is-up');
+  const items = menu.querySelectorAll('[role="menuitem"]');
+  (focus === 'last' ? items[items.length - 1] : items[0])?.focus({ preventScroll: true });
+}
+
+function closeSavedMenu({ restoreFocus = true } = {}) {
+  const menu = document.getElementById('saved-menu');
+  if (!menu || menu.hidden) return;
+  const trigger = document.getElementById(menu.getAttribute('aria-labelledby') || '');
+  menu.hidden = true;
+  menu.innerHTML = '';
+  menu.classList.remove('is-up');
+  menu.removeAttribute('aria-labelledby');
+  trigger?.setAttribute('aria-expanded', 'false');
+  document.getElementById('tab-saved')?.appendChild(menu); // parked, so a list re-render can't destroy it
+  if (restoreFocus) trigger?.focus({ preventScroll: true });
+}
+
+/** Before a list re-render: close the menu (focus back on its trigger if it was in the menu). */
+function parkSavedMenu() {
+  const menu = document.getElementById('saved-menu');
+  if (menu && !menu.hidden) closeSavedMenu({ restoreFocus: menu.contains(document.activeElement) });
+}
+
+function savedMenuAction(act) {
+  const menu = document.getElementById('saved-menu');
+  const { saveId: id, saveKind: kind } = menu.dataset;
+  closeSavedMenu({ restoreFocus: act === 'unload' || act === 'delete' });
+  if (act === 'unload') kind === 'tyre' ? unloadTyreSave() : unloadSave();
+  else if (act === 'rename') startRename(kind, id);
+  else if (act === 'edit') editSaveInSetup(id);
+  else if (act === 'delete') deleteSavedSetup(kind, id);
+}
+
+function onSavedMenuKey(e) {
+  const menu = e.currentTarget;
+  const items = [...menu.querySelectorAll('[role="menuitem"]')];
+  const i = items.indexOf(document.activeElement), n = items.length;
+  const go = j => { e.preventDefault(); items[(j + n) % n]?.focus(); };
+  switch (e.key) {
+    case 'ArrowDown': go(i + 1); break;
+    case 'ArrowUp':   go(i < 0 ? n - 1 : i - 1); break;
+    case 'Home':      go(0); break;
+    case 'End':       go(n - 1); break;
+    case 'Escape':    e.preventDefault(); e.stopPropagation(); closeSavedMenu(); break;
+    case 'Tab':       closeSavedMenu(); break; // focus is on the trigger now; Tab moves on from there
+    case 'Enter':     e.stopPropagation(); break; // never the global Enter listeners; the click still runs
+  }
+}
+
+(() => {
+  const menu = document.getElementById('saved-menu');
+  menu?.addEventListener('keydown', onSavedMenuKey);
+  menu?.addEventListener('click', e => { const b = e.target.closest('[role="menuitem"]'); if (b) savedMenuAction(b.dataset.act); });
+  // Outside press closes it (the trigger toggles it itself).
+  document.addEventListener('pointerdown', e => {
+    const m = document.getElementById('saved-menu');
+    if (!m || m.hidden || m.contains(e.target) || e.target.closest?.('.sv-more[aria-expanded="true"]')) return;
+    closeSavedMenu({ restoreFocus: false });
+  }, true);
+  document.getElementById('tab-saved')?.addEventListener('keydown', e => {
+    const more = e.target.closest?.('.sv-more');
+    if (more && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); openSavedMenu(more, e.key === 'ArrowUp' ? 'last' : 'first'); return; }
+    if (e.key === 'Escape' && e.target.classList?.contains('sv-rename-input')) { e.preventDefault(); cancelRename(); return; }
+    // Enter here is for these buttons and the rename field only, never the global Enter listeners.
+    if (e.key === 'Enter' && document.getElementById('confirm-modal')?.style.display !== 'flex') e.stopPropagation();
+  });
+  document.getElementById('tab-saved')?.addEventListener('input', e => {
+    if (e.target.classList?.contains('sv-rename-input') && e.target.getAttribute('aria-invalid') === 'true') validateRename(e.target.closest('form'));
+  });
+})();
+
+// ── Rename (inline, in place of the ticket's name) ──
+function renameFormHTML(kind, s) {
+  const sid = escHtml(s.id), base = `rn-${kind}-${sid}`;
+  return `<form class="sv-rename" data-save-id="${sid}" data-save-kind="${kind}" novalidate onsubmit="submitRename(event)">
+      <input class="sv-rename-input" id="${base}" type="text" aria-label="Setup name" maxlength="60" value="${escHtml(s.name)}" autocomplete="off" enterkeyhint="done">
+      <button type="submit" class="sv-rename-save">Save</button>
+      <button type="button" class="sv-rename-cancel" aria-label="Cancel" onclick="cancelRename()">${icon('x', 5)}</button>
+    </form>
+    <p class="sv-rename-err" id="${base}-err" role="alert" hidden></p>`;
+}
+
+function startRename(kind, id) {
+  if (renaming) cancelRename({ restoreFocus: false });
+  renaming = { kind, id };
+  renderSavedList(kind);
+  const input = document.getElementById(`rn-${kind}-${id}`);
+  if (!input) { renaming = null; return; }
+  input.focus({ preventScroll: true });
+  input.select();
+}
+
+function cancelRename({ restoreFocus = true } = {}) {
+  if (!renaming) return;
+  const { kind, id } = renaming;
+  renaming = null;
+  renderSavedList(kind);
+  if (restoreFocus) savedMoreTrigger(kind, id)?.focus({ preventScroll: true });
+}
+
+/** Shows the error under the field (or clears it). Returns the trimmed name, or null when invalid. */
+function validateRename(form) {
+  const input = form.querySelector('.sv-rename-input');
+  const err = form.parentElement.querySelector('.sv-rename-err');
+  const name = input.value.trim();
+  const msg = !name ? 'Give this setup a name.' : name.length > 60 ? 'Shorten the name to 60 characters.' : '';
+  input.setAttribute('aria-invalid', String(!!msg));
+  if (msg) input.setAttribute('aria-describedby', err.id); else input.removeAttribute('aria-describedby');
+  err.textContent = msg;
+  err.hidden = !msg;
+  return msg ? null : name;
+}
+
+async function submitRename(e) {
+  e.preventDefault();
+  const form = e.target.closest('form');
+  const { saveId: id, saveKind: kind } = form.dataset;
+  const tyre = kind === 'tyre';
+  const save = (tyre ? cachedTyreSaves : cachedSaves).find(s => s.id === id);
+  if (!save) { cancelRename({ restoreFocus: false }); return; }
+  const name = validateRename(form);
+  if (name == null) { form.querySelector('.sv-rename-input').focus(); return; }
+  if (name === save.name) { cancelRename(); return; } // unchanged: close quietly
+
+  const btn = form.querySelector('.sv-rename-save');
+  btn.disabled = true;
+  try {
+    if (currentUser) {
+      // Name only: a rename doesn't bump a suspension setup's updated_at (tyre_saves' trigger does).
+      const { error } = await withTimeout(supabaseClient.from(tyre ? 'tyre_saves' : 'saves').update({ name }).eq('id', id), 8000);
+      if (error) throw error;
+    } else if (!devGarageActive()) {
+      showGuestSavePrompt('save');
+      return;
+    } // localhost dev fakes: the cache entries are the fakes themselves
+  } catch (err) {
+    console.error('Rename failed:', err);
+    btn.disabled = false;
+    showToast(friendlyDbError(err, "Couldn't rename the setup"), 'error');
+    return;
+  }
+  const oldName = save.name;
+  save.name = name;
+  if (tyre) save.updatedAt = new Date().toISOString(); // mirrors tyre_saves' touch_updated_at trigger
+  if (!tyre && editingId === id) { // Setup's open save-name field still holds the old name
+    const inp = document.getElementById('save-name-input');
+    if (inp && inp.value.trim() === oldName) inp.value = name;
+  }
+  renaming = null;
+  syncSavedBanners();
+  refreshSavedTickets();
+  savedMoreTrigger(kind, id)?.focus({ preventScroll: true });
+  showToast(`Renamed to “${name}”.`, 'success');
 }
 
 // ── History modal ──────────────────────────────────────────────────────
@@ -8063,11 +8095,14 @@ function clearGarageState() {
 }
 
 function updateSavedNavBadge() {
+  updateSavedCounts();
   const navBadge = document.getElementById('saved-nav-badge');
   if (!navBadge) return;
   const total = cachedSaves.length + cachedTyreSaves.length;
   navBadge.textContent = total;
   navBadge.style.display = total > 0 ? 'flex' : 'none';
+  // The badge digit is aria-hidden; the button says it after its label.
+  document.getElementById('nav-saved')?.setAttribute('aria-label', total ? `Saved, ${plural(total, 'setup')}` : 'Saved');
 }
 
 // The hero's weight inputs are sized to their content so "kg" sits right after the
@@ -8204,13 +8239,6 @@ function isCoilShock(ref) {
 function bikeArtFor(bike, opts = {}) {
   return bikePhotoHTML(bikeArtKey({ category: bike.category, fork: bike.suspension?.fork, shock: bike.suspension?.shock }),
     { cls: opts.cls || '' });
-}
-
-/** Mini hang tag with the bike's name, for Saved cards. Empty when unlinked. */
-function bikeLabelHTML(bikeId) {
-  const bike = bikeId ? cachedBikes.find(b => b.id === bikeId) : null;
-  if (!bike) return '';
-  return `<div><span class="bike-label" title="${escHtml(bike.name)}">${icon('bike', 3)}<span><span class="sr-only">Bike: </span>${escHtml(bike.name)}</span></span></div>`;
 }
 
 // ── Garage tab ──
@@ -8432,7 +8460,8 @@ function garageSetupsHTML(b) {
   const id = escHtml(b.id);
   const open = garageOpenSetups.has(b.id);
   const when = relativeTime(last.updatedAt || last.createdAt);
-  const tickets = [...susp.map(s => suspTicketHTML(s, b)), ...tyres.map(s => tyreTicketHTML(s, b))].join('');
+  const tickets = [...susp.map(s => suspTicketHTML(s, b, { loaded: isSaveLoaded('suspension', s.id) })),
+                   ...tyres.map(s => tyreTicketHTML(s, b, { loaded: isSaveLoaded('tyre', s.id) }))].join('');
   return `<button type="button" class="gb-drawer-btn" id="gb-setups-btn-${id}" aria-expanded="${open}" aria-controls="gb-setups-${id}"
       data-bike-id="${id}" onclick="toggleBikeSetups(this.dataset.bikeId)">
       ${icon('bookmark')}<span>${plural(n, 'setup')}</span>
@@ -8443,17 +8472,34 @@ function garageSetupsHTML(b) {
     </div>`;
 }
 
-function ticketHTML(kind, s, b, meta, cols) {
+/**
+ * One job ticket (Garage drawer + Saved). kind 'suspension' | 'tyre'; b = the setup's
+ * bike, or null (Saved passes it only when it's in cachedBikes).
+ * opts: level (heading tag, default 5), saved (Saved tab: ⋯ menu, ticket ids,
+ * sv- focus keys, rename field), loaded (plate name + "Loaded in Setup" stub, which
+ * opens Setup without reloading).
+ */
+function ticketHTML(kind, s, b, meta, cols, opts = {}) {
+  const { level = 5, saved = false, loaded = false } = opts;
   const sid = escHtml(s.id), sname = escHtml(s.name);
-  const data = `data-save-id="${sid}" data-save-kind="${kind}" data-bike-id="${escHtml(b.id)}"`;
-  return `<li><div class="jc-perf" aria-hidden="true"></div>
-    <div class="gb-ticket" data-save-id="${sid}">
-      <h5 class="gb-ticket-name">${sname}</h5>
+  const data = `data-save-id="${sid}" data-save-kind="${kind}" data-bike-id="${escHtml(b?.id ?? '')}"`;
+  const fk = saved ? `sv-${kind}-${sid}` : sid; // Saved and Garage both hold the ticket: keep their focus keys apart
+  const renamingThis = saved && renaming?.kind === kind && renaming.id === s.id;
+  const head = renamingThis ? renameFormHTML(kind, s)
+    : `<h${level} class="gb-ticket-name"><span>${sname}</span></h${level}>${saved
+      ? `<button type="button" class="sv-more" id="sv-more-${kind}-${sid}" data-focus-key="sv-more-${kind}-${sid}" ${data}
+          aria-haspopup="menu" aria-expanded="false" aria-controls="saved-menu" aria-label="Options for ${sname}" onclick="toggleSavedMenu(this)">${icon('ellipsis', 5)}</button>` : ''}`;
+  const right = loaded
+    ? `<button type="button" class="gb-tk-btn is-loaded" ${data} data-focus-key="load-${fk}" aria-label="Loaded in Setup: ${sname}. Open Setup" onclick="openSetupFromSaved(this.dataset.saveKind)">${icon('circle-check')} Loaded in Setup</button>`
+    : `<button type="button" class="gb-tk-btn is-load" ${data} data-focus-key="load-${fk}" aria-label="Load ${sname} in Setup" onclick="loadGarageSave(this)">${icon('share')} Load in Setup</button>`;
+  return `<li${saved ? ` id="tk-${kind}-${sid}"` : ''}><div class="jc-perf" aria-hidden="true"></div>
+    <div class="gb-ticket${loaded ? ' is-loaded' : ''}${renamingThis ? ' sv-renaming' : ''}" data-save-id="${sid}">
+      ${head}
       <p class="gb-ticket-meta">${meta.filter(Boolean).map(escHtml).join(' · ')}</p>
       <dl class="gb-tn-list">${cols}</dl>
       <div class="gb-ticket-actions">
-        <button type="button" class="gb-tk-btn" ${data} data-focus-key="specs-${sid}" aria-label="Full specs for ${sname}" onclick="openSaveSpecs(this)">${icon('sliders-horizontal')} Full specs</button>
-        <button type="button" class="gb-tk-btn is-load" ${data} aria-label="Load ${sname} in Setup" onclick="loadGarageSave(this)">${icon('share')} Load in Setup</button>
+        <button type="button" class="gb-tk-btn" ${data} data-focus-key="specs-${fk}" aria-label="Full specs for ${sname}" onclick="openSaveSpecs(this)">${icon('sliders-horizontal')} Full specs</button>
+        ${right}
       </div>
     </div>
   </li>`;
@@ -8463,7 +8509,7 @@ function tnPsiHTML(psi) {
   return `<div class="gb-tn-psi">${psi != null ? fmtPressure(psi) : '—'}<small>${pressureUnitLabel()}</small></div>`;
 }
 
-function suspTicketHTML(s, b) {
+function suspTicketHTML(s, b, opts = {}) {
   const col = (type, label) => {
     const p = s[type];
     if (!p) return '';
@@ -8473,19 +8519,21 @@ function suspTicketHTML(s, b) {
       codes.length ? `<dl class="gb-tn-codes">${codes.map(([k, v]) => `<dt>${k}</dt><dd>${escHtml(v)}</dd>`).join('')}</dl>` : ''}</dd></div>`;
   };
   return ticketHTML('suspension', s, b,
-    [RS_LABELS[s.rideStyle], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : ''],
-    col('fork', 'Fork') + col('shock', 'Shock'));
+    [RS_LABELS[s.rideStyle], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : '',
+     opts.saved ? relativeTime(s.updatedAt || s.createdAt) : ''], // the Garage drawer row already shows when
+    col('fork', 'Fork') + col('shock', 'Shock'), opts);
 }
 
-function tyreTicketHTML(s, b) {
+function tyreTicketHTML(s, b, opts = {}) {
   const col = (w, label) => {
     const t = s[w];
     if (!t) return '';
     return `<div class="gb-tn gb-tn-${w}"><dt>${label}</dt><dd>${tnPsiHTML(t.psi)}<div class="gb-tn-marks">${tyreExtras(t)}</div></dd></div>`;
   };
   return ticketHTML('tyre', s, b,
-    [s.wheelSize === 'mullet' ? 'Mullet' : s.wheelSize ? `${s.wheelSize}″` : '', TERRAIN_LABELS[s.terrain], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : ''],
-    col('front', 'Front') + col('rear', 'Rear'));
+    [s.wheelSize === 'mullet' ? 'Mullet' : s.wheelSize ? `${s.wheelSize}″` : '', TERRAIN_LABELS[s.terrain], s.weightKg != null ? `${fmtKg(s.weightKg)} rider` : '',
+     opts.saved ? relativeTime(s.updatedAt || s.createdAt) : ''],
+    col('front', 'Front') + col('rear', 'Rear'), opts);
 }
 
 // ── The bike's build sheet: drawer row ("Fox 38 · Float X2") + Setup's sheet lines ──
@@ -8548,6 +8596,8 @@ function loadGarageSave(btn) {
 function loadGarageSaveById(kind, saveId, bikeId) {
   const save = (kind === 'tyre' ? cachedTyreSaves : cachedSaves).find(s => s.id === saveId);
   if (!save) { showToast('That setup isn\'t saved any more.', 'error'); return; }
+  // Already in Setup: just go there. A reload would overwrite what the rider changed since.
+  if (isSaveLoaded(kind === 'tyre' ? 'tyre' : 'suspension', saveId)) { openSetupFromSaved(kind); return; }
   // The bike first (weights, e-bike, parts), then the save on top: same inputs the save was made with.
   const bike = bikeId ? setActiveBike(bikeId) : null;
   if (bike) renderRidingBar();
@@ -9328,9 +9378,6 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
     if (session) {
       currentUser = session.user;
       exitGuestMode();
-      // Restore saved tab sub-tabs hidden during guest mode
-      const subTabRow = document.querySelector('#tab-saved .subtab-row');
-      if (subTabRow) subTabRow.style.display = '';
       overlay.style.display = 'none';
       appContent.style.display = '';
       const emailEl  = document.getElementById('settings-email');
@@ -9344,6 +9391,7 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
       currentUser = null;
       cachedSaves = [];
       clearGarageState();
+      renderSaves({ refresh: false }); // nothing of the old account stays on Saved
       if (sessionStorage.getItem('rr_guest') === '1') {
         isGuest = true;
         overlay.style.display = 'none';
@@ -9414,28 +9462,6 @@ function showGuestSavePrompt(context = 'save') {
     needsType:   false,
     onConfirm:   () => openAuthFromGuest('signup'),
   });
-}
-
-function renderGuestSavedMessage() {
-  // Hide sub-tabs — guests don't have suspension or tyre saves
-  const subTabRow = document.querySelector('#tab-saved .subtab-row');
-  if (subTabRow) subTabRow.style.display = 'none';
-  const tyrePanel = document.getElementById('saved-tyres-panel');
-  if (tyrePanel) tyrePanel.style.display = 'none';
-  const suspPanel = document.getElementById('saved-suspension-panel');
-  if (suspPanel) suspPanel.style.display = '';
-
-  const list = document.getElementById('saved-list');
-  if (!list) return;
-  list.innerHTML = `
-    <div class="saved-empty-state">
-      <div class="saved-empty-icon">${icon('bookmark', 5)}</div>
-      <div class="saved-empty-title">Log in to save your setups</div>
-      <div class="saved-empty-sub">Create a free account to save up to ${MAX_SAVES} setups and build your garage, on any device.</div>
-      <button class="save-trigger-btn" style="margin-top:16px" onclick="openAuthFromGuest('login')">
-        ${icon('log-in')} Log in
-      </button>
-    </div>`;
 }
 
 // ── Onboarding ────────────────────────────────────────────────────────
@@ -9924,8 +9950,11 @@ function switchTab(tab) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (tab === 'garage') renderGarage(); // not lazy-once: the garage changes after every create / edit / delete
   if (tab === 'saved') {
-    if (isGuest) renderGuestSavedMessage();
-    else if (currentUser || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') renderSaves();
+    renderSaves(); // guests and signed-out riders get the guest state
+    if (savedSubTab === 'tyres') renderTyreSaves();
+  } else {
+    closeSavedMenu({ restoreFocus: false });
+    if (renaming) cancelRename({ restoreFocus: false });
   }
   if (tab === 'settings') {
     const guestBanner    = document.getElementById('settings-guest-banner');
@@ -10432,6 +10461,11 @@ function resetTyres() {
 
 // The Tyres Reset button: clear both tyres (and their width / toggles) and the ride style.
 function resetTyreSetup() {
+  if (loadedTyreSaveId) {
+    loadedTyreSaveId = null;
+    document.getElementById('tyre-loaded-banner').style.display = 'none';
+    refreshSavedTickets();
+  }
   resetTyres();
   ['front', 'rear'].forEach(resetTyreWheelUI);
   closeTyreSaveNameRow();
@@ -10580,7 +10614,7 @@ async function importLocalTyreSaves() {
 
 async function confirmTyreSave() {
   if (!currentUser) { showGuestSavePrompt('save'); return; }
-  if (!pendingTyreCalc) { showToast('Finish the tyre setup first.', 'warning'); return; }
+  if (!pendingTyreCalc) { showToast('Add your weight and a front or rear tyre first.', 'warning'); return; }
   const raw  = document.getElementById('tyre-save-name-input').value.trim();
   const name = (raw || 'Tyre setup ' + (cachedTyreSaves.length + 1)).slice(0, 60);
   const row  = {
@@ -10590,25 +10624,25 @@ async function confirmTyreSave() {
     data:      tyreSaveData(pendingTyreCalc),
   };
 
-  const done = async () => {
+  const done = async (oldName) => {
     closeTyreSaveNameRow();
     await renderTyreSaves();
-    showToast(`“${name}” saved.`, 'success');
+    showToast(oldName ? `“${name}” replaced “${oldName}”.` : `“${name}” saved.`, 'success');
     document.getElementById('tyre-save-strip')?.classList.remove('visible');
   };
 
   if (cachedTyreSaves.length >= MAX_TYRE_SAVES) {
     closeTyreSaveNameRow();
-    openReplaceSheet(name, row, async (replaceId) => {
+    openReplaceSheet(name, row, async (replaceId, oldName) => {
       try {
         const { error } = await withTimeout(supabaseClient.from('tyre_saves').update(row).eq('id', replaceId), 8000);
         if (error) throw error;
-        await done();
+        await done(oldName);
       } catch (err) {
         console.error('Tyre save replace failed:', err);
         showToast(friendlyDbError(err, "Couldn't save the setup"), 'error');
       }
-    }, { items: cachedTyreSaves, max: MAX_TYRE_SAVES, noun: 'tyre setup' });
+    }, { items: cachedTyreSaves, max: MAX_TYRE_SAVES, kind: 'tyre' });
     return;
   }
 
@@ -10625,38 +10659,7 @@ async function confirmTyreSave() {
   }
 }
 
-function deleteTyreSave(id) {
-  if (!currentUser) { showGuestSavePrompt('save'); return; }
-  const save = cachedTyreSaves.find(s => s.id === id);
-  const name = save?.name || 'this setup';
-  openConfirm({
-    icon:    icon('trash-2', 5, 'ic-danger'),
-    title:   save ? `Delete “${name}”?` : 'Delete this tyre setup?',
-    body:    "You can't undo this.",
-    okLabel: 'Delete setup',
-    cancelLabel: 'Keep it',
-    needsType: false,
-    onConfirm: async () => {
-      const card = document.getElementById(`tsc-${id}`);
-      if (card) {
-        card.classList.add('removing');
-        await new Promise(r => setTimeout(r, 220));
-      }
-      try {
-        const { error } = await withTimeout(supabaseClient.from('tyre_saves').delete().eq('id', id), 8000);
-        if (error) throw error;
-      } catch (err) {
-        console.error('Tyre save delete failed:', err);
-        card?.classList.remove('removing');
-        showToast(friendlyDbError(err, "Couldn't delete the setup"), 'error');
-        return;
-      }
-      if (loadedTyreSaveId === id) loadedTyreSaveId = null;
-      await renderTyreSaves();
-      showToast(`“${name}” deleted.`, 'success');
-    }
-  });
-}
+function deleteTyreSave(id) { deleteSavedSetup('tyre', id); }
 
 function loadTyreSaveById(id) {
   const save = cachedTyreSaves.find(s => s.id === id);
@@ -10667,7 +10670,7 @@ function loadTyreSaveById(id) {
   const banner = document.getElementById('tyre-loaded-banner');
   const bannerName = document.getElementById('tyre-loaded-banner-name');
   if (banner && bannerName) { bannerName.textContent = save.name; banner.style.display = ''; }
-  renderTyreSaves({ refresh: false });
+  refreshSavedTickets();
 }
 
 // Clear one wheel's tyre picker back to its placeholder state.
@@ -10775,84 +10778,31 @@ function devTyrePsi(save, bikeWeightKg, isEBike) {
 
 /**
  * Fetches into cachedTyreSaves (unless refresh: false) and renders the list.
- * Signed out: dev fakes on localhost, otherwise empty. No Supabase call then.
+ * Localhost dev garage: dev fakes in memory. Guests / signed out: the guest state.
  */
 async function renderTyreSaves({ refresh = true } = {}) {
+  if (!hasSavedAccount()) { cachedTyreSaves = []; updateSavedNavBadge(); renderSavedGuest(); return; }
+  showSavedTabs();
   const list = document.getElementById('saved-tyres-list');
 
   if (refresh) {
     if (currentUser) {
+      if (list && !list.hasChildNodes()) list.innerHTML = savedLoadingHTML('tyre');
       try {
         await fetchTyreSaves();
       } catch (err) {
         console.error('renderTyreSaves fetch error:', err);
-        if (list) list.innerHTML = `<div class="saved-empty-state"><div class="saved-empty-title" style="color:var(--danger)">Couldn't load your tyre setups</div><div class="saved-empty-sub">${capMessage(dbErrorCode(err)) || 'Check your connection and try again.'}</div></div>`;
+        if (list) { parkSavedMenu(); list.innerHTML = savedErrorHTML("Couldn't load your tyre setups", capMessage(dbErrorCode(err)) || 'Check your connection and try again.'); }
         return;
       }
     } else {
-      cachedTyreSaves = isDevHost() ? devTyreSaves() : [];
+      cachedTyreSaves = devTyreSaves();
     }
   }
 
   updateSavedNavBadge();
-  if (!list) return;
-  const saves = cachedTyreSaves;
-
-  const BRAND = Object.fromEntries(Object.entries(tyreData.brands).map(([k, v]) => [k, v.label]));
-  const widthLabel = w => (w != null ? ` ${Number(w).toFixed(1)}"` : '');
-
-  const cardHTML = saves.map(s => {
-    const isActive     = s.id === loadedTyreSaveId;
-    const terrainLabel = { dry: 'Dry', mixed: 'Mixed', wet: 'Wet' }[s.terrain] || s.terrain;
-    const wsLabel      = s.wheelSize === 'mullet' ? 'Mullet' : `${s.wheelSize}"`;
-    const ts           = relativeTime(s.updatedAt || s.createdAt);
-
-    const box = (wheel, label) => {
-      const t = s[wheel];
-      if (!t) return '';
-      return `
-      <div class="tyre-sc-box ${wheel}-box">
-        <div class="tyre-sc-label">${icon('tyre', 3)}${label}</div>
-        <div class="tyre-sc-model">${BRAND[t.brand] || t.brand} ${t.model}${widthLabel(t.widthIn)}</div>
-        <div class="tyre-sc-psi ${wheel}-psi">${t.psi ?? '—'}<span class="sc-unit">PSI</span></div>
-      </div>`;
-    };
-
-    return `<div class="tyre-saved-card saved-card${isActive ? ' is-active' : ''}" id="tsc-${s.id}">
-      <div class="tyre-saved-header">
-        <div>
-          <div class="tyre-saved-name">${escHtml(s.name)}</div>
-          <div class="tyre-saved-meta">${s.weightKg ?? '—'} kg · ${wsLabel} · ${terrainLabel}</div>
-          ${ts ? `<div class="saved-card-ts">${ts}</div>` : ''}
-          ${bikeLabelHTML(s.bikeId)}
-          ${isActive ? `<div class="saved-active-badge">${icon('circle-check', 3)} Loaded</div>` : ''}
-        </div>
-        <button class="sc-action-btn delete-btn" title="Delete setup" aria-label="Delete ${escHtml(s.name)}" onclick="deleteTyreSave('${s.id}')">
-          ${icon('trash-2')}
-        </button>
-      </div>
-      <div class="tyre-saved-grid">${box('front', 'Front')}${box('rear', 'Rear')}</div>
-      <button class="sc-load-btn" onclick="loadTyreSaveById('${s.id}')">
-        ${isActive
-          ? `${icon('circle-check')} Loaded`
-          : `${icon('share')} Load in Setup`}
-      </button>
-    </div>`;
-  });
-
-  // Fill remaining slots with dashed placeholders
-  for (let i = saves.length; i < MAX_TYRE_SAVES; i++) {
-    cardHTML.push(`<button class="saved-slot-empty" onclick="switchTab('setup'); switchSetupSubTab('tyres')">
-      <div class="saved-slot-empty-num">${i + 1}</div>
-      <div style="flex:1">
-        <div class="saved-slot-empty-label">Empty slot</div>
-        <div class="saved-slot-empty-hint">Tap to set one up</div>
-      </div>
-      ${icon('chevron-right', 3, 'ic-faint')}
-    </button>`);
-  }
-
-  list.innerHTML = cardHTML.join('');
+  syncSavedBanners();
+  renderSavedList('tyre');
 }
 
 // Setup's Suspension | Tyres switch (a tablist in the hero's top bar). The rider / bike
@@ -10882,13 +10832,32 @@ document.querySelector('#setup-hero .th-seg')?.addEventListener('keydown', e => 
   document.getElementById(`setupsub-${next}`).focus();
 });
 
-function switchSavedSubTab(tab) {
-  document.getElementById('saved-suspension-panel').style.display = tab === 'suspension' ? '' : 'none';
-  document.getElementById('saved-tyres-panel').style.display      = tab === 'tyres'      ? '' : 'none';
-  document.getElementById('savedsub-suspension').classList.toggle('active', tab === 'suspension');
-  document.getElementById('savedsub-tyres').classList.toggle('active', tab === 'tyres');
-  if (tab === 'tyres') renderTyreSaves();
+// Saved's Suspension | Tyres switch: the same tabs pattern as Setup's, with counts.
+function switchSavedSubTab(tab, { render = true } = {}) {
+  if (tab !== savedSubTab) {
+    closeSavedMenu({ restoreFocus: false });
+    if (renaming) cancelRename({ restoreFocus: false });
+  }
+  savedSubTab = tab;
+  document.getElementById('saved-suspension-panel').hidden = tab !== 'suspension';
+  document.getElementById('saved-tyres-panel').hidden      = tab !== 'tyres';
+  ['suspension', 'tyres'].forEach(t => {
+    const b = document.getElementById(`savedsub-${t}`);
+    b.classList.toggle('active', t === tab);
+    b.setAttribute('aria-selected', String(t === tab));
+    b.tabIndex = t === tab ? 0 : -1;
+  });
+  if (render && tab === 'tyres') renderTyreSaves();
 }
+
+document.getElementById('saved-seg')?.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault();
+  const next = e.key === 'Home' ? 'suspension' : e.key === 'End' ? 'tyres'
+             : (savedSubTab === 'tyres' ? 'suspension' : 'tyres'); // two tabs: either arrow flips
+  switchSavedSubTab(next);
+  document.getElementById(`savedsub-${next}`).focus();
+});
 
 // Init tyre dropdowns (called inline like populateDropdowns)
 populateTyreDropdowns();
@@ -10899,7 +10868,7 @@ makeSearchablePanel(document.getElementById('shock-panel'), 'rear shocks');
 makeSearchablePanel(document.getElementById('tyre-front-panel'), 'front tyres');
 makeSearchablePanel(document.getElementById('tyre-rear-panel'),  'rear tyres');
 
-// Signed-out first paint: localhost shows dev fakes (in memory); elsewhere an empty list.
+// Signed-out first paint: localhost shows dev fakes (in memory); elsewhere the guest state.
 renderTyreSaves();
 
 // All calculator state exists now: draw the Setup hero for it.
