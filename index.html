@@ -9218,9 +9218,61 @@ function makeSearchablePanel(panel, label) {
   const input = head.querySelector('input');
   input.addEventListener('input', () => filterCsPanel(panel));
   input.addEventListener('keydown', onCsSearchKey);
+  // On click, not focus: scrolling during the tap would move the page under the finger.
+  input.addEventListener('click', () => keepCsPanelInView(panel));
 }
 
-/** Called after a .cs-wrap opens. Resets and focuses its search; false if the panel has none. */
+// How the rider last interacted: a touch tap must never pop the soft keyboard on its own.
+let csLastInput = 'mouse';
+addEventListener('pointerdown', e => { csLastInput = e.pointerType || 'mouse'; }, true);
+addEventListener('keydown', () => { csLastInput = 'keyboard'; }, true);
+const csTouchInput = () => csLastInput === 'touch' || csLastInput === 'pen';
+
+/** Nearest scrollable ancestor (the bike editor's form, else the page). */
+function csScrollParent(el) {
+  for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+    const oy = getComputedStyle(n).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight && !n.classList.contains('cs-panel')) return n;
+  }
+  return document.scrollingElement || document.documentElement;
+}
+
+/** Touch + search focused: bring the picker to the top of what's visible and fit its list
+ *  above the soft keyboard, so the rider sees what they type and the matches under it. */
+let csRoom = null; // { el, wrap }: temporary bottom room so a short page can still scroll the picker up
+function releaseCsRoom() {
+  if (!csRoom || csRoom.wrap.classList.contains('open')) return;
+  csRoom.el.style.paddingBottom = '';
+  csRoom = null;
+}
+function keepCsPanelInView(panel) {
+  const vv = window.visualViewport;
+  const wrap = panel?.closest('.cs-wrap');
+  if (!vv || !wrap?.classList.contains('open') || !csTouchInput()) return;
+  const anchor = wrap.querySelector('.cs-trigger') || wrap;
+  const gap = 8;
+  const scroller = csScrollParent(anchor);
+  const roomEl = scroller === document.scrollingElement || scroller === document.documentElement ? document.body : scroller;
+  if (!csRoom) { roomEl.style.paddingBottom = `${Math.ceil(window.innerHeight)}px`; csRoom = { el: roomEl, wrap }; }
+  const top = anchor.getBoundingClientRect().top - vv.offsetTop; // position inside the visible area
+  if (Math.abs(top - gap) > 4) scroller.scrollBy({ top: top - gap, behavior: 'instant' });
+  requestAnimationFrame(() => {
+    const pTop = panel.getBoundingClientRect().top - vv.offsetTop;
+    // Stop above the bottom nav when it's in view (on most phones it sits behind the keyboard).
+    const nav = panel.closest('#bike-sheet') ? null : document.querySelector('.bottom-nav');
+    const navTop = nav ? nav.getBoundingClientRect().top - vv.offsetTop : Infinity;
+    const bottom = Math.min(vv.height, navTop > pTop ? navTop : vv.height);
+    panel.style.maxHeight = `${Math.max(160, Math.floor(bottom - pTop - gap))}px`;
+  });
+}
+// The keyboard slides in after focus: refit when the visible area changes.
+window.visualViewport?.addEventListener('resize', () => {
+  const a = document.activeElement;
+  if (a?.classList?.contains('cs-search')) keepCsPanelInView(a.closest('.cs-panel'));
+});
+
+/** Called after a .cs-wrap opens. Resets its search and focuses it (not after a touch tap,
+ *  which would open the keyboard: there it waits for a tap on the field); false if the panel has none. */
 function csPanelOpened(wrap) {
   const panel = wrap?.querySelector('.cs-panel[data-searchable]');
   if (!panel) return false;
@@ -9231,8 +9283,9 @@ function csPanelOpened(wrap) {
   opts.forEach(o => o.setAttribute('aria-selected', String(o.classList.contains('selected'))));
   const sel = panel.querySelector('.cs-list .cs-option.selected');
   setCsActive(panel, sel || null);
+  panel.style.maxHeight = '';
   panel.scrollTop = sel ? Math.max(0, sel.offsetTop - panel.clientHeight / 2) : 0;
-  input.focus({ preventScroll: true });
+  if (!csTouchInput()) input.focus({ preventScroll: true });
   return true;
 }
 
@@ -9297,6 +9350,7 @@ function onCsSearchKey(e) {
 
 // ── Shared picker plumbing (Setup + editor pickers) ──
 function syncPickerExpanded() {
+  releaseCsRoom();
   document.querySelectorAll('.cs-wrap:not(.open) > .cs-trigger[aria-expanded="true"]')
     .forEach(t => t.setAttribute('aria-expanded', 'false'));
 }
