@@ -3897,6 +3897,10 @@
     .save-bike-select:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
     .save-bike-select option { color: var(--text); background: var(--base-2); }
 
+    /* Onboarding step 3: the saved setup as a Garage ticket; the demo is a picture, so no Full specs | Load row */
+    .onbd-bikecard .gb-ticket-actions { display: none; }
+    .onbd-bikecard .gb-ticket { padding-bottom: var(--space-3); }
+
     /* Localhost-only preview switch (Demo data | First visit), above every overlay but the splash */
     .dev-switch {
       position: fixed; z-index: 2900; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 2px; padding: 2px;
@@ -4123,9 +4127,9 @@
     <button class="sag-modal-close" onclick="closeWhatsNew()" aria-label="Close"><svg class="ic ic-5" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sag-modal-title">What's new in RideSetup</div>
     <div class="whatsnew-list">
-      <div class="sag-modal-step"><span class="sag-modal-num"><svg class="ic ic-3" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="sag-modal-step-text"><strong>27 new suspension models.</strong> The database now covers 73 forks and shocks across 8 brands.</span></div>
-      <div class="sag-modal-step"><span class="sag-modal-num"><svg class="ic ic-3" aria-hidden="true"><use href="#i-bike"/></svg></span><span class="sag-modal-step-text"><strong>New brand: SR Suntour</strong> (Durolux, Auron), plus Fox Performance &amp; Rhythm, RockShox Select tiers, Domain/Yari, Öhlins DH38, Marzocchi Bomber 58, Cane Creek DB Air and more.</span></div>
-      <div class="sag-modal-step"><span class="sag-modal-num"><svg class="ic ic-3" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="sag-modal-step-text"><strong>More accurate damping data:</strong> exact click counts and the counting direction for every damper.</span></div>
+      <div class="sag-modal-step"><span class="sag-modal-num"><svg class="ic ic-3" aria-hidden="true"><use href="#i-bike"/></svg></span><span class="sag-modal-step-text"><strong>Your setups live on your bikes.</strong> Saved moved into the Garage: tap a bike to see its suspension and tyre setups. Every new setup is saved to a bike.</span></div>
+      <div class="sag-modal-step"><span class="sag-modal-num"><svg class="ic ic-3" aria-hidden="true"><use href="#i-snowflake"/></svg></span><span class="sag-modal-step-text"><strong>Warm or cold.</strong> Pick the weather and your pressures and clicks follow it.</span></div>
+      <div class="sag-modal-step"><span class="sag-modal-num"><svg class="ic ic-3" aria-hidden="true"><use href="#i-rs-trail"/></svg></span><span class="sag-modal-step-text"><strong>The ride comes first.</strong> Setup now starts with ride style, terrain and weather.</span></div>
     </div>
     <button class="whatsnew-cta" onclick="closeWhatsNew()">Got it</button>
   </div>
@@ -4504,7 +4508,7 @@
       </div>
     </div>
 
-    <!-- STEP 3: Save a setup. The bar under the form → name it → it lands in Saved. -->
+    <!-- STEP 3: Save a setup. The bar under the form → pick the bike, name it → it lands on that bike in the Garage. -->
     <div class="onb-step" id="onb-step-3">
       <div class="onb-demo-area" id="onbd-area-3">
         <div class="onb-demo-scaler onb-jobcard" id="onbd-scaler-3" aria-hidden="true">
@@ -4512,6 +4516,7 @@
             <div class="th-action-row"><div class="save-strip">
               <span class="th-primary save-trigger-btn" id="onbd-strig3"><span>Save setup</span><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></span>
               <div class="save-name-row" id="onbd-srow3">
+                <span class="save-bike"><span>Bike</span><span class="save-bike-select">My enduro</span></span>
                 <span class="save-name-input onb-name" id="onbd-sname3" data-ph="Name it, e.g. Bike park"></span>
                 <span class="save-confirm-btn onb-name-btn" id="onbd-sconf3">Save</span>
               </div>
@@ -4524,26 +4529,8 @@
               <dl class="jc-lines"><div class="jc-line is-air"><dt><span>Air pressure</span></dt><span class="th-lead"></span><dd id="onbd-s3-psi">95<small>psi</small></dd></div></dl>
             </div>
           </section>
-          <div class="saved-card onb-reveal" id="onbd-scard3" style="margin-top: var(--space-4)">
-            <div class="saved-card-top">
-              <div class="saved-card-name-wrap">
-                <div class="saved-card-name">Bike park</div>
-                <div class="saved-card-weight" id="onbd-s3-meta">78 kg · Enduro / DH</div>
-              </div>
-            </div>
-            <div class="saved-card-results">
-              <div class="sc-result-box fork-box">
-                <div class="sc-result-label"><svg class="ic ic-3" aria-hidden="true"><use href="#i-fork"/></svg>Fork</div>
-                <div class="sc-result-model">Lyrik Ultimate</div>
-                <div class="sc-result-psi" id="onbd-s3-fork">95<span class="sc-unit"> PSI</span></div>
-              </div>
-              <div class="sc-result-box shock-box">
-                <div class="sc-result-label"><svg class="ic ic-3" aria-hidden="true"><use href="#i-shock"/></svg>Shock</div>
-                <div class="sc-result-model">Float X2</div>
-                <div class="sc-result-psi" id="onbd-s3-shock">185<span class="sc-unit"> PSI</span></div>
-              </div>
-            </div>
-          </div>
+          <!-- Filled by runOnbAnim3 with the real Garage ticket (inert: a picture, not controls) -->
+          <div class="onb-reveal onbd-bikecard" id="onbd-scard3" style="margin-top: var(--space-4)" inert></div>
         </div><!-- /onbd-scaler-3 -->
       </div>
     </div>
@@ -9805,7 +9792,7 @@ let onbSelectedStyle = 'all_mountain';
 const ONB_STEP_TEXT = [
   { title: 'Dial in your suspension', body: 'Enter your weight, pick your fork and shock, choose how you ride. PSI and damping clicks fill in as you go.' },
   { title: 'Get your tyre pressure right', body: 'Pick your tyres and the trail conditions. Front and rear pressure update with every change, so you\'re not guessing at the trailhead.' },
-  { title: 'Save and come back', body: null },
+  { title: 'Save it to your bike', body: null },
   { title: 'Fix it on the trail', body: 'Something feels off? Pick the symptom and get fixes in order, starting with the quickest trailside adjustment.' },
 ];
 
@@ -9817,8 +9804,8 @@ function updateOnbCTAText(step, animate) {
   if (!titleEl || !bodyEl) return;
   if (step === 3) {
     bodyEl.textContent = (typeof isGuest !== 'undefined' && !isGuest)
-      ? 'Your setups are saved to your account. Access them from any device, even at the trailhead.'
-      : 'Sign up free to save your setups and access them from your phone, even at the trailhead.';
+      ? 'Every setup is saved to its bike in your Garage. Open the bike to find it on any device, even at the trailhead.'
+      : 'Sign up free to save setups to your bikes and open them from your phone, even at the trailhead.';
   } else {
     bodyEl.textContent = data.body;
   }
@@ -10084,11 +10071,14 @@ function runOnbAnim3() {
   const adj = bikeWeightPsiAdjust(ONB_DEMO.bikeKg);
   const fp = parts.fork  ? partPsi(parts.fork.model,  ONB_DEMO.weightKg, adj.fork)  : null;
   const sp = parts.shock ? partPsi(parts.shock.model, ONB_DEMO.weightKg, adj.shock) : null;
-  if (fp != null) {
-    document.getElementById('onbd-s3-psi').innerHTML = `${fp}<small>psi</small>`;
-    document.getElementById('onbd-s3-fork').innerHTML = `${fp}<span class="sc-unit"> PSI</span>`;
-  }
-  if (sp != null) document.getElementById('onbd-s3-shock').innerHTML = `${sp}<span class="sc-unit"> PSI</span>`;
+  if (fp != null) document.getElementById('onbd-s3-psi').innerHTML = `${fp}<small>psi</small>`;
+  // The saved setup as it appears on the bike's page in the Garage (the real ticket, made inert).
+  const demo = { id: 'onb-demo', name: 'Bike park', weightKg: ONB_DEMO.weightKg, rideStyle: 'enduro_dh', weather: 'warm',
+    updatedAt: new Date().toISOString(),
+    fork:  parts.fork  ? { ...parts.fork,  psi: fp, damping: computeDampingSnapshot(parts.fork.model,  ONB_DEMO.weightKg, { rideStyle: 'enduro_dh', weather: 'warm' }) } : null,
+    shock: parts.shock ? { ...parts.shock, psi: sp, damping: computeDampingSnapshot(parts.shock.model, ONB_DEMO.weightKg, { rideStyle: 'enduro_dh', weather: 'warm' }) } : null };
+  scard.innerHTML = `<h3 class="th-group-h"><svg class="th-grade" aria-hidden="true"><use href="#g-black"/></svg>My enduro</h3>
+    <div class="sv-book"><ul class="gb-tickets">${suspTicketHTML(demo, null, { level: 4 })}</ul></div>`;
 
   const reset = () => {
     srow.classList.remove('visible'); trig.style.display = '';
@@ -10193,7 +10183,7 @@ function showOnboarding() {
 // ── What's New announcement ───────────────────────────────────────────
 // Bump WHATSNEW_VERSION and update the #whatsnew-backdrop list to announce
 // a new release. Shown once per version, only to users who already onboarded.
-const WHATSNEW_VERSION = 'db-v3';
+const WHATSNEW_VERSION = 'garage-v1';
 function showWhatsNew() {
   if (!localStorage.getItem('rr_onboarded')) {
     // Brand-new user: onboarding covers the app — don't stack old news on top.
